@@ -37,6 +37,38 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSActivityAutomaticTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 32768
+   },
+   "NSActivityBackground": {
+    "ctype": "unsigned long long",
+    "value": 255
+   },
+   "NSActivityIdleDisplaySleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1099511627776
+   },
+   "NSActivityIdleSystemSleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1048576
+   },
+   "NSActivityLatencyCritical": {
+    "ctype": "unsigned long long",
+    "value": 1095216660480
+   },
+   "NSActivitySuddenTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 16384
+   },
+   "NSActivityUserInitiated": {
+    "ctype": "unsigned long long",
+    "value": 16777215
+   },
+   "NSActivityUserInitiatedAllowingIdleSystemSleep": {
+    "ctype": "unsigned long long",
+    "value": 15728639
+   },
    "NSAdminApplicationDirectory": {
     "ctype": "unsigned long",
     "value": 4
@@ -145,6 +177,34 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSCalendarMatchFirst": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSCalendarMatchLast": {
+    "ctype": "unsigned long",
+    "value": 8192
+   },
+   "NSCalendarMatchNextTime": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSCalendarMatchNextTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSCalendarMatchPreviousTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSCalendarMatchStrictly": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSCalendarSearchBackwards": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
    "NSCalendarUnitCalendar": {
     "ctype": "unsigned long",
     "value": 1048576
@@ -208,6 +268,10 @@
    "NSCalendarUnitYearForWeekOfYear": {
     "ctype": "unsigned long",
     "value": 16384
+   },
+   "NSCalendarWrapComponents": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSCaseInsensitiveSearch": {
     "ctype": "unsigned long",
@@ -297,6 +361,18 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSDateComponentUndefined": {
+    "ctype": "long",
+    "value": 9223372036854775807
+   },
+   "NSDateFormatterBehavior10_4": {
+    "ctype": "unsigned long",
+    "value": 1040
+   },
+   "NSDateFormatterBehaviorDefault": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "NSDateFormatterFullStyle": {
     "ctype": "unsigned long",
     "value": 4
@@ -324,6 +400,14 @@
    "NSDecimalNoScale": {
     "ctype": "int",
     "value": 32767
+   },
+   "NSDecodingFailurePolicyRaiseException": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSDecodingFailurePolicySetErrorAndReturn": {
+    "ctype": "long",
+    "value": 1
    },
    "NSDemoApplicationDirectory": {
     "ctype": "unsigned long",
@@ -497,9 +581,45 @@
     "ctype": "unsigned long",
     "value": 512
    },
+   "NSFormattingContextBeginningOfSentence": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSFormattingContextDynamic": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSFormattingContextListItem": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingContextMiddleOfSentence": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSFormattingContextStandalone": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingContextUnknown": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSFormattingError": {
     "ctype": "long",
     "value": 2048
+   },
+   "NSFormattingUnitStyleLong": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingUnitStyleMedium": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingUnitStyleShort": {
+    "ctype": "long",
+    "value": 1
    },
    "NSFoundationVersionNumber_iOS_9_0": {
     "ctype": "double",
@@ -537,6 +657,62 @@
     "ctype": "unsigned long",
     "value": 21
    },
+   "NSISO8601DateFormatWithColonSeparatorInTime": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSISO8601DateFormatWithColonSeparatorInTimeZone": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSISO8601DateFormatWithDashSeparatorInDate": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSISO8601DateFormatWithDay": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSISO8601DateFormatWithFractionalSeconds": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSISO8601DateFormatWithFullDate": {
+    "ctype": "unsigned long",
+    "value": 275
+   },
+   "NSISO8601DateFormatWithFullTime": {
+    "ctype": "unsigned long",
+    "value": 1632
+   },
+   "NSISO8601DateFormatWithInternetDateTime": {
+    "ctype": "unsigned long",
+    "value": 1907
+   },
+   "NSISO8601DateFormatWithMonth": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSISO8601DateFormatWithSpaceBetweenDateAndTime": {
+    "ctype": "unsigned long",
+    "value": 128
+   },
+   "NSISO8601DateFormatWithTime": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSISO8601DateFormatWithTimeZone": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSISO8601DateFormatWithWeekOfYear": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSISO8601DateFormatWithYear": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSISOLatin1StringEncoding": {
     "ctype": "unsigned long",
     "value": 5
@@ -556,6 +732,18 @@
    "NSIntegerMin": {
     "ctype": "long",
     "value": -9223372036854775808
+   },
+   "NSItemProviderRepresentationVisibilityAll": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSItemProviderRepresentationVisibilityOwnProcess": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSItemProviderRepresentationVisibilityTeam": {
+    "ctype": "long",
+    "value": 1
    },
    "NSItemReplacementDirectory": {
     "ctype": "unsigned long",
@@ -621,6 +809,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSKeyValueIntersectSetMutation": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSKeyValueMinusSetMutation": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSKeyValueObservingOptionInitial": {
     "ctype": "unsigned long",
     "value": 4
@@ -636,6 +832,14 @@
    "NSKeyValueObservingOptionPrior": {
     "ctype": "unsigned long",
     "value": 8
+   },
+   "NSKeyValueSetSetMutation": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSKeyValueUnionSetMutation": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSKeyValueValidationError": {
     "ctype": "long",
@@ -692,6 +896,82 @@
    "NSLayoutAttributeWidth": {
     "ctype": "long",
     "value": 7
+   },
+   "NSLayoutFormatAlignAllBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllBottom": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSLayoutFormatAlignAllCenterX": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSLayoutFormatAlignAllCenterY": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSLayoutFormatAlignAllFirstBaseline": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSLayoutFormatAlignAllLastBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllLeading": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSLayoutFormatAlignAllLeft": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSLayoutFormatAlignAllRight": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSLayoutFormatAlignAllTop": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
+   "NSLayoutFormatAlignAllTrailing": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSLayoutFormatAlignmentMask": {
+    "ctype": "unsigned long",
+    "value": 65535
+   },
+   "NSLayoutFormatDirectionLeadingToTrailing": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatDirectionLeftToRight": {
+    "ctype": "unsigned long",
+    "value": 65536
+   },
+   "NSLayoutFormatDirectionMask": {
+    "ctype": "unsigned long",
+    "value": 196608
+   },
+   "NSLayoutFormatDirectionRightToLeft": {
+    "ctype": "unsigned long",
+    "value": 131072
+   },
+   "NSLayoutFormatSpacingBaselineToBaseline": {
+    "ctype": "unsigned long",
+    "value": 524288
+   },
+   "NSLayoutFormatSpacingEdgeToEdge": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatSpacingMask": {
+    "ctype": "unsigned long",
+    "value": 524288
    },
    "NSLayoutRelationEqual": {
     "ctype": "long",
@@ -882,6 +1162,34 @@
     "value": 6
    },
    "NSNumberFormatterPercentStyle": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSNumberFormatterRoundCeiling": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSNumberFormatterRoundDown": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSNumberFormatterRoundFloor": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSNumberFormatterRoundHalfDown": {
+    "ctype": "unsigned long",
+    "value": 5
+   },
+   "NSNumberFormatterRoundHalfEven": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSNumberFormatterRoundHalfUp": {
+    "ctype": "unsigned long",
+    "value": 6
+   },
+   "NSNumberFormatterRoundUp": {
     "ctype": "unsigned long",
     "value": 3
    },
@@ -1369,6 +1677,30 @@
     "ctype": "double",
     "value": 978307200
    },
+   "NSTimeZoneNameStyleDaylightSaving": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSTimeZoneNameStyleGeneric": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSTimeZoneNameStyleShortDaylightSaving": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSTimeZoneNameStyleShortGeneric": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSTimeZoneNameStyleShortStandard": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSTimeZoneNameStyleStandard": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSTrashDirectory": {
     "ctype": "unsigned long",
     "value": 102
@@ -1392,6 +1724,22 @@
    "NSURLCacheStorageNotAllowed": {
     "ctype": "unsigned long",
     "value": 2
+   },
+   "NSURLCredentialPersistenceForSession": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSURLCredentialPersistenceNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLCredentialPersistencePermanent": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSURLCredentialPersistenceSynchronizable": {
+    "ctype": "unsigned long",
+    "value": 3
    },
    "NSURLErrorAppTransportSecurityRequiresSecureConnection": {
     "ctype": "long",
@@ -1521,6 +1869,18 @@
     "ctype": "long",
     "value": -1005
    },
+   "NSURLErrorNetworkUnavailableReasonCellular": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLErrorNetworkUnavailableReasonConstrained": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLErrorNetworkUnavailableReasonExpensive": {
+    "ctype": "long",
+    "value": 1
+   },
    "NSURLErrorNoPermissionsToReadFile": {
     "ctype": "long",
     "value": -1102
@@ -1621,6 +1981,14 @@
     "ctype": "unsigned long",
     "value": 4
    },
+   "NSURLRequestAttributionDeveloper": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLRequestAttributionUser": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSURLRequestReloadIgnoringCacheData": {
     "ctype": "unsigned long",
     "value": 1
@@ -1662,6 +2030,34 @@
     "value": 3
    },
    "NSURLSessionAuthChallengeUseCredential": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestCancel": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionDelayedRequestContinueLoading": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestUseNewRequest": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeAggregate": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSURLSessionMultipathServiceTypeHandover": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeInteractive": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionMultipathServiceTypeNone": {
     "ctype": "long",
     "value": 0
    },
@@ -1853,6 +2249,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSVolumeEnumerationProduceFileReferenceURLs": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSVolumeEnumerationSkipHiddenVolumes": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSWidthInsensitiveSearch": {
     "ctype": "unsigned long",
     "value": 256
@@ -2021,6 +2425,14 @@
     "ctype": "long",
     "value": 2
    },
+   "UIAlertControllerSeverityCritical": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIAlertControllerSeverityDefault": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIAlertControllerStyleActionSheet": {
     "ctype": "long",
     "value": 0
@@ -2176,6 +2588,18 @@
    "UIBarStyleDefault": {
     "ctype": "long",
     "value": 0
+   },
+   "UIBaselineAdjustmentAlignBaselines": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIBaselineAdjustmentAlignCenters": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIBaselineAdjustmentNone": {
+    "ctype": "long",
+    "value": 2
    },
    "UIBlurEffectStyleDark": {
     "ctype": "long",
@@ -2645,6 +3069,30 @@
     "ctype": "long",
     "value": 0
    },
+   "UIDirectionalRectEdgeAll": {
+    "ctype": "unsigned long",
+    "value": 15
+   },
+   "UIDirectionalRectEdgeBottom": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIDirectionalRectEdgeLeading": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDirectionalRectEdgeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDirectionalRectEdgeTop": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDirectionalRectEdgeTrailing": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
    "UIDisplayGamutP3": {
     "ctype": "long",
     "value": 1
@@ -2666,6 +3114,18 @@
     "value": 2
    },
    "UIDocumentBrowserImportModeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDynamicItemCollisionBoundsTypeEllipse": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDynamicItemCollisionBoundsTypePath": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDynamicItemCollisionBoundsTypeRectangle": {
     "ctype": "unsigned long",
     "value": 0
    },
@@ -3608,6 +4068,18 @@
     "ctype": "long",
     "value": -1
    },
+   "UISceneCaptureStateActive": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UISceneCaptureStateInactive": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UISceneCaptureStateUnspecified": {
+    "ctype": "long",
+    "value": -1
+   },
    "UIScreenOverscanCompensationInsetBounds": {
     "ctype": "long",
     "value": 1
@@ -3655,6 +4127,14 @@
    "UIScrollViewContentInsetAdjustmentScrollableAxes": {
     "ctype": "long",
     "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAlwaysHidden": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAutomatic": {
+    "ctype": "long",
+    "value": 0
    },
    "UIScrollViewIndicatorStyleBlack": {
     "ctype": "long",
@@ -3836,8 +4316,52 @@
     "ctype": "long",
     "value": 2
    },
+   "UISystemAnimationDelete": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "UITableViewAutomaticDimension": {
     "ctype": "double"
+   },
+   "UITableViewCellAccessoryCheckmark": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UITableViewCellAccessoryDetailButton": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UITableViewCellAccessoryDetailDisclosureButton": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellAccessoryDisclosureIndicator": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellAccessoryNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellEditingStyleDelete": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellEditingStyleInsert": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellEditingStyleNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellFocusStyleCustom": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellFocusStyleDefault": {
+    "ctype": "long",
+    "value": 0
    },
    "UITableViewCellSelectionStyleBlue": {
     "ctype": "long",
@@ -3940,6 +4464,14 @@
     "value": 2
    },
    "UITableViewStylePlain": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITextAlternativeStyleLowConfidence": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITextAlternativeStyleNone": {
     "ctype": "long",
     "value": 0
    },
@@ -4295,6 +4827,38 @@
     "ctype": "long",
     "value": 0
    },
+   "UIVibrancyEffectStyleFill": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIVibrancyEffectStyleLabel": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIVibrancyEffectStyleQuaternaryLabel": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIVibrancyEffectStyleSecondaryFill": {
+    "ctype": "long",
+    "value": 5
+   },
+   "UIVibrancyEffectStyleSecondaryLabel": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIVibrancyEffectStyleSeparator": {
+    "ctype": "long",
+    "value": 7
+   },
+   "UIVibrancyEffectStyleTertiaryFill": {
+    "ctype": "long",
+    "value": 6
+   },
+   "UIVibrancyEffectStyleTertiaryLabel": {
+    "ctype": "long",
+    "value": 2
+   },
    "UIViewAnimationCurveEaseIn": {
     "ctype": "long",
     "value": 1
@@ -4411,6 +4975,26 @@
     "ctype": "unsigned long",
     "value": 0
    },
+   "UIViewAnimationTransitionCurlDown": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIViewAnimationTransitionCurlUp": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIViewAnimationTransitionFlipFromLeft": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIViewAnimationTransitionFlipFromRight": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UIViewAnimationTransitionNone": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIViewAutoresizingFlexibleBottomMargin": {
     "ctype": "unsigned long",
     "value": 32
@@ -4490,6 +5074,54 @@
    "UIViewContentModeTopRight": {
     "ctype": "long",
     "value": 10
+   },
+   "UIViewKeyframeAnimationOptionAllowUserInteraction": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIViewKeyframeAnimationOptionAutoreverse": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "UIViewKeyframeAnimationOptionBeginFromCurrentState": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubic": {
+    "ctype": "unsigned long",
+    "value": 3072
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubicPaced": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeDiscrete": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeLinear": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIViewKeyframeAnimationOptionCalculationModePaced": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "UIViewKeyframeAnimationOptionLayoutSubviews": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedDuration": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedOptions": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "UIViewKeyframeAnimationOptionRepeat": {
+    "ctype": "unsigned long",
+    "value": 8
    },
    "UIViewLayoutRegionAdaptivityAxisHorizontal": {
     "ctype": "unsigned long",
@@ -5217,6 +5849,86 @@
    "kCGTextStrokeClip": {
     "ctype": "int",
     "value": 5
+   },
+   "kvImageBackgroundColorFill": {
+    "ctype": "int",
+    "value": 4
+   },
+   "kvImageBufferSizeMismatch": {
+    "ctype": "int",
+    "value": -21774
+   },
+   "kvImageCopyInPlace": {
+    "ctype": "int",
+    "value": 2
+   },
+   "kvImageDoNotTile": {
+    "ctype": "int",
+    "value": 16
+   },
+   "kvImageEdgeExtend": {
+    "ctype": "int",
+    "value": 8
+   },
+   "kvImageGetTempBufferSize": {
+    "ctype": "int",
+    "value": 128
+   },
+   "kvImageHighQualityResampling": {
+    "ctype": "int",
+    "value": 32
+   },
+   "kvImageInvalidEdgeStyle": {
+    "ctype": "int",
+    "value": -21768
+   },
+   "kvImageInvalidKernelSize": {
+    "ctype": "int",
+    "value": -21767
+   },
+   "kvImageInvalidOffset_X": {
+    "ctype": "int",
+    "value": -21769
+   },
+   "kvImageInvalidOffset_Y": {
+    "ctype": "int",
+    "value": -21770
+   },
+   "kvImageInvalidParameter": {
+    "ctype": "int",
+    "value": -21773
+   },
+   "kvImageLeaveAlphaUnchanged": {
+    "ctype": "int",
+    "value": 1
+   },
+   "kvImageMemoryAllocationError": {
+    "ctype": "int",
+    "value": -21771
+   },
+   "kvImageNoError": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNoFlags": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNullPointerArgument": {
+    "ctype": "int",
+    "value": -21772
+   },
+   "kvImageRoiLargerThanInputBuffer": {
+    "ctype": "int",
+    "value": -21766
+   },
+   "kvImageTruncateKernel": {
+    "ctype": "int",
+    "value": 64
+   },
+   "kvImageUnknownFlagsBit": {
+    "ctype": "int",
+    "value": -21775
    }
   },
   "exprs": {
@@ -5567,6 +6279,28 @@
      "offset": 8,
      "size": 8
     }
+   },
+   "vImage_Buffer": {
+    "data": {
+     "ctype": "void *",
+     "offset": 0,
+     "size": 8
+    },
+    "height": {
+     "ctype": "unsigned long",
+     "offset": 8,
+     "size": 8
+    },
+    "rowBytes": {
+     "ctype": "unsigned long",
+     "offset": 24,
+     "size": 8
+    },
+    "width": {
+     "ctype": "unsigned long",
+     "offset": 16,
+     "size": 8
+    }
    }
   },
   "inits": {
@@ -5579,6 +6313,10 @@
    "UILayoutPriorityRequired": "00007a44"
   },
   "missing": [
+   "consts/NSItemProviderFileOptionsOpenInPlace/ctype",
+   "consts/NSItemProviderFileOptionsOpenInPlace/value",
+   "consts/NSItemProviderRepresentationVisibilityGroup/ctype",
+   "consts/NSItemProviderRepresentationVisibilityGroup/value",
    "consts/NSURLBookmarkCreationWithSecurityScope/ctype",
    "consts/NSURLBookmarkCreationWithSecurityScope/value",
    "consts/NSURLSessionTaskPriorityDefault/value",
@@ -5597,7 +6335,23 @@
    "consts/UIPressTypePageUp/ctype",
    "consts/UIPressTypePageUp/value",
    "consts/UITableViewAutomaticDimension/value",
+   "consts/UITextFieldDidEndEditingReasonCancelled/ctype",
+   "consts/UITextFieldDidEndEditingReasonCancelled/value",
    "consts/UIViewNoIntrinsicMetric/value",
+   "consts/kCALayerHeightSizable/ctype",
+   "consts/kCALayerHeightSizable/value",
+   "consts/kCALayerMaxXMargin/ctype",
+   "consts/kCALayerMaxXMargin/value",
+   "consts/kCALayerMaxYMargin/ctype",
+   "consts/kCALayerMaxYMargin/value",
+   "consts/kCALayerMinXMargin/ctype",
+   "consts/kCALayerMinXMargin/value",
+   "consts/kCALayerMinYMargin/ctype",
+   "consts/kCALayerMinYMargin/value",
+   "consts/kCALayerNotSizable/ctype",
+   "consts/kCALayerNotSizable/value",
+   "consts/kCALayerWidthSizable/ctype",
+   "consts/kCALayerWidthSizable/value",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/ctype",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/value",
    "inits/UIMinimumKeepAliveTimeout",
@@ -5609,6 +6363,10 @@
    "syms/NSParameterAssert(1)",
    "syms/UIPresentationControllerDismissalTransitionDidEndCompletedKey",
    "syms/UITraitCollectionDidChangeNotification",
+   "types/CAAutoresizingMask/align",
+   "types/CAAutoresizingMask/ctype",
+   "types/CAAutoresizingMask/kind",
+   "types/CAAutoresizingMask/size",
    "types/NSTextContentType/align",
    "types/NSTextContentType/ctype",
    "types/NSTextContentType/kind",
@@ -6363,6 +7121,9 @@
    "UIKeyboardWillShowNotification": [
     "UIKeyboardWillShowNotification"
    ],
+   "UILayoutFittingCompressedSize": [
+    "UILayoutFittingCompressedSize"
+   ],
    "UIMinimumKeepAliveTimeout": [
     "UIMinimumKeepAliveTimeout"
    ],
@@ -6405,6 +7166,8 @@
    "UIScrollViewDecelerationRateNormal": [
     "UIScrollViewDecelerationRateNormal"
    ],
+   "UIStackViewSpacingUseDefault": [],
+   "UIStackViewSpacingUseSystem": [],
    "UITableViewAutomaticDimension": [
     "UITableViewAutomaticDimension"
    ],
@@ -6545,6 +7308,9 @@
    ],
    "UITextViewTextDidEndEditingNotification": [
     "UITextViewTextDidEndEditingNotification"
+   ],
+   "UITrackingRunLoopMode": [
+    "UITrackingRunLoopMode"
    ],
    "UIViewNoIntrinsicMetric": [
     "UIViewNoIntrinsicMetric"
@@ -6747,6 +7513,12 @@
    "kCFBooleanTrue": [
     "kCFBooleanTrue"
    ],
+   "kCFHTTPVersion1_1": [
+    "kCFHTTPVersion1_1"
+   ],
+   "kCFHTTPVersion2_0": [
+    "kCFHTTPVersion2_0"
+   ],
    "kCFNull": [
     "kCFNull"
    ],
@@ -6765,6 +7537,9 @@
    ],
    "kCGColorSpaceSRGB": [
     "kCGColorSpaceSRGB"
+   ],
+   "vImageBoxConvolve_ARGB8888(0, 0, 0, 0, 0, 1, 1, 0, 0)": [
+    "vImageBoxConvolve_ARGB8888"
    ]
   },
   "types": {
@@ -7151,6 +7926,12 @@
     "ctype": "other",
     "kind": "struct",
     "size": 32
+   },
+   "NSDirectionalRectEdge": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
    },
    "NSDirectoryEnumerationOptions": {
     "align": 8,
@@ -7644,6 +8425,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIAlertControllerSeverity": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIAlertControllerStyle": {
     "align": 8,
     "ctype": "long",
@@ -7723,6 +8510,12 @@
     "size": 8
    },
    "UIBarStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIBaselineAdjustment": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -7843,6 +8636,12 @@
     "size": 8
    },
    "UIDocumentBrowserImportMode": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIDynamicItemCollisionBoundsType": {
     "align": 8,
     "ctype": "unsigned long",
     "kind": "integer",
@@ -8184,6 +8983,12 @@
     "kind": "real",
     "size": 8
    },
+   "UIScrollViewIndexDisplayMode": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIScrollViewIndicatorStyle": {
     "align": 8,
     "ctype": "long",
@@ -8244,13 +9049,43 @@
     "kind": "integer",
     "size": 8
    },
+   "UISwipeGestureRecognizerDirection": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UISwitchStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
     "size": 8
    },
+   "UISystemAnimation": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UITabBarItemPositioning": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellAccessoryType": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellEditingStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellFocusStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -8293,6 +9128,12 @@
     "size": 8
    },
    "UITextAlignment": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITextAlternativeStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -8458,6 +9299,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIVibrancyEffectStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIViewAnimationCurve": {
     "align": 8,
     "ctype": "long",
@@ -8541,6 +9388,30 @@
     "ctype": "unsigned short",
     "kind": "integer",
     "size": 2
+   },
+   "vImagePixelCount": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Buffer": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 32
+   },
+   "vImage_Error": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Flags": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
    }
   }
  },
@@ -8582,6 +9453,38 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSActivityAutomaticTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 32768
+   },
+   "NSActivityBackground": {
+    "ctype": "unsigned long long",
+    "value": 255
+   },
+   "NSActivityIdleDisplaySleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1099511627776
+   },
+   "NSActivityIdleSystemSleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1048576
+   },
+   "NSActivityLatencyCritical": {
+    "ctype": "unsigned long long",
+    "value": 1095216660480
+   },
+   "NSActivitySuddenTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 16384
+   },
+   "NSActivityUserInitiated": {
+    "ctype": "unsigned long long",
+    "value": 16777215
+   },
+   "NSActivityUserInitiatedAllowingIdleSystemSleep": {
+    "ctype": "unsigned long long",
+    "value": 15728639
+   },
    "NSAdminApplicationDirectory": {
     "ctype": "unsigned long",
     "value": 4
@@ -8690,6 +9593,34 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSCalendarMatchFirst": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSCalendarMatchLast": {
+    "ctype": "unsigned long",
+    "value": 8192
+   },
+   "NSCalendarMatchNextTime": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSCalendarMatchNextTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSCalendarMatchPreviousTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSCalendarMatchStrictly": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSCalendarSearchBackwards": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
    "NSCalendarUnitCalendar": {
     "ctype": "unsigned long",
     "value": 1048576
@@ -8753,6 +9684,10 @@
    "NSCalendarUnitYearForWeekOfYear": {
     "ctype": "unsigned long",
     "value": 16384
+   },
+   "NSCalendarWrapComponents": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSCaseInsensitiveSearch": {
     "ctype": "unsigned long",
@@ -8842,6 +9777,18 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSDateComponentUndefined": {
+    "ctype": "long",
+    "value": 9223372036854775807
+   },
+   "NSDateFormatterBehavior10_4": {
+    "ctype": "unsigned long",
+    "value": 1040
+   },
+   "NSDateFormatterBehaviorDefault": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "NSDateFormatterFullStyle": {
     "ctype": "unsigned long",
     "value": 4
@@ -8869,6 +9816,14 @@
    "NSDecimalNoScale": {
     "ctype": "int",
     "value": 32767
+   },
+   "NSDecodingFailurePolicyRaiseException": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSDecodingFailurePolicySetErrorAndReturn": {
+    "ctype": "long",
+    "value": 1
    },
    "NSDemoApplicationDirectory": {
     "ctype": "unsigned long",
@@ -9042,9 +9997,45 @@
     "ctype": "unsigned long",
     "value": 512
    },
+   "NSFormattingContextBeginningOfSentence": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSFormattingContextDynamic": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSFormattingContextListItem": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingContextMiddleOfSentence": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSFormattingContextStandalone": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingContextUnknown": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSFormattingError": {
     "ctype": "long",
     "value": 2048
+   },
+   "NSFormattingUnitStyleLong": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingUnitStyleMedium": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingUnitStyleShort": {
+    "ctype": "long",
+    "value": 1
    },
    "NSFoundationVersionNumber_iOS_9_0": {
     "ctype": "double",
@@ -9082,6 +10073,62 @@
     "ctype": "unsigned long",
     "value": 21
    },
+   "NSISO8601DateFormatWithColonSeparatorInTime": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSISO8601DateFormatWithColonSeparatorInTimeZone": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSISO8601DateFormatWithDashSeparatorInDate": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSISO8601DateFormatWithDay": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSISO8601DateFormatWithFractionalSeconds": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSISO8601DateFormatWithFullDate": {
+    "ctype": "unsigned long",
+    "value": 275
+   },
+   "NSISO8601DateFormatWithFullTime": {
+    "ctype": "unsigned long",
+    "value": 1632
+   },
+   "NSISO8601DateFormatWithInternetDateTime": {
+    "ctype": "unsigned long",
+    "value": 1907
+   },
+   "NSISO8601DateFormatWithMonth": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSISO8601DateFormatWithSpaceBetweenDateAndTime": {
+    "ctype": "unsigned long",
+    "value": 128
+   },
+   "NSISO8601DateFormatWithTime": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSISO8601DateFormatWithTimeZone": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSISO8601DateFormatWithWeekOfYear": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSISO8601DateFormatWithYear": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSISOLatin1StringEncoding": {
     "ctype": "unsigned long",
     "value": 5
@@ -9101,6 +10148,18 @@
    "NSIntegerMin": {
     "ctype": "long",
     "value": -9223372036854775808
+   },
+   "NSItemProviderRepresentationVisibilityAll": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSItemProviderRepresentationVisibilityOwnProcess": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSItemProviderRepresentationVisibilityTeam": {
+    "ctype": "long",
+    "value": 1
    },
    "NSItemReplacementDirectory": {
     "ctype": "unsigned long",
@@ -9166,6 +10225,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSKeyValueIntersectSetMutation": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSKeyValueMinusSetMutation": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSKeyValueObservingOptionInitial": {
     "ctype": "unsigned long",
     "value": 4
@@ -9181,6 +10248,14 @@
    "NSKeyValueObservingOptionPrior": {
     "ctype": "unsigned long",
     "value": 8
+   },
+   "NSKeyValueSetSetMutation": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSKeyValueUnionSetMutation": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSKeyValueValidationError": {
     "ctype": "long",
@@ -9237,6 +10312,82 @@
    "NSLayoutAttributeWidth": {
     "ctype": "long",
     "value": 7
+   },
+   "NSLayoutFormatAlignAllBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllBottom": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSLayoutFormatAlignAllCenterX": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSLayoutFormatAlignAllCenterY": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSLayoutFormatAlignAllFirstBaseline": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSLayoutFormatAlignAllLastBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllLeading": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSLayoutFormatAlignAllLeft": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSLayoutFormatAlignAllRight": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSLayoutFormatAlignAllTop": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
+   "NSLayoutFormatAlignAllTrailing": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSLayoutFormatAlignmentMask": {
+    "ctype": "unsigned long",
+    "value": 65535
+   },
+   "NSLayoutFormatDirectionLeadingToTrailing": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatDirectionLeftToRight": {
+    "ctype": "unsigned long",
+    "value": 65536
+   },
+   "NSLayoutFormatDirectionMask": {
+    "ctype": "unsigned long",
+    "value": 196608
+   },
+   "NSLayoutFormatDirectionRightToLeft": {
+    "ctype": "unsigned long",
+    "value": 131072
+   },
+   "NSLayoutFormatSpacingBaselineToBaseline": {
+    "ctype": "unsigned long",
+    "value": 524288
+   },
+   "NSLayoutFormatSpacingEdgeToEdge": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatSpacingMask": {
+    "ctype": "unsigned long",
+    "value": 524288
    },
    "NSLayoutRelationEqual": {
     "ctype": "long",
@@ -9427,6 +10578,34 @@
     "value": 6
    },
    "NSNumberFormatterPercentStyle": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSNumberFormatterRoundCeiling": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSNumberFormatterRoundDown": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSNumberFormatterRoundFloor": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSNumberFormatterRoundHalfDown": {
+    "ctype": "unsigned long",
+    "value": 5
+   },
+   "NSNumberFormatterRoundHalfEven": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSNumberFormatterRoundHalfUp": {
+    "ctype": "unsigned long",
+    "value": 6
+   },
+   "NSNumberFormatterRoundUp": {
     "ctype": "unsigned long",
     "value": 3
    },
@@ -9914,6 +11093,30 @@
     "ctype": "double",
     "value": 978307200
    },
+   "NSTimeZoneNameStyleDaylightSaving": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSTimeZoneNameStyleGeneric": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSTimeZoneNameStyleShortDaylightSaving": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSTimeZoneNameStyleShortGeneric": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSTimeZoneNameStyleShortStandard": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSTimeZoneNameStyleStandard": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSTrashDirectory": {
     "ctype": "unsigned long",
     "value": 102
@@ -9937,6 +11140,22 @@
    "NSURLCacheStorageNotAllowed": {
     "ctype": "unsigned long",
     "value": 2
+   },
+   "NSURLCredentialPersistenceForSession": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSURLCredentialPersistenceNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLCredentialPersistencePermanent": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSURLCredentialPersistenceSynchronizable": {
+    "ctype": "unsigned long",
+    "value": 3
    },
    "NSURLErrorAppTransportSecurityRequiresSecureConnection": {
     "ctype": "long",
@@ -10066,6 +11285,18 @@
     "ctype": "long",
     "value": -1005
    },
+   "NSURLErrorNetworkUnavailableReasonCellular": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLErrorNetworkUnavailableReasonConstrained": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLErrorNetworkUnavailableReasonExpensive": {
+    "ctype": "long",
+    "value": 1
+   },
    "NSURLErrorNoPermissionsToReadFile": {
     "ctype": "long",
     "value": -1102
@@ -10166,6 +11397,14 @@
     "ctype": "unsigned long",
     "value": 4
    },
+   "NSURLRequestAttributionDeveloper": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLRequestAttributionUser": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSURLRequestReloadIgnoringCacheData": {
     "ctype": "unsigned long",
     "value": 1
@@ -10207,6 +11446,34 @@
     "value": 3
    },
    "NSURLSessionAuthChallengeUseCredential": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestCancel": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionDelayedRequestContinueLoading": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestUseNewRequest": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeAggregate": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSURLSessionMultipathServiceTypeHandover": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeInteractive": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionMultipathServiceTypeNone": {
     "ctype": "long",
     "value": 0
    },
@@ -10398,6 +11665,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSVolumeEnumerationProduceFileReferenceURLs": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSVolumeEnumerationSkipHiddenVolumes": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSWidthInsensitiveSearch": {
     "ctype": "unsigned long",
     "value": 256
@@ -10566,6 +11841,14 @@
     "ctype": "long",
     "value": 2
    },
+   "UIAlertControllerSeverityCritical": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIAlertControllerSeverityDefault": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIAlertControllerStyleActionSheet": {
     "ctype": "long",
     "value": 0
@@ -10721,6 +12004,18 @@
    "UIBarStyleDefault": {
     "ctype": "long",
     "value": 0
+   },
+   "UIBaselineAdjustmentAlignBaselines": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIBaselineAdjustmentAlignCenters": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIBaselineAdjustmentNone": {
+    "ctype": "long",
+    "value": 2
    },
    "UIBlurEffectStyleDark": {
     "ctype": "long",
@@ -11190,6 +12485,30 @@
     "ctype": "long",
     "value": 0
    },
+   "UIDirectionalRectEdgeAll": {
+    "ctype": "unsigned long",
+    "value": 15
+   },
+   "UIDirectionalRectEdgeBottom": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIDirectionalRectEdgeLeading": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDirectionalRectEdgeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDirectionalRectEdgeTop": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDirectionalRectEdgeTrailing": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
    "UIDisplayGamutP3": {
     "ctype": "long",
     "value": 1
@@ -11211,6 +12530,18 @@
     "value": 2
    },
    "UIDocumentBrowserImportModeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDynamicItemCollisionBoundsTypeEllipse": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDynamicItemCollisionBoundsTypePath": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDynamicItemCollisionBoundsTypeRectangle": {
     "ctype": "unsigned long",
     "value": 0
    },
@@ -12153,6 +13484,18 @@
     "ctype": "long",
     "value": -1
    },
+   "UISceneCaptureStateActive": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UISceneCaptureStateInactive": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UISceneCaptureStateUnspecified": {
+    "ctype": "long",
+    "value": -1
+   },
    "UIScreenOverscanCompensationInsetBounds": {
     "ctype": "long",
     "value": 1
@@ -12200,6 +13543,14 @@
    "UIScrollViewContentInsetAdjustmentScrollableAxes": {
     "ctype": "long",
     "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAlwaysHidden": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAutomatic": {
+    "ctype": "long",
+    "value": 0
    },
    "UIScrollViewIndicatorStyleBlack": {
     "ctype": "long",
@@ -12381,8 +13732,52 @@
     "ctype": "long",
     "value": 2
    },
+   "UISystemAnimationDelete": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "UITableViewAutomaticDimension": {
     "ctype": "double"
+   },
+   "UITableViewCellAccessoryCheckmark": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UITableViewCellAccessoryDetailButton": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UITableViewCellAccessoryDetailDisclosureButton": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellAccessoryDisclosureIndicator": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellAccessoryNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellEditingStyleDelete": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellEditingStyleInsert": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellEditingStyleNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellFocusStyleCustom": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellFocusStyleDefault": {
+    "ctype": "long",
+    "value": 0
    },
    "UITableViewCellSelectionStyleBlue": {
     "ctype": "long",
@@ -12485,6 +13880,14 @@
     "value": 2
    },
    "UITableViewStylePlain": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITextAlternativeStyleLowConfidence": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITextAlternativeStyleNone": {
     "ctype": "long",
     "value": 0
    },
@@ -12840,6 +14243,38 @@
     "ctype": "long",
     "value": 0
    },
+   "UIVibrancyEffectStyleFill": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIVibrancyEffectStyleLabel": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIVibrancyEffectStyleQuaternaryLabel": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIVibrancyEffectStyleSecondaryFill": {
+    "ctype": "long",
+    "value": 5
+   },
+   "UIVibrancyEffectStyleSecondaryLabel": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIVibrancyEffectStyleSeparator": {
+    "ctype": "long",
+    "value": 7
+   },
+   "UIVibrancyEffectStyleTertiaryFill": {
+    "ctype": "long",
+    "value": 6
+   },
+   "UIVibrancyEffectStyleTertiaryLabel": {
+    "ctype": "long",
+    "value": 2
+   },
    "UIViewAnimationCurveEaseIn": {
     "ctype": "long",
     "value": 1
@@ -12956,6 +14391,26 @@
     "ctype": "unsigned long",
     "value": 0
    },
+   "UIViewAnimationTransitionCurlDown": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIViewAnimationTransitionCurlUp": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIViewAnimationTransitionFlipFromLeft": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIViewAnimationTransitionFlipFromRight": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UIViewAnimationTransitionNone": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIViewAutoresizingFlexibleBottomMargin": {
     "ctype": "unsigned long",
     "value": 32
@@ -13035,6 +14490,54 @@
    "UIViewContentModeTopRight": {
     "ctype": "long",
     "value": 10
+   },
+   "UIViewKeyframeAnimationOptionAllowUserInteraction": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIViewKeyframeAnimationOptionAutoreverse": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "UIViewKeyframeAnimationOptionBeginFromCurrentState": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubic": {
+    "ctype": "unsigned long",
+    "value": 3072
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubicPaced": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeDiscrete": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeLinear": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIViewKeyframeAnimationOptionCalculationModePaced": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "UIViewKeyframeAnimationOptionLayoutSubviews": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedDuration": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedOptions": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "UIViewKeyframeAnimationOptionRepeat": {
+    "ctype": "unsigned long",
+    "value": 8
    },
    "UIViewLayoutRegionAdaptivityAxisHorizontal": {
     "ctype": "unsigned long",
@@ -13762,6 +15265,86 @@
    "kCGTextStrokeClip": {
     "ctype": "int",
     "value": 5
+   },
+   "kvImageBackgroundColorFill": {
+    "ctype": "int",
+    "value": 4
+   },
+   "kvImageBufferSizeMismatch": {
+    "ctype": "int",
+    "value": -21774
+   },
+   "kvImageCopyInPlace": {
+    "ctype": "int",
+    "value": 2
+   },
+   "kvImageDoNotTile": {
+    "ctype": "int",
+    "value": 16
+   },
+   "kvImageEdgeExtend": {
+    "ctype": "int",
+    "value": 8
+   },
+   "kvImageGetTempBufferSize": {
+    "ctype": "int",
+    "value": 128
+   },
+   "kvImageHighQualityResampling": {
+    "ctype": "int",
+    "value": 32
+   },
+   "kvImageInvalidEdgeStyle": {
+    "ctype": "int",
+    "value": -21768
+   },
+   "kvImageInvalidKernelSize": {
+    "ctype": "int",
+    "value": -21767
+   },
+   "kvImageInvalidOffset_X": {
+    "ctype": "int",
+    "value": -21769
+   },
+   "kvImageInvalidOffset_Y": {
+    "ctype": "int",
+    "value": -21770
+   },
+   "kvImageInvalidParameter": {
+    "ctype": "int",
+    "value": -21773
+   },
+   "kvImageLeaveAlphaUnchanged": {
+    "ctype": "int",
+    "value": 1
+   },
+   "kvImageMemoryAllocationError": {
+    "ctype": "int",
+    "value": -21771
+   },
+   "kvImageNoError": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNoFlags": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNullPointerArgument": {
+    "ctype": "int",
+    "value": -21772
+   },
+   "kvImageRoiLargerThanInputBuffer": {
+    "ctype": "int",
+    "value": -21766
+   },
+   "kvImageTruncateKernel": {
+    "ctype": "int",
+    "value": 64
+   },
+   "kvImageUnknownFlagsBit": {
+    "ctype": "int",
+    "value": -21775
    }
   },
   "exprs": {
@@ -14112,6 +15695,28 @@
      "offset": 8,
      "size": 8
     }
+   },
+   "vImage_Buffer": {
+    "data": {
+     "ctype": "void *",
+     "offset": 0,
+     "size": 8
+    },
+    "height": {
+     "ctype": "unsigned long",
+     "offset": 8,
+     "size": 8
+    },
+    "rowBytes": {
+     "ctype": "unsigned long",
+     "offset": 24,
+     "size": 8
+    },
+    "width": {
+     "ctype": "unsigned long",
+     "offset": 16,
+     "size": 8
+    }
    }
   },
   "inits": {
@@ -14124,6 +15729,10 @@
    "UILayoutPriorityRequired": "00007a44"
   },
   "missing": [
+   "consts/NSItemProviderFileOptionsOpenInPlace/ctype",
+   "consts/NSItemProviderFileOptionsOpenInPlace/value",
+   "consts/NSItemProviderRepresentationVisibilityGroup/ctype",
+   "consts/NSItemProviderRepresentationVisibilityGroup/value",
    "consts/NSURLBookmarkCreationWithSecurityScope/ctype",
    "consts/NSURLBookmarkCreationWithSecurityScope/value",
    "consts/NSURLSessionTaskPriorityDefault/value",
@@ -14142,7 +15751,23 @@
    "consts/UIPressTypePageUp/ctype",
    "consts/UIPressTypePageUp/value",
    "consts/UITableViewAutomaticDimension/value",
+   "consts/UITextFieldDidEndEditingReasonCancelled/ctype",
+   "consts/UITextFieldDidEndEditingReasonCancelled/value",
    "consts/UIViewNoIntrinsicMetric/value",
+   "consts/kCALayerHeightSizable/ctype",
+   "consts/kCALayerHeightSizable/value",
+   "consts/kCALayerMaxXMargin/ctype",
+   "consts/kCALayerMaxXMargin/value",
+   "consts/kCALayerMaxYMargin/ctype",
+   "consts/kCALayerMaxYMargin/value",
+   "consts/kCALayerMinXMargin/ctype",
+   "consts/kCALayerMinXMargin/value",
+   "consts/kCALayerMinYMargin/ctype",
+   "consts/kCALayerMinYMargin/value",
+   "consts/kCALayerNotSizable/ctype",
+   "consts/kCALayerNotSizable/value",
+   "consts/kCALayerWidthSizable/ctype",
+   "consts/kCALayerWidthSizable/value",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/ctype",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/value",
    "inits/UIMinimumKeepAliveTimeout",
@@ -14154,6 +15779,10 @@
    "syms/NSParameterAssert(1)",
    "syms/UIPresentationControllerDismissalTransitionDidEndCompletedKey",
    "syms/UITraitCollectionDidChangeNotification",
+   "types/CAAutoresizingMask/align",
+   "types/CAAutoresizingMask/ctype",
+   "types/CAAutoresizingMask/kind",
+   "types/CAAutoresizingMask/size",
    "types/NSTextContentType/align",
    "types/NSTextContentType/ctype",
    "types/NSTextContentType/kind",
@@ -14908,6 +16537,9 @@
    "UIKeyboardWillShowNotification": [
     "UIKeyboardWillShowNotification"
    ],
+   "UILayoutFittingCompressedSize": [
+    "UILayoutFittingCompressedSize"
+   ],
    "UIMinimumKeepAliveTimeout": [
     "UIMinimumKeepAliveTimeout"
    ],
@@ -14950,6 +16582,8 @@
    "UIScrollViewDecelerationRateNormal": [
     "UIScrollViewDecelerationRateNormal"
    ],
+   "UIStackViewSpacingUseDefault": [],
+   "UIStackViewSpacingUseSystem": [],
    "UITableViewAutomaticDimension": [
     "UITableViewAutomaticDimension"
    ],
@@ -15090,6 +16724,9 @@
    ],
    "UITextViewTextDidEndEditingNotification": [
     "UITextViewTextDidEndEditingNotification"
+   ],
+   "UITrackingRunLoopMode": [
+    "UITrackingRunLoopMode"
    ],
    "UIViewNoIntrinsicMetric": [
     "UIViewNoIntrinsicMetric"
@@ -15292,6 +16929,12 @@
    "kCFBooleanTrue": [
     "kCFBooleanTrue"
    ],
+   "kCFHTTPVersion1_1": [
+    "kCFHTTPVersion1_1"
+   ],
+   "kCFHTTPVersion2_0": [
+    "kCFHTTPVersion2_0"
+   ],
    "kCFNull": [
     "kCFNull"
    ],
@@ -15310,6 +16953,9 @@
    ],
    "kCGColorSpaceSRGB": [
     "kCGColorSpaceSRGB"
+   ],
+   "vImageBoxConvolve_ARGB8888(0, 0, 0, 0, 0, 1, 1, 0, 0)": [
+    "vImageBoxConvolve_ARGB8888"
    ]
   },
   "types": {
@@ -15696,6 +17342,12 @@
     "ctype": "other",
     "kind": "struct",
     "size": 32
+   },
+   "NSDirectionalRectEdge": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
    },
    "NSDirectoryEnumerationOptions": {
     "align": 8,
@@ -16189,6 +17841,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIAlertControllerSeverity": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIAlertControllerStyle": {
     "align": 8,
     "ctype": "long",
@@ -16268,6 +17926,12 @@
     "size": 8
    },
    "UIBarStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIBaselineAdjustment": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -16388,6 +18052,12 @@
     "size": 8
    },
    "UIDocumentBrowserImportMode": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIDynamicItemCollisionBoundsType": {
     "align": 8,
     "ctype": "unsigned long",
     "kind": "integer",
@@ -16729,6 +18399,12 @@
     "kind": "real",
     "size": 8
    },
+   "UIScrollViewIndexDisplayMode": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIScrollViewIndicatorStyle": {
     "align": 8,
     "ctype": "long",
@@ -16789,13 +18465,43 @@
     "kind": "integer",
     "size": 8
    },
+   "UISwipeGestureRecognizerDirection": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UISwitchStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
     "size": 8
    },
+   "UISystemAnimation": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UITabBarItemPositioning": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellAccessoryType": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellEditingStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellFocusStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -16838,6 +18544,12 @@
     "size": 8
    },
    "UITextAlignment": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITextAlternativeStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -17003,6 +18715,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIVibrancyEffectStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIViewAnimationCurve": {
     "align": 8,
     "ctype": "long",
@@ -17086,6 +18804,30 @@
     "ctype": "unsigned short",
     "kind": "integer",
     "size": 2
+   },
+   "vImagePixelCount": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Buffer": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 32
+   },
+   "vImage_Error": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Flags": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
    }
   }
  },
@@ -17126,6 +18868,38 @@
    "NSASCIIStringEncoding": {
     "ctype": "unsigned long",
     "value": 1
+   },
+   "NSActivityAutomaticTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 32768
+   },
+   "NSActivityBackground": {
+    "ctype": "unsigned long long",
+    "value": 255
+   },
+   "NSActivityIdleDisplaySleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1099511627776
+   },
+   "NSActivityIdleSystemSleepDisabled": {
+    "ctype": "unsigned long long",
+    "value": 1048576
+   },
+   "NSActivityLatencyCritical": {
+    "ctype": "unsigned long long",
+    "value": 1095216660480
+   },
+   "NSActivitySuddenTerminationDisabled": {
+    "ctype": "unsigned long long",
+    "value": 16384
+   },
+   "NSActivityUserInitiated": {
+    "ctype": "unsigned long long",
+    "value": 16777215
+   },
+   "NSActivityUserInitiatedAllowingIdleSystemSleep": {
+    "ctype": "unsigned long long",
+    "value": 15728639
    },
    "NSAdminApplicationDirectory": {
     "ctype": "unsigned long",
@@ -17235,6 +19009,34 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSCalendarMatchFirst": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSCalendarMatchLast": {
+    "ctype": "unsigned long",
+    "value": 8192
+   },
+   "NSCalendarMatchNextTime": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSCalendarMatchNextTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSCalendarMatchPreviousTimePreservingSmallerUnits": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSCalendarMatchStrictly": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSCalendarSearchBackwards": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
    "NSCalendarUnitCalendar": {
     "ctype": "unsigned long",
     "value": 1048576
@@ -17298,6 +19100,10 @@
    "NSCalendarUnitYearForWeekOfYear": {
     "ctype": "unsigned long",
     "value": 16384
+   },
+   "NSCalendarWrapComponents": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSCaseInsensitiveSearch": {
     "ctype": "unsigned long",
@@ -17387,6 +19193,18 @@
     "ctype": "unsigned long",
     "value": 2
    },
+   "NSDateComponentUndefined": {
+    "ctype": "long",
+    "value": 9223372036854775807
+   },
+   "NSDateFormatterBehavior10_4": {
+    "ctype": "unsigned long",
+    "value": 1040
+   },
+   "NSDateFormatterBehaviorDefault": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "NSDateFormatterFullStyle": {
     "ctype": "unsigned long",
     "value": 4
@@ -17414,6 +19232,14 @@
    "NSDecimalNoScale": {
     "ctype": "int",
     "value": 32767
+   },
+   "NSDecodingFailurePolicyRaiseException": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSDecodingFailurePolicySetErrorAndReturn": {
+    "ctype": "long",
+    "value": 1
    },
    "NSDemoApplicationDirectory": {
     "ctype": "unsigned long",
@@ -17587,9 +19413,45 @@
     "ctype": "unsigned long",
     "value": 512
    },
+   "NSFormattingContextBeginningOfSentence": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSFormattingContextDynamic": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSFormattingContextListItem": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingContextMiddleOfSentence": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSFormattingContextStandalone": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingContextUnknown": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSFormattingError": {
     "ctype": "long",
     "value": 2048
+   },
+   "NSFormattingUnitStyleLong": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSFormattingUnitStyleMedium": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSFormattingUnitStyleShort": {
+    "ctype": "long",
+    "value": 1
    },
    "NSFoundationVersionNumber_iOS_9_0": {
     "ctype": "double",
@@ -17627,6 +19489,62 @@
     "ctype": "unsigned long",
     "value": 21
    },
+   "NSISO8601DateFormatWithColonSeparatorInTime": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSISO8601DateFormatWithColonSeparatorInTimeZone": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSISO8601DateFormatWithDashSeparatorInDate": {
+    "ctype": "unsigned long",
+    "value": 256
+   },
+   "NSISO8601DateFormatWithDay": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSISO8601DateFormatWithFractionalSeconds": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSISO8601DateFormatWithFullDate": {
+    "ctype": "unsigned long",
+    "value": 275
+   },
+   "NSISO8601DateFormatWithFullTime": {
+    "ctype": "unsigned long",
+    "value": 1632
+   },
+   "NSISO8601DateFormatWithInternetDateTime": {
+    "ctype": "unsigned long",
+    "value": 1907
+   },
+   "NSISO8601DateFormatWithMonth": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSISO8601DateFormatWithSpaceBetweenDateAndTime": {
+    "ctype": "unsigned long",
+    "value": 128
+   },
+   "NSISO8601DateFormatWithTime": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSISO8601DateFormatWithTimeZone": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSISO8601DateFormatWithWeekOfYear": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSISO8601DateFormatWithYear": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSISOLatin1StringEncoding": {
     "ctype": "unsigned long",
     "value": 5
@@ -17646,6 +19564,18 @@
    "NSIntegerMin": {
     "ctype": "long",
     "value": -9223372036854775808
+   },
+   "NSItemProviderRepresentationVisibilityAll": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSItemProviderRepresentationVisibilityOwnProcess": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSItemProviderRepresentationVisibilityTeam": {
+    "ctype": "long",
+    "value": 1
    },
    "NSItemReplacementDirectory": {
     "ctype": "unsigned long",
@@ -17711,6 +19641,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSKeyValueIntersectSetMutation": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSKeyValueMinusSetMutation": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSKeyValueObservingOptionInitial": {
     "ctype": "unsigned long",
     "value": 4
@@ -17726,6 +19664,14 @@
    "NSKeyValueObservingOptionPrior": {
     "ctype": "unsigned long",
     "value": 8
+   },
+   "NSKeyValueSetSetMutation": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSKeyValueUnionSetMutation": {
+    "ctype": "unsigned long",
+    "value": 1
    },
    "NSKeyValueValidationError": {
     "ctype": "long",
@@ -17782,6 +19728,82 @@
    "NSLayoutAttributeWidth": {
     "ctype": "long",
     "value": 7
+   },
+   "NSLayoutFormatAlignAllBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllBottom": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "NSLayoutFormatAlignAllCenterX": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "NSLayoutFormatAlignAllCenterY": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "NSLayoutFormatAlignAllFirstBaseline": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "NSLayoutFormatAlignAllLastBaseline": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "NSLayoutFormatAlignAllLeading": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "NSLayoutFormatAlignAllLeft": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSLayoutFormatAlignAllRight": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSLayoutFormatAlignAllTop": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
+   "NSLayoutFormatAlignAllTrailing": {
+    "ctype": "unsigned long",
+    "value": 64
+   },
+   "NSLayoutFormatAlignmentMask": {
+    "ctype": "unsigned long",
+    "value": 65535
+   },
+   "NSLayoutFormatDirectionLeadingToTrailing": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatDirectionLeftToRight": {
+    "ctype": "unsigned long",
+    "value": 65536
+   },
+   "NSLayoutFormatDirectionMask": {
+    "ctype": "unsigned long",
+    "value": 196608
+   },
+   "NSLayoutFormatDirectionRightToLeft": {
+    "ctype": "unsigned long",
+    "value": 131072
+   },
+   "NSLayoutFormatSpacingBaselineToBaseline": {
+    "ctype": "unsigned long",
+    "value": 524288
+   },
+   "NSLayoutFormatSpacingEdgeToEdge": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSLayoutFormatSpacingMask": {
+    "ctype": "unsigned long",
+    "value": 524288
    },
    "NSLayoutRelationEqual": {
     "ctype": "long",
@@ -17972,6 +19994,34 @@
     "value": 6
    },
    "NSNumberFormatterPercentStyle": {
+    "ctype": "unsigned long",
+    "value": 3
+   },
+   "NSNumberFormatterRoundCeiling": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSNumberFormatterRoundDown": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSNumberFormatterRoundFloor": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSNumberFormatterRoundHalfDown": {
+    "ctype": "unsigned long",
+    "value": 5
+   },
+   "NSNumberFormatterRoundHalfEven": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSNumberFormatterRoundHalfUp": {
+    "ctype": "unsigned long",
+    "value": 6
+   },
+   "NSNumberFormatterRoundUp": {
     "ctype": "unsigned long",
     "value": 3
    },
@@ -18459,6 +20509,30 @@
     "ctype": "double",
     "value": 978307200
    },
+   "NSTimeZoneNameStyleDaylightSaving": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSTimeZoneNameStyleGeneric": {
+    "ctype": "long",
+    "value": 4
+   },
+   "NSTimeZoneNameStyleShortDaylightSaving": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSTimeZoneNameStyleShortGeneric": {
+    "ctype": "long",
+    "value": 5
+   },
+   "NSTimeZoneNameStyleShortStandard": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSTimeZoneNameStyleStandard": {
+    "ctype": "long",
+    "value": 0
+   },
    "NSTrashDirectory": {
     "ctype": "unsigned long",
     "value": 102
@@ -18482,6 +20556,22 @@
    "NSURLCacheStorageNotAllowed": {
     "ctype": "unsigned long",
     "value": 2
+   },
+   "NSURLCredentialPersistenceForSession": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "NSURLCredentialPersistenceNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLCredentialPersistencePermanent": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "NSURLCredentialPersistenceSynchronizable": {
+    "ctype": "unsigned long",
+    "value": 3
    },
    "NSURLErrorAppTransportSecurityRequiresSecureConnection": {
     "ctype": "long",
@@ -18611,6 +20701,18 @@
     "ctype": "long",
     "value": -1005
    },
+   "NSURLErrorNetworkUnavailableReasonCellular": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLErrorNetworkUnavailableReasonConstrained": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLErrorNetworkUnavailableReasonExpensive": {
+    "ctype": "long",
+    "value": 1
+   },
    "NSURLErrorNoPermissionsToReadFile": {
     "ctype": "long",
     "value": -1102
@@ -18711,6 +20813,14 @@
     "ctype": "unsigned long",
     "value": 4
    },
+   "NSURLRequestAttributionDeveloper": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "NSURLRequestAttributionUser": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
    "NSURLRequestReloadIgnoringCacheData": {
     "ctype": "unsigned long",
     "value": 1
@@ -18752,6 +20862,34 @@
     "value": 3
    },
    "NSURLSessionAuthChallengeUseCredential": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestCancel": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionDelayedRequestContinueLoading": {
+    "ctype": "long",
+    "value": 0
+   },
+   "NSURLSessionDelayedRequestUseNewRequest": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeAggregate": {
+    "ctype": "long",
+    "value": 3
+   },
+   "NSURLSessionMultipathServiceTypeHandover": {
+    "ctype": "long",
+    "value": 1
+   },
+   "NSURLSessionMultipathServiceTypeInteractive": {
+    "ctype": "long",
+    "value": 2
+   },
+   "NSURLSessionMultipathServiceTypeNone": {
     "ctype": "long",
     "value": 0
    },
@@ -18943,6 +21081,14 @@
     "ctype": "unsigned long",
     "value": 1
    },
+   "NSVolumeEnumerationProduceFileReferenceURLs": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "NSVolumeEnumerationSkipHiddenVolumes": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
    "NSWidthInsensitiveSearch": {
     "ctype": "unsigned long",
     "value": 256
@@ -19111,6 +21257,14 @@
     "ctype": "long",
     "value": 2
    },
+   "UIAlertControllerSeverityCritical": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIAlertControllerSeverityDefault": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIAlertControllerStyleActionSheet": {
     "ctype": "long",
     "value": 0
@@ -19266,6 +21420,18 @@
    "UIBarStyleDefault": {
     "ctype": "long",
     "value": 0
+   },
+   "UIBaselineAdjustmentAlignBaselines": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIBaselineAdjustmentAlignCenters": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIBaselineAdjustmentNone": {
+    "ctype": "long",
+    "value": 2
    },
    "UIBlurEffectStyleDark": {
     "ctype": "long",
@@ -19735,6 +21901,30 @@
     "ctype": "long",
     "value": 0
    },
+   "UIDirectionalRectEdgeAll": {
+    "ctype": "unsigned long",
+    "value": 15
+   },
+   "UIDirectionalRectEdgeBottom": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIDirectionalRectEdgeLeading": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDirectionalRectEdgeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDirectionalRectEdgeTop": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDirectionalRectEdgeTrailing": {
+    "ctype": "unsigned long",
+    "value": 8
+   },
    "UIDisplayGamutP3": {
     "ctype": "long",
     "value": 1
@@ -19756,6 +21946,18 @@
     "value": 2
    },
    "UIDocumentBrowserImportModeNone": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIDynamicItemCollisionBoundsTypeEllipse": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIDynamicItemCollisionBoundsTypePath": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIDynamicItemCollisionBoundsTypeRectangle": {
     "ctype": "unsigned long",
     "value": 0
    },
@@ -20698,6 +22900,18 @@
     "ctype": "long",
     "value": -1
    },
+   "UISceneCaptureStateActive": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UISceneCaptureStateInactive": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UISceneCaptureStateUnspecified": {
+    "ctype": "long",
+    "value": -1
+   },
    "UIScreenOverscanCompensationInsetBounds": {
     "ctype": "long",
     "value": 1
@@ -20745,6 +22959,14 @@
    "UIScrollViewContentInsetAdjustmentScrollableAxes": {
     "ctype": "long",
     "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAlwaysHidden": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIScrollViewIndexDisplayModeAutomatic": {
+    "ctype": "long",
+    "value": 0
    },
    "UIScrollViewIndicatorStyleBlack": {
     "ctype": "long",
@@ -20926,8 +23148,52 @@
     "ctype": "long",
     "value": 2
    },
+   "UISystemAnimationDelete": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
    "UITableViewAutomaticDimension": {
     "ctype": "double"
+   },
+   "UITableViewCellAccessoryCheckmark": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UITableViewCellAccessoryDetailButton": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UITableViewCellAccessoryDetailDisclosureButton": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellAccessoryDisclosureIndicator": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellAccessoryNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellEditingStyleDelete": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellEditingStyleInsert": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UITableViewCellEditingStyleNone": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITableViewCellFocusStyleCustom": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITableViewCellFocusStyleDefault": {
+    "ctype": "long",
+    "value": 0
    },
    "UITableViewCellSelectionStyleBlue": {
     "ctype": "long",
@@ -21030,6 +23296,14 @@
     "value": 2
    },
    "UITableViewStylePlain": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UITextAlternativeStyleLowConfidence": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UITextAlternativeStyleNone": {
     "ctype": "long",
     "value": 0
    },
@@ -21385,6 +23659,38 @@
     "ctype": "long",
     "value": 0
    },
+   "UIVibrancyEffectStyleFill": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIVibrancyEffectStyleLabel": {
+    "ctype": "long",
+    "value": 0
+   },
+   "UIVibrancyEffectStyleQuaternaryLabel": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIVibrancyEffectStyleSecondaryFill": {
+    "ctype": "long",
+    "value": 5
+   },
+   "UIVibrancyEffectStyleSecondaryLabel": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIVibrancyEffectStyleSeparator": {
+    "ctype": "long",
+    "value": 7
+   },
+   "UIVibrancyEffectStyleTertiaryFill": {
+    "ctype": "long",
+    "value": 6
+   },
+   "UIVibrancyEffectStyleTertiaryLabel": {
+    "ctype": "long",
+    "value": 2
+   },
    "UIViewAnimationCurveEaseIn": {
     "ctype": "long",
     "value": 1
@@ -21501,6 +23807,26 @@
     "ctype": "unsigned long",
     "value": 0
    },
+   "UIViewAnimationTransitionCurlDown": {
+    "ctype": "long",
+    "value": 4
+   },
+   "UIViewAnimationTransitionCurlUp": {
+    "ctype": "long",
+    "value": 3
+   },
+   "UIViewAnimationTransitionFlipFromLeft": {
+    "ctype": "long",
+    "value": 1
+   },
+   "UIViewAnimationTransitionFlipFromRight": {
+    "ctype": "long",
+    "value": 2
+   },
+   "UIViewAnimationTransitionNone": {
+    "ctype": "long",
+    "value": 0
+   },
    "UIViewAutoresizingFlexibleBottomMargin": {
     "ctype": "unsigned long",
     "value": 32
@@ -21580,6 +23906,54 @@
    "UIViewContentModeTopRight": {
     "ctype": "long",
     "value": 10
+   },
+   "UIViewKeyframeAnimationOptionAllowUserInteraction": {
+    "ctype": "unsigned long",
+    "value": 2
+   },
+   "UIViewKeyframeAnimationOptionAutoreverse": {
+    "ctype": "unsigned long",
+    "value": 16
+   },
+   "UIViewKeyframeAnimationOptionBeginFromCurrentState": {
+    "ctype": "unsigned long",
+    "value": 4
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubic": {
+    "ctype": "unsigned long",
+    "value": 3072
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeCubicPaced": {
+    "ctype": "unsigned long",
+    "value": 4096
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeDiscrete": {
+    "ctype": "unsigned long",
+    "value": 1024
+   },
+   "UIViewKeyframeAnimationOptionCalculationModeLinear": {
+    "ctype": "unsigned long",
+    "value": 0
+   },
+   "UIViewKeyframeAnimationOptionCalculationModePaced": {
+    "ctype": "unsigned long",
+    "value": 2048
+   },
+   "UIViewKeyframeAnimationOptionLayoutSubviews": {
+    "ctype": "unsigned long",
+    "value": 1
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedDuration": {
+    "ctype": "unsigned long",
+    "value": 32
+   },
+   "UIViewKeyframeAnimationOptionOverrideInheritedOptions": {
+    "ctype": "unsigned long",
+    "value": 512
+   },
+   "UIViewKeyframeAnimationOptionRepeat": {
+    "ctype": "unsigned long",
+    "value": 8
    },
    "UIViewLayoutRegionAdaptivityAxisHorizontal": {
     "ctype": "unsigned long",
@@ -22307,6 +24681,86 @@
    "kCGTextStrokeClip": {
     "ctype": "int",
     "value": 5
+   },
+   "kvImageBackgroundColorFill": {
+    "ctype": "int",
+    "value": 4
+   },
+   "kvImageBufferSizeMismatch": {
+    "ctype": "int",
+    "value": -21774
+   },
+   "kvImageCopyInPlace": {
+    "ctype": "int",
+    "value": 2
+   },
+   "kvImageDoNotTile": {
+    "ctype": "int",
+    "value": 16
+   },
+   "kvImageEdgeExtend": {
+    "ctype": "int",
+    "value": 8
+   },
+   "kvImageGetTempBufferSize": {
+    "ctype": "int",
+    "value": 128
+   },
+   "kvImageHighQualityResampling": {
+    "ctype": "int",
+    "value": 32
+   },
+   "kvImageInvalidEdgeStyle": {
+    "ctype": "int",
+    "value": -21768
+   },
+   "kvImageInvalidKernelSize": {
+    "ctype": "int",
+    "value": -21767
+   },
+   "kvImageInvalidOffset_X": {
+    "ctype": "int",
+    "value": -21769
+   },
+   "kvImageInvalidOffset_Y": {
+    "ctype": "int",
+    "value": -21770
+   },
+   "kvImageInvalidParameter": {
+    "ctype": "int",
+    "value": -21773
+   },
+   "kvImageLeaveAlphaUnchanged": {
+    "ctype": "int",
+    "value": 1
+   },
+   "kvImageMemoryAllocationError": {
+    "ctype": "int",
+    "value": -21771
+   },
+   "kvImageNoError": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNoFlags": {
+    "ctype": "int",
+    "value": 0
+   },
+   "kvImageNullPointerArgument": {
+    "ctype": "int",
+    "value": -21772
+   },
+   "kvImageRoiLargerThanInputBuffer": {
+    "ctype": "int",
+    "value": -21766
+   },
+   "kvImageTruncateKernel": {
+    "ctype": "int",
+    "value": 64
+   },
+   "kvImageUnknownFlagsBit": {
+    "ctype": "int",
+    "value": -21775
    }
   },
   "exprs": {
@@ -22657,6 +25111,28 @@
      "offset": 8,
      "size": 8
     }
+   },
+   "vImage_Buffer": {
+    "data": {
+     "ctype": "void *",
+     "offset": 0,
+     "size": 8
+    },
+    "height": {
+     "ctype": "unsigned long",
+     "offset": 8,
+     "size": 8
+    },
+    "rowBytes": {
+     "ctype": "unsigned long",
+     "offset": 24,
+     "size": 8
+    },
+    "width": {
+     "ctype": "unsigned long",
+     "offset": 16,
+     "size": 8
+    }
    }
   },
   "inits": {
@@ -22669,6 +25145,10 @@
    "UILayoutPriorityRequired": "00007a44"
   },
   "missing": [
+   "consts/NSItemProviderFileOptionsOpenInPlace/ctype",
+   "consts/NSItemProviderFileOptionsOpenInPlace/value",
+   "consts/NSItemProviderRepresentationVisibilityGroup/ctype",
+   "consts/NSItemProviderRepresentationVisibilityGroup/value",
    "consts/NSURLBookmarkCreationWithSecurityScope/ctype",
    "consts/NSURLBookmarkCreationWithSecurityScope/value",
    "consts/NSURLSessionTaskPriorityDefault/value",
@@ -22687,7 +25167,23 @@
    "consts/UIPressTypePageUp/ctype",
    "consts/UIPressTypePageUp/value",
    "consts/UITableViewAutomaticDimension/value",
+   "consts/UITextFieldDidEndEditingReasonCancelled/ctype",
+   "consts/UITextFieldDidEndEditingReasonCancelled/value",
    "consts/UIViewNoIntrinsicMetric/value",
+   "consts/kCALayerHeightSizable/ctype",
+   "consts/kCALayerHeightSizable/value",
+   "consts/kCALayerMaxXMargin/ctype",
+   "consts/kCALayerMaxXMargin/value",
+   "consts/kCALayerMaxYMargin/ctype",
+   "consts/kCALayerMaxYMargin/value",
+   "consts/kCALayerMinXMargin/ctype",
+   "consts/kCALayerMinXMargin/value",
+   "consts/kCALayerMinYMargin/ctype",
+   "consts/kCALayerMinYMargin/value",
+   "consts/kCALayerNotSizable/ctype",
+   "consts/kCALayerNotSizable/value",
+   "consts/kCALayerWidthSizable/ctype",
+   "consts/kCALayerWidthSizable/value",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/ctype",
    "consts/kCFCoreFoundationVersionNumber_iOS_15_0/value",
    "inits/UIMinimumKeepAliveTimeout",
@@ -22699,6 +25195,10 @@
    "syms/NSParameterAssert(1)",
    "syms/UIPresentationControllerDismissalTransitionDidEndCompletedKey",
    "syms/UITraitCollectionDidChangeNotification",
+   "types/CAAutoresizingMask/align",
+   "types/CAAutoresizingMask/ctype",
+   "types/CAAutoresizingMask/kind",
+   "types/CAAutoresizingMask/size",
    "types/NSTextContentType/align",
    "types/NSTextContentType/ctype",
    "types/NSTextContentType/kind",
@@ -23450,6 +25950,9 @@
    "UIKeyboardWillShowNotification": [
     "UIKeyboardWillShowNotification"
    ],
+   "UILayoutFittingCompressedSize": [
+    "UILayoutFittingCompressedSize"
+   ],
    "UIMinimumKeepAliveTimeout": [
     "UIMinimumKeepAliveTimeout"
    ],
@@ -23492,6 +25995,8 @@
    "UIScrollViewDecelerationRateNormal": [
     "UIScrollViewDecelerationRateNormal"
    ],
+   "UIStackViewSpacingUseDefault": [],
+   "UIStackViewSpacingUseSystem": [],
    "UITableViewAutomaticDimension": [
     "UITableViewAutomaticDimension"
    ],
@@ -23632,6 +26137,9 @@
    ],
    "UITextViewTextDidEndEditingNotification": [
     "UITextViewTextDidEndEditingNotification"
+   ],
+   "UITrackingRunLoopMode": [
+    "UITrackingRunLoopMode"
    ],
    "UIViewNoIntrinsicMetric": [
     "UIViewNoIntrinsicMetric"
@@ -23834,6 +26342,12 @@
    "kCFBooleanTrue": [
     "kCFBooleanTrue"
    ],
+   "kCFHTTPVersion1_1": [
+    "kCFHTTPVersion1_1"
+   ],
+   "kCFHTTPVersion2_0": [
+    "kCFHTTPVersion2_0"
+   ],
    "kCFNull": [
     "kCFNull"
    ],
@@ -23852,6 +26366,9 @@
    ],
    "kCGColorSpaceSRGB": [
     "kCGColorSpaceSRGB"
+   ],
+   "vImageBoxConvolve_ARGB8888(0, 0, 0, 0, 0, 1, 1, 0, 0)": [
+    "vImageBoxConvolve_ARGB8888"
    ]
   },
   "types": {
@@ -24238,6 +26755,12 @@
     "ctype": "other",
     "kind": "struct",
     "size": 32
+   },
+   "NSDirectionalRectEdge": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
    },
    "NSDirectoryEnumerationOptions": {
     "align": 8,
@@ -24731,6 +27254,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIAlertControllerSeverity": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIAlertControllerStyle": {
     "align": 8,
     "ctype": "long",
@@ -24810,6 +27339,12 @@
     "size": 8
    },
    "UIBarStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIBaselineAdjustment": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -24930,6 +27465,12 @@
     "size": 8
    },
    "UIDocumentBrowserImportMode": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UIDynamicItemCollisionBoundsType": {
     "align": 8,
     "ctype": "unsigned long",
     "kind": "integer",
@@ -25271,6 +27812,12 @@
     "kind": "real",
     "size": 8
    },
+   "UIScrollViewIndexDisplayMode": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIScrollViewIndicatorStyle": {
     "align": 8,
     "ctype": "long",
@@ -25331,13 +27878,43 @@
     "kind": "integer",
     "size": 8
    },
+   "UISwipeGestureRecognizerDirection": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UISwitchStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
     "size": 8
    },
+   "UISystemAnimation": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
    "UITabBarItemPositioning": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellAccessoryType": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellEditingStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITableViewCellFocusStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -25380,6 +27957,12 @@
     "size": 8
    },
    "UITextAlignment": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "UITextAlternativeStyle": {
     "align": 8,
     "ctype": "long",
     "kind": "integer",
@@ -25545,6 +28128,12 @@
     "kind": "integer",
     "size": 8
    },
+   "UIVibrancyEffectStyle": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
    "UIViewAnimationCurve": {
     "align": 8,
     "ctype": "long",
@@ -25628,6 +28217,30 @@
     "ctype": "unsigned short",
     "kind": "integer",
     "size": 2
+   },
+   "vImagePixelCount": {
+    "align": 8,
+    "ctype": "unsigned long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Buffer": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 32
+   },
+   "vImage_Error": {
+    "align": 8,
+    "ctype": "long",
+    "kind": "integer",
+    "size": 8
+   },
+   "vImage_Flags": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
    }
   }
  }
