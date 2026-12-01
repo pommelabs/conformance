@@ -1,0 +1,16 @@
+PODS:
+  - PLGreeting (1.0.0)
+
+DEPENDENCIES:
+  - PLGreeting (from `LocalPods/PLGreeting`)
+
+EXTERNAL SOURCES:
+  PLGreeting:
+    :path: LocalPods/PLGreeting
+
+SPEC CHECKSUMS:
+  PLGreeting: becb66f8985df284ac8b524b232917f55f05817d
+
+PODFILE CHECKSUM: 6a15f60330c6baef4da7accadb129ee2ad67c6f1
+
+COCOAPODS: 1.17.0

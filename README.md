@@ -14,6 +14,8 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | --- | --- |
 | [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app with a scene delegate. No storyboards, asset catalogs or Swift. |
 | [hello-assets](apps/hello-assets) | hello-objc plus an asset catalog (app icon, named colour, 1x/2x/3x image) and a launch storyboard. Exercises `actool` and `ibtool`. |
+| [hello-swift](apps/hello-swift) | hello-objc in Swift: `@main`, a struct, string interpolation. Exercises swiftc and the Swift overlays. |
+| [hello-deps](apps/hello-deps) | hello-swift with an Objective-C pod (CocoaPods, from a local podspec) and a Swift package (swift-collections' `DequeModule`). Exercises `pod install`, workspaces and package resolution. |
 
 Planned next: an Objective-C app with an asset catalog and launch storyboard,
 then SwiftUI, Flutter and Expo apps.
@@ -25,6 +27,7 @@ apps/<name>/
   <Name>.xcodeproj      the project, with a shared scheme
   <Name>/               sources
   app.json              scheme and what the built .ipa must contain
+  Podfile, Podfile.lock CocoaPods apps: check-app.sh runs `pod install` first
 scripts/check-app.sh    archive, export and check one app
 ```
 
