@@ -1,0 +1,158 @@
+[
+  {
+    "Appearances" : {
+      "UIAppearanceAny" : 0
+    },
+    "AssetStorageVersion" : "banane-0.1.0",
+    "Authoring Tool" : "banane-0.1.0",
+    "CoreUIVersion" : 1011,
+    "DumpToolVersion" : 1011.4,
+    "Key Format" : [
+      "kCRThemeAppearanceName",
+      "kCRThemeLocalizationName",
+      "kCRThemeScaleName",
+      "kCRThemeIdiomName",
+      "kCRThemeSubtypeName",
+      "kCRThemeDimension2Name",
+      "kCRThemeIdentifierName",
+      "kCRThemeElementName",
+      "kCRThemePartName"
+    ],
+    "MainVersion" : "@(#)PROGRAM:banane-0.1.0",
+    "Platform" : "ios",
+    "PlatformVersion" : "15.0",
+    "SchemaVersion" : 2,
+    "StorageVersion" : 17,
+    "Timestamp" : 1796125831
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.78400000000000003,
+      0.157,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "BrandColor",
+    "NameIdentifier" : 20924,
+    "Scale" : 1,
+    "SHA1Digest" : "F0A63378DBCF4BF2A915DB793C6001EB217D6D5BC9BD9D9957C670A4B14E21AC",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 46718,
+    "Opaque" : false,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "icon-1024.png",
+    "Scale" : 1,
+    "SHA1Digest" : "D20FA09687536ED06D4B3A759B129B6B9812767827D30072B1052DFDD5F56D0C",
+    "SizeOnDisk" : 4194608
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 46718,
+    "Opaque" : false,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "icon-1024.png",
+    "Scale" : 1,
+    "SHA1Digest" : "D20FA09687536ED06D4B3A759B129B6B9812767827D30072B1052DFDD5F56D0C",
+    "SizeOnDisk" : 4194608
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 62483,
+    "Opaque" : false,
+    "PixelHeight" : 100,
+    "PixelWidth" : 100,
+    "RenditionName" : "logo.png",
+    "Scale" : 1,
+    "SHA1Digest" : "114063FEB57803BA82037100C625D77B2002413E334452392D5907FA5B13E501",
+    "SizeOnDisk" : 41904,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 62483,
+    "Opaque" : false,
+    "PixelHeight" : 200,
+    "PixelWidth" : 200,
+    "RenditionName" : "logo@2x.png",
+    "Scale" : 2,
+    "SHA1Digest" : "58873E417FFFA8EA58C6789287279946529768A1684FCB4A46D13D12078CE06B",
+    "SizeOnDisk" : 160304,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 62483,
+    "Opaque" : false,
+    "PixelHeight" : 300,
+    "PixelWidth" : 300,
+    "RenditionName" : "logo@3x.png",
+    "Scale" : 3,
+    "SHA1Digest" : "B76CB6AFF6B62DCFC727887D9C549A289B39DC2612C8478B06FDD7CD7EBC06CC",
+    "SizeOnDisk" : 365104,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 46718,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:phone"
+    ]
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 46718,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:pad"
+    ]
+  }
+]
