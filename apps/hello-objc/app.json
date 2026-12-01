@@ -1,12 +1,17 @@
 {
   "name": "hello-objc",
-  "description": "One-screen Objective-C UIKit app: app delegate, view controller and a label. No storyboards, asset catalogs or Swift.",
+  "description": "One-screen Objective-C UIKit app using a scene delegate (required from iOS 27): app delegate, scene delegate, view controller and a label. No storyboards, asset catalogs or Swift.",
   "kind": "objc",
   "project": "HelloObjC.xcodeproj",
   "scheme": "HelloObjC",
   "expect": {
     "bundle_identifier": "dev.pommelabs.conformance.HelloObjC",
     "executable": "HelloObjC",
-    "files": ["HelloObjC", "Info.plist", "PkgInfo", "_CodeSignature/CodeResources"]
+    "files": [
+      "HelloObjC",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
   }
 }

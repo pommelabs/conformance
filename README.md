@@ -12,7 +12,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 
 | App | What it covers |
 | --- | --- |
-| [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app. No storyboards, asset catalogs or Swift. |
+| [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app with a scene delegate. No storyboards, asset catalogs or Swift. |
 
 Planned next: an Objective-C app with an asset catalog and launch storyboard,
 then SwiftUI, Flutter and Expo apps.
