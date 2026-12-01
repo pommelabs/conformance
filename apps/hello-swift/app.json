@@ -1,0 +1,17 @@
+{
+  "name": "hello-swift",
+  "description": "hello-objc written in Swift: an @main app delegate, a scene delegate and a view controller with two labels, using a struct, string interpolation and array methods. Exercises swiftc, the Swift standard library and the Foundation and UIKit overlays.",
+  "kind": "swift",
+  "project": "HelloSwift.xcodeproj",
+  "scheme": "HelloSwift",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloSwift",
+    "executable": "HelloSwift",
+    "files": [
+      "HelloSwift",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
