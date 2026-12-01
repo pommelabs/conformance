@@ -1,0 +1,10 @@
+2557	./AppIcon60x60@2x.png
+3134	./AppIcon76x76@2x~ipad.png
+36584	./Assets.car
+68912	./HelloAssets
+1503	./Info.plist
+258	./LaunchScreen.storyboardc/Info.plist
+2042	./LaunchScreen.storyboardc/LSc-01-VC0-view-LSc-01-VW0.nib
+924	./LaunchScreen.storyboardc/UIViewController-LSc-01-VC0.nib
+8	./PkgInfo
+3391	./_CodeSignature/CodeResources
