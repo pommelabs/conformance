@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Lbl-01-VC0">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="Lbl-01-SC0">
+            <objects>
+                <viewController id="Lbl-01-VC0" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Lbl-01-VW0">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title text" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lbl-01-LB1">
+                                <rect key="frame" x="20" y="400" width="353" height="43"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
+                                <color key="textColor" red="0.2" green="0.4" blue="0.6" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lbl-01-LB2">
+                                <rect key="frame" x="20" y="463" width="353" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Lbl-01-SA0"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Lbl-01-LB1" firstAttribute="centerY" secondItem="Lbl-01-VW0" secondAttribute="centerY" multiplier="0.8" id="Lbl-01-C01"/>
+                            <constraint firstItem="Lbl-01-LB1" firstAttribute="leading" secondItem="Lbl-01-SA0" secondAttribute="leading" constant="20" id="Lbl-01-C02"/>
+                            <constraint firstItem="Lbl-01-SA0" firstAttribute="trailing" secondItem="Lbl-01-LB1" secondAttribute="trailing" constant="20" id="Lbl-01-C03"/>
+                            <constraint firstItem="Lbl-01-LB2" firstAttribute="top" secondItem="Lbl-01-LB1" secondAttribute="bottom" constant="20" id="Lbl-01-C04"/>
+                            <constraint firstItem="Lbl-01-LB2" firstAttribute="leading" secondItem="Lbl-01-LB1" secondAttribute="leading" id="Lbl-01-C05"/>
+                            <constraint firstItem="Lbl-01-LB2" firstAttribute="trailing" secondItem="Lbl-01-LB1" secondAttribute="trailing" id="Lbl-01-C06"/>
+                            <constraint firstItem="Lbl-01-SA0" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Lbl-01-LB2" secondAttribute="bottom" constant="8" id="Lbl-01-C07"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Lbl-01-FR0" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
