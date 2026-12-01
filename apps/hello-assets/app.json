@@ -1,0 +1,20 @@
+{
+  "name": "hello-assets",
+  "description": "hello-objc plus resources: an asset catalog (app icon, accent colour, a named colour and a 1x/2x/3x image, loaded with colorNamed: and imageNamed:) and a launch storyboard. Exercises actool and ibtool.",
+  "kind": "objc",
+  "project": "HelloAssets.xcodeproj",
+  "scheme": "HelloAssets",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloAssets",
+    "executable": "HelloAssets",
+    "files": [
+      "HelloAssets",
+      "Info.plist",
+      "PkgInfo",
+      "Assets.car",
+      "AppIcon60x60@2x.png",
+      "LaunchScreen.storyboardc/Info.plist",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
