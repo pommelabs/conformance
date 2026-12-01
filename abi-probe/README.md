@@ -29,3 +29,16 @@ python3 abi-probe/probe.py diff abi-probe/reference/xcode-27.2.json /tmp/cerise-
 
 Names come from the C standard, POSIX and public man pages. Add a name to
 `spec.py` when a header needs it, then remeasure on the Mac.
+
+## Frameworks
+
+`spec_apple.py` lists Foundation, UIKit, QuartzCore, CoreGraphics and
+CoreFoundation names from Apple's public API documentation (enum cases,
+option flags, struct layouts, extern constants), compiled as Objective-C:
+
+```sh
+python3 abi-probe/probe.py --spec spec_apple measure --clang "xcrun clang" \
+  --sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+  --sim-sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+  --out abi-probe/reference/xcode-27.2-apple.json
+```

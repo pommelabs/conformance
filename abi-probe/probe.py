@@ -3,6 +3,7 @@
 
     probe.py measure --clang CLANG --sdk DEVICE_SDK --sim-sdk SIM_SDK --out FILE.json
     probe.py diff REFERENCE.json OTHER.json
+    probe.py --spec spec_apple measure ...   (frameworks, as Objective-C)
 
 `measure` generates one C file from spec.py, compiles it to assembly for
 arm64 iOS, arm64 simulator and x86_64 simulator, and reads every value back
@@ -38,7 +39,9 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import spec  # noqa: E402
+import importlib  # noqa: E402
+
+spec = None  # set by main() from --spec
 
 TARGETS = [
     ("arm64-apple-ios15.1", "sdk"),
@@ -67,6 +70,10 @@ def ctype(expr):
 
 def guard_name(h):
     return "HAVE_" + re.sub(r"[^A-Za-z0-9]", "_", h)
+
+
+def lang():
+    return getattr(spec, "LANG", "c")
 
 
 def generate():
@@ -226,7 +233,7 @@ def usable_headers(clang, sdk, target, headers, workdir):
     for h in headers:
         open(cpath, "w").write(f"#include <sys/types.h>\n#include <{h}>\n")
         cmd = shlex.split(clang) + ["-target", target, "-isysroot", sdk, "-std=gnu11",
-                                    "-fsyntax-only", "-w", cpath]
+                                    "-x", lang(), "-fsyntax-only", "-w", cpath]
         if h == "sys/types.h":
             open(cpath, "w").write("#include <sys/types.h>\n")
         if subprocess.run(cmd, capture_output=True).returncode == 0:
@@ -251,7 +258,8 @@ def compile_target(clang, sdk, target, head, body, lines, headers, workdir):
         spath = os.path.join(workdir, f"probe-{target}.s")
         open(cpath, "w").write(c)
         cmd = shlex.split(clang) + ["-target", target, "-isysroot", sdk, "-std=gnu11",
-                                    "-O0", "-S", "-w", "-ferror-limit=0", cpath, "-o", spath]
+                                    "-x", lang(), "-O0", "-S", "-w", "-ferror-limit=0",
+                                    cpath, "-o", spath]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             return open(spath).read(), missing
@@ -346,7 +354,10 @@ def diff(args):
 
 
 def main():
+    global spec
     ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", default="spec",
+                    help="spec module: spec (C and POSIX) or spec_apple (frameworks)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("measure")
     m.add_argument("--clang", required=True)
@@ -359,6 +370,7 @@ def main():
     d.add_argument("--only-mismatches", action="store_true",
                    help="ignore names the other side lacks")
     args = ap.parse_args()
+    spec = importlib.import_module(args.spec)
     (measure if args.cmd == "measure" else diff)(args)
 
 
