@@ -1,0 +1,256 @@
+[
+    {
+        "contents": {
+            "guid": "354fcc05a973cf46ea64ce505000f877",
+            "name": "HelloObjC",
+            "path": "$SRCROOT/HelloObjC.xcodeproj/project.xcworkspace",
+            "projects": [
+                "PROJECT@v11_mod=96c04106fad9f833c1865ece20f254ff_hash=20168f7df8eac1b54f7f89ae4564c4f0plugins=1OJSG6M1FOV3XYQCBH7Z29RZ0FPR9XDE1"
+            ]
+        },
+        "signature": "WORKSPACE@v11_hash=(null)_subobjects=6b8ab160f0df5023fe92c350d6cc65a3",
+        "type": "workspace"
+    },
+    {
+        "contents": {
+            "appPreferencesBuildSettings": {},
+            "buildConfigurations": [
+                {
+                    "buildSettings": {
+                        "ALWAYS_SEARCH_USER_PATHS": "NO",
+                        "CLANG_ENABLE_MODULES": "YES",
+                        "CLANG_ENABLE_OBJC_ARC": "YES",
+                        "CLANG_WARN_UNREACHABLE_CODE": "YES",
+                        "COPY_PHASE_STRIP": "NO",
+                        "DEBUG_INFORMATION_FORMAT": "dwarf",
+                        "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+                        "GCC_C_LANGUAGE_STANDARD": "gnu17",
+                        "GCC_OPTIMIZATION_LEVEL": "0",
+                        "GCC_PREPROCESSOR_DEFINITIONS": "DEBUG=1 $(inherited)",
+                        "IPHONEOS_DEPLOYMENT_TARGET": "15.0",
+                        "ONLY_ACTIVE_ARCH": "YES",
+                        "SDKROOT": "iphoneos"
+                    },
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f031d63cab4a1f242f9b66e5f4db26bcf3",
+                    "name": "Debug"
+                },
+                {
+                    "buildSettings": {
+                        "ALWAYS_SEARCH_USER_PATHS": "NO",
+                        "CLANG_ENABLE_MODULES": "YES",
+                        "CLANG_ENABLE_OBJC_ARC": "YES",
+                        "CLANG_WARN_UNREACHABLE_CODE": "YES",
+                        "COPY_PHASE_STRIP": "NO",
+                        "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+                        "ENABLE_NS_ASSERTIONS": "NO",
+                        "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+                        "GCC_C_LANGUAGE_STANDARD": "gnu17",
+                        "IPHONEOS_DEPLOYMENT_TARGET": "15.0",
+                        "SDKROOT": "iphoneos",
+                        "VALIDATE_PRODUCT": "YES"
+                    },
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f020319d3cb98ac838887f88dd13b325af",
+                    "name": "Release"
+                }
+            ],
+            "classPrefix": "",
+            "defaultConfigurationName": "Release",
+            "developmentRegion": "en",
+            "groupTree": {
+                "children": [
+                    {
+                        "children": [
+                            {
+                                "fileType": "sourcecode.c.h",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f0a397107dd9265e4cd8eaae3927a529c6",
+                                "path": "AppDelegate.h",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.objc",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f016bb49f2e4569e0ca821bffc517c97c0",
+                                "path": "AppDelegate.m",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.h",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f019b6c0dbd71a0d022102db977c956b60",
+                                "path": "SceneDelegate.h",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.objc",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f0428e2db981738cf3a90b24c7208e1241",
+                                "path": "SceneDelegate.m",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.h",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f093b38bfd73dcef4e05f430f435923251",
+                                "path": "ViewController.h",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.objc",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f0af2dc034e3380f4885f7bc8f97cbe6c7",
+                                "path": "ViewController.m",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "text.plist.xml",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f0927f84699255ad8aea2867338978a44c",
+                                "path": "Info.plist",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            },
+                            {
+                                "fileType": "sourcecode.c.objc",
+                                "guid": "20168f7df8eac1b54f7f89ae4564c4f025f2659f9a963a8840bf4117c6228434",
+                                "path": "main.m",
+                                "sourceTree": "<group>",
+                                "type": "file"
+                            }
+                        ],
+                        "guid": "20168f7df8eac1b54f7f89ae4564c4f0cf56c6a8d083ba795eeedc79b61de392",
+                        "name": "HelloObjC",
+                        "path": "HelloObjC",
+                        "sourceTree": "<group>",
+                        "type": "group"
+                    },
+                    {
+                        "guid": "20168f7df8eac1b54f7f89ae4564c4f09d6581212c0698e963a00394366ef1b2",
+                        "name": "Products",
+                        "path": "",
+                        "sourceTree": "<group>",
+                        "type": "group"
+                    }
+                ],
+                "guid": "20168f7df8eac1b54f7f89ae4564c4f07cdd9b7650803c2e32d045dd73bd93af",
+                "name": "HelloObjC",
+                "path": "",
+                "sourceTree": "<group>",
+                "type": "group"
+            },
+            "guid": "20168f7df8eac1b54f7f89ae4564c4f0",
+            "knownRegions": [
+                "en",
+                "Base"
+            ],
+            "path": "$SRCROOT/HelloObjC.xcodeproj",
+            "projectDirectory": "$SRCROOT",
+            "targets": [
+                "TARGET@v11_hash=009b3463a643a1c5972846210b065329"
+            ]
+        },
+        "signature": "PROJECT@v11_mod=96c04106fad9f833c1865ece20f254ff_hash=20168f7df8eac1b54f7f89ae4564c4f0plugins=1OJSG6M1FOV3XYQCBH7Z29RZ0FPR9XDE1",
+        "type": "project"
+    },
+    {
+        "contents": {
+            "buildConfigurations": [
+                {
+                    "buildSettings": {
+                        "CODE_SIGN_STYLE": "Automatic",
+                        "CURRENT_PROJECT_VERSION": "1",
+                        "GENERATE_INFOPLIST_FILE": "YES",
+                        "INFOPLIST_FILE": "HelloObjC/Info.plist",
+                        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+                        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+                        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+                        "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks",
+                        "MARKETING_VERSION": "1.0",
+                        "PRODUCT_BUNDLE_IDENTIFIER": "dev.pommelabs.conformance.$(PRODUCT_NAME:rfc1034identifier)",
+                        "PRODUCT_NAME": "$(TARGET_NAME)",
+                        "TARGETED_DEVICE_FAMILY": "1,2"
+                    },
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f0c73e622911ef9d9ab0581d69c1189215",
+                    "name": "Debug"
+                },
+                {
+                    "buildSettings": {
+                        "CODE_SIGN_STYLE": "Automatic",
+                        "CURRENT_PROJECT_VERSION": "1",
+                        "GENERATE_INFOPLIST_FILE": "YES",
+                        "INFOPLIST_FILE": "HelloObjC/Info.plist",
+                        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+                        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+                        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+                        "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks",
+                        "MARKETING_VERSION": "1.0",
+                        "PRODUCT_BUNDLE_IDENTIFIER": "dev.pommelabs.conformance.$(PRODUCT_NAME:rfc1034identifier)",
+                        "PRODUCT_NAME": "$(TARGET_NAME)",
+                        "TARGETED_DEVICE_FAMILY": "1,2"
+                    },
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f02988aa7dadc361666c5554a7d604f8c8",
+                    "name": "Release"
+                }
+            ],
+            "buildPhases": [
+                {
+                    "buildFiles": [
+                        {
+                            "fileReference": "20168f7df8eac1b54f7f89ae4564c4f0af2dc034e3380f4885f7bc8f97cbe6c7",
+                            "guid": "20168f7df8eac1b54f7f89ae4564c4f071a25268d3abd3d14e886c178c76eeab"
+                        },
+                        {
+                            "fileReference": "20168f7df8eac1b54f7f89ae4564c4f016bb49f2e4569e0ca821bffc517c97c0",
+                            "guid": "20168f7df8eac1b54f7f89ae4564c4f087d9917d4c3e3336d50c4a1e2b0a335b"
+                        },
+                        {
+                            "fileReference": "20168f7df8eac1b54f7f89ae4564c4f0428e2db981738cf3a90b24c7208e1241",
+                            "guid": "20168f7df8eac1b54f7f89ae4564c4f08d7960a9c83026291a16503abaf2ceac"
+                        },
+                        {
+                            "fileReference": "20168f7df8eac1b54f7f89ae4564c4f025f2659f9a963a8840bf4117c6228434",
+                            "guid": "20168f7df8eac1b54f7f89ae4564c4f0e5f2642d590a09137c3d01327fff2904"
+                        }
+                    ],
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f04174edf6c8a531f60b69a4954d596527",
+                    "type": "com.apple.buildphase.sources"
+                },
+                {
+                    "buildFiles": [],
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f014efb8b024beb53e37eee9d38761033c",
+                    "type": "com.apple.buildphase.frameworks"
+                },
+                {
+                    "buildFiles": [],
+                    "guid": "20168f7df8eac1b54f7f89ae4564c4f0f7424e24e2f0241b8f4111f8af05a338",
+                    "type": "com.apple.buildphase.resources"
+                }
+            ],
+            "buildRules": [],
+            "dependencies": [],
+            "guid": "20168f7df8eac1b54f7f89ae4564c4f075d292f74331dd4584566b72d42df8c1",
+            "name": "HelloObjC",
+            "predominantSourceCodeLanguage": "Xcode.SourceCodeLanguage.Objective-C",
+            "productReference": {
+                "guid": "20168f7df8eac1b54f7f89ae4564c4f08b0aa2cae6848587ebbc11a452e06028",
+                "name": "HelloObjC.app",
+                "type": "product"
+            },
+            "productTypeIdentifier": "com.apple.product-type.application",
+            "provisioningSourceData": [
+                {
+                    "bundleIdentifierFromInfoPlist": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+                    "configurationName": "Debug",
+                    "provisioningStyle": 0
+                },
+                {
+                    "bundleIdentifierFromInfoPlist": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+                    "configurationName": "Release",
+                    "provisioningStyle": 0
+                }
+            ],
+            "type": "standard"
+        },
+        "signature": "TARGET@v11_hash=009b3463a643a1c5972846210b065329",
+        "type": "target"
+    }
+]
