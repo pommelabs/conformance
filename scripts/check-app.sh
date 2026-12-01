@@ -40,22 +40,36 @@ for f in $(json '" ".join(d["expect"]["files"])'); do
 done
 got=$(python3 -c "import plistlib; print(plistlib.load(open('$appdir/Info.plist','rb'))['CFBundleIdentifier'])")
 [ "$got" = "$bundle_id" ] || { echo "FAIL: bundle identifier $got, expected $bundle_id" >&2; exit 1; }
-python3 - "$appdir/$executable" <<'PY'
+# iOS 27 terminates apps that don't adopt the scene life cycle.
+python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open('$appdir/Info.plist','rb')))" ||
+  { echo "FAIL: Info.plist has no UIApplicationSceneManifest" >&2; exit 1; }
+min_sdk=$(json 'd["expect"].get("min_sdk", "27.0")')
+python3 - "$appdir/$executable" "$min_sdk" <<'PY'
 import struct, sys
 data = open(sys.argv[1], 'rb').read()
+min_sdk = tuple(int(x) for x in sys.argv[2].split('.'))
+def ver(v): return (v >> 16, (v >> 8) & 0xff)
 magic, cputype = struct.unpack_from('<II', data, 0)
 assert magic == 0xfeedfacf, 'not a 64-bit Mach-O'
 assert cputype == 0x0100000c, 'not arm64'
 ncmds = struct.unpack_from('<I', data, 16)[0]
-off, cmds = 32, set()
+off, cmds, rpaths = 32, set(), []
 for _ in range(ncmds):
     cmd, size = struct.unpack_from('<II', data, off)
     cmds.add(cmd)
     if cmd == 0x32:  # LC_BUILD_VERSION
-        platform = struct.unpack_from('<I', data, off + 8)[0]
+        platform, minos, sdk = struct.unpack_from('<III', data, off + 8)
         assert platform == 2, f'platform {platform}, expected iOS (2)'
+        # Frameworks change behaviour based on the SDK an app was built against.
+        assert ver(sdk) >= min_sdk, f'built against SDK {ver(sdk)}, expected {min_sdk} or later'
+        assert ver(sdk) >= ver(minos), 'SDK older than the deployment target'
+    if cmd == 0x8000001c:  # LC_RPATH
+        name_off = struct.unpack_from('<I', data, off + 8)[0]
+        rpaths.append(data[off + name_off:off + size].split(b'\0')[0])
     off += size
 assert 0x1d in cmds, 'no code signature'
 assert 0x32 in cmds, 'no LC_BUILD_VERSION'
+# Newer dyld refuses to launch binaries with a duplicate LC_RPATH.
+assert len(rpaths) == len(set(rpaths)), f'duplicate LC_RPATH: {rpaths}'
 PY
 echo "PASS: $(basename "$app_dir") -> $ipa"
