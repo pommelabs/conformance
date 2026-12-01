@@ -134,7 +134,7 @@ def generate():
                     f"(long long)(__INTPTR_TYPE__)({expr});")
         elif kind == "syms":
             text = (f"__attribute__((used)) void probe_{i}(void) "
-                    f"{{ __auto_type __v = ({expr}); (void)__v; }}")
+                    f"{{ (void)({expr}); }}")
         else:
             typ, init = expr
             text = f"__attribute__((used)) const {typ} probe_{i} = {init};"
