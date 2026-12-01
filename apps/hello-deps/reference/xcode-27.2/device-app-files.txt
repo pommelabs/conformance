@@ -1,0 +1,4 @@
+.
+./HelloDeps
+./Info.plist
+./PkgInfo

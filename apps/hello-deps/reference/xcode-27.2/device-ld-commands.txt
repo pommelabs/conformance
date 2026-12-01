@@ -1,0 +1,74 @@
+Ld $DERIVED_DATA/Build/Products/Release-iphoneos/InternalCollectionsUtilities.o normal (in target 'InternalCollectionsUtilities' from project 'swift-collections')
+    cd $DERIVED_DATA/SourcePackages/checkouts/swift-collections
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -r -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -Os -w -Xlinker -no_warn_duplicate_libraries -F$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F$DERIVED_DATA/Build/Products/Release-iphoneos -iframework /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -iframework /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/Developer/Library/Frameworks -filelist $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/InternalCollectionsUtilities.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/InternalCollectionsUtilities_lto.o -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/InternalCollectionsUtilities_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/InternalCollectionsUtilities.swiftmodule -o $DERIVED_DATA/Build/Products/Release-iphoneos/InternalCollectionsUtilities.o
+
+Libtool $DERIVED_DATA/Build/Products/Release-iphoneos/PLGreeting/libPLGreeting.a normal (in target 'PLGreeting' from project 'Pods')
+    cd $SRCROOT/Pods
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool -static -arch_only arm64 -D -syslibroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -L$DERIVED_DATA/Build/Products/Release-iphoneos/PLGreeting -filelist $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/PLGreeting.build/Objects-normal/arm64/PLGreeting.LinkFileList -dependency_info $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/PLGreeting.build/Objects-normal/arm64/PLGreeting_libtool_dependency_info.dat -o $DERIVED_DATA/Build/Products/Release-iphoneos/PLGreeting/libPLGreeting.a
+
+Libtool $DERIVED_DATA/Build/Products/Release-iphoneos/libPods-HelloDeps.a normal (in target 'Pods-HelloDeps' from project 'Pods')
+    cd $SRCROOT/Pods
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool -static -arch_only arm64 -D -syslibroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -L$DERIVED_DATA/Build/Products/Release-iphoneos -L$DERIVED_DATA/Build/Products/Release-iphoneos/PLGreeting -filelist $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/Pods-HelloDeps.build/Objects-normal/arm64/Pods-HelloDeps.LinkFileList -dependency_info $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/Pods-HelloDeps.build/Objects-normal/arm64/Pods-HelloDeps_libtool_dependency_info.dat -o $DERIVED_DATA/Build/Products/Release-iphoneos/libPods-HelloDeps.a
+
+Ld $DERIVED_DATA/Build/Products/Release-iphoneos/DequeModule.o normal (in target 'DequeModule' from project 'swift-collections')
+    cd $DERIVED_DATA/SourcePackages/checkouts/swift-collections
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -r -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -Os -w -Xlinker -no_warn_duplicate_libraries -F$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F$DERIVED_DATA/Build/Products/Release-iphoneos/PackageFrameworks -F$DERIVED_DATA/Build/Products/Release-iphoneos -iframework /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -iframework /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/Developer/Library/Frameworks -filelist $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/DequeModule.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/DequeModule_lto.o -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/DequeModule_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/DequeModule.swiftmodule -o $DERIVED_DATA/Build/Products/Release-iphoneos/DequeModule.o
+
+Ld $DERIVED_DATA/Build/Products/Release-iphoneos/HelloDeps.app/HelloDeps normal (in target 'HelloDeps' from project 'HelloDeps')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -Os -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L$DERIVED_DATA/Build/Products/Release-iphoneos -L$DERIVED_DATA/Build/Products/Release-iphoneos/PLGreeting -F$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F$DERIVED_DATA/Build/Products/Release-iphoneos/PackageFrameworks -F$DERIVED_DATA/Build/Products/Release-iphoneos -filelist $DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/HelloDeps.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/HelloDeps_lto.o -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/HelloDeps_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/HelloDeps.swiftmodule -ObjC -lPLGreeting -framework Foundation -lPods-HelloDeps -o $DERIVED_DATA/Build/Products/Release-iphoneos/HelloDeps.app/HelloDeps
+
+# File lists referenced above
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/HelloDeps.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/ViewController.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/AppDelegate.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloDeps.build/Release-iphoneos/HelloDeps.build/Objects-normal/arm64/SceneDelegate.o
+$DERIVED_DATA/Build/Products/Release-iphoneos/DequeModule.o
+$DERIVED_DATA/Build/Products/Release-iphoneos/InternalCollectionsUtilities.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/PLGreeting.build/Objects-normal/arm64/PLGreeting.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/PLGreeting.build/Objects-normal/arm64/PLGreeting.o
+$DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/PLGreeting.build/Objects-normal/arm64/PLGreeting-dummy.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/Pods-HelloDeps.build/Objects-normal/arm64/Pods-HelloDeps.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/Pods.build/Release-iphoneos/Pods-HelloDeps.build/Objects-normal/arm64/Pods-HelloDeps-dummy.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/DequeModule.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Codable.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Collection.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+CustomReflectable.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Descriptions.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Equatable.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+ExpressibleByArrayLiteral.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Extras.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Hashable.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque+Testing.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque._Storage.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque._UnsafeHandle.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/Deque.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/_DequeBuffer.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/_DequeBufferHeader.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/_DequeSlot.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/DequeModule-t.build/Objects-normal/arm64/_UnsafeWrappedBuffer.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/InternalCollectionsUtilities.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UnsafeMutableBufferPointer+SE-0370.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UnsafeMutablePointer+SE-0370.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UnsafeRawPointer extensions.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/FixedWidthInteger+roundUpToPowerOfTwo.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/Integer rank.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UInt+first and last set bit.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UInt+reversed.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/_UnsafeBitSet+Index.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/_UnsafeBitSet+_Word.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/_UnsafeBitSet.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/_SortedCollection.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/_UniqueCollection.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/Debugging.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/Descriptions.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/RandomAccessCollection+Offsets.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/Specialize.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UnsafeBufferPointer+Extras.o
+$DERIVED_DATA/Build/Intermediates.noindex/swift-collections.build/Release-iphoneos/InternalCollectionsUtilities-t.build/Objects-normal/arm64/UnsafeMutableBufferPointer+Extras.o
+
