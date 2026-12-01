@@ -1,0 +1,6 @@
+platform :ios, '15.0'
+use_modular_headers!
+
+target 'HelloDeps' do
+  pod 'PLGreeting', :path => 'LocalPods/PLGreeting'
+end

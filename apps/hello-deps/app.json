@@ -1,0 +1,18 @@
+{
+  "name": "hello-deps",
+  "description": "hello-swift with dependencies: an Objective-C pod (a local podspec, installed with CocoaPods as a static library with a module map) and a Swift package (swift-collections' DequeModule, resolved by SwiftPM). Exercises pod install, workspaces, xcconfig-based settings, the CocoaPods script phases and Swift package products.",
+  "kind": "swift",
+  "workspace": "HelloDeps.xcworkspace",
+  "pods": true,
+  "scheme": "HelloDeps",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloDeps",
+    "executable": "HelloDeps",
+    "files": [
+      "HelloDeps",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

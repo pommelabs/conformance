@@ -11,7 +11,9 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
 json() { python3 -c "import json,sys; d=json.load(open('$app_dir/app.json')); print(eval(sys.argv[1]))" "$1"; }
-project=$(json 'd["project"]')
+# Either a project or (for CocoaPods apps) a workspace.
+container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
+pods=$(json 'd.get("pods", False)')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -23,7 +25,11 @@ cat > "$out/ExportOptions.plist" <<PLIST
 PLIST
 
 cd "$app_dir"
-xcodebuild -project "$project" -scheme "$scheme" -configuration Release \
+if [ "$pods" = True ]; then
+  pod install
+fi
+# shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
+xcodebuild $container -scheme "$scheme" -configuration Release \
   -sdk iphoneos -destination generic/platform=iOS \
   -archivePath "$out/$scheme.xcarchive" \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
