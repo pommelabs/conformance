@@ -1,0 +1,133 @@
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -install_name @rpath/HelloSwift.debug.dylib -Xlinker -dead_strip -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift_dependency_info.dat -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -install_name @rpath/HelloSwift.debug.dylib -Xlinker -dead_strip -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift_dependency_info.dat -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/__preview.dylib
+
+CreateUniversalBinary $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/__preview.dylib normal arm64\ x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/__preview.dylib $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/__preview.dylib -output $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/__preview.dylib
+
+SwiftDriver HelloSwift normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftDriver -- /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HelloSwift -Onone @$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target x86_64-apple-ios15.0-simulator -g -module-cache-path $DERIVED_DATA/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path $DERIVED_DATA/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I $DERIVED_DATA/Build/Products/Debug-iphonesimulator -F $DERIVED_DATA/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc $DERIVED_DATA/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-6636dc27d5987ae8ce4688cdf207bdd4.sdkstatcache -output-file-map $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path $DERIVED_DATA/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path $DERIVED_DATA/ModuleCache.noindex -sdk-module-cache-path $DERIVED_DATA/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file $DERIVED_DATA/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift_const_extract_protocols.json -Xcc -iquote -Xcc $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-generated-files.hmap -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-own-target-headers.hmap -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-all-target-headers.hmap -Xcc -iquote -Xcc $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-project-headers.hmap -Xcc -I$DERIVED_DATA/Build/Products/Debug-iphonesimulator/include -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources-normal/x86_64 -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources/x86_64 -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift-Swift.h -working-directory $SRCROOT -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver HelloSwift normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftDriver -- /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HelloSwift -Onone @$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path $DERIVED_DATA/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path $DERIVED_DATA/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I $DERIVED_DATA/Build/Products/Debug-iphonesimulator -F $DERIVED_DATA/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc $DERIVED_DATA/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-6636dc27d5987ae8ce4688cdf207bdd4.sdkstatcache -output-file-map $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path $DERIVED_DATA/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path $DERIVED_DATA/ModuleCache.noindex -sdk-module-cache-path $DERIVED_DATA/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file $DERIVED_DATA/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift_const_extract_protocols.json -Xcc -iquote -Xcc $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-generated-files.hmap -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-own-target-headers.hmap -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-all-target-headers.hmap -Xcc -iquote -Xcc $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-project-headers.hmap -Xcc -I$DERIVED_DATA/Build/Products/Debug-iphonesimulator/include -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources-normal/arm64 -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources/arm64 -Xcc -I$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift-Swift.h -working-directory $SRCROOT -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal x86_64 Compiling\ AppDelegate.swift $SRCROOT/HelloSwift/AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal x86_64 $SRCROOT/HelloSwift/AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ HelloSwift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+
+SwiftCompile normal x86_64 Compiling\ ViewController.swift $SRCROOT/HelloSwift/ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal x86_64 $SRCROOT/HelloSwift/ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile ViewController.swift
+
+SwiftCompile normal x86_64 Compiling\ SceneDelegate.swift $SRCROOT/HelloSwift/SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal x86_64 $SRCROOT/HelloSwift/SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile SceneDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ SceneDelegate.swift $SRCROOT/HelloSwift/SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal arm64 $SRCROOT/HelloSwift/SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile SceneDelegate.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ HelloSwift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal arm64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift $SRCROOT/HelloSwift/AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal arm64 $SRCROOT/HelloSwift/AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ ViewController.swift $SRCROOT/HelloSwift/ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftCompile normal arm64 $SRCROOT/HelloSwift/ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-SwiftPerFileCompile ViewController.swift
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for HelloSwift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for HelloSwift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling SceneDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AppDelegate.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift.debug.dylib normal arm64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -filelist $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.LinkFileList -install_name @rpath/HelloSwift.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift.debug.dylib
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ViewController.swift (in target 'HelloSwift' from project 'HelloSwift')
+
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift.debug.dylib normal x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -filelist $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.LinkFileList -install_name @rpath/HelloSwift.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift.debug.dylib
+
+CreateUniversalBinary $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/HelloSwift.debug.dylib normal arm64\ x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift.debug.dylib $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift.debug.dylib -output $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/HelloSwift.debug.dylib
+
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift normal x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-ExecutorLinkFileList-normal-x86_64.txt $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift.debug.dylib -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift
+
+Ld $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift normal arm64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L$DERIVED_DATA/Build/Products/Debug-iphonesimulator -F$DERIVED_DATA/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/HelloSwift-ExecutorLinkFileList-normal-arm64.txt $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift.debug.dylib -o $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift
+
+CreateUniversalBinary $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/HelloSwift normal arm64\ x86_64 (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/Binary/HelloSwift $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/Binary/HelloSwift -output $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/HelloSwift
+
+CopySwiftLibs $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app (in target 'HelloSwift' from project 'HelloSwift')
+    cd $SRCROOT
+    builtin-swiftStdLibTool --copy --verbose --scan-executable $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/HelloSwift.debug.dylib --scan-folder $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/Frameworks --scan-folder $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/PlugIns --scan-folder $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/SystemExtensions --scan-folder $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination $DERIVED_DATA/Build/Products/Debug-iphonesimulator/HelloSwift.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+# Response and file-list files referenced above
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/ViewController.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/AppDelegate.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/SceneDelegate.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/arm64/HelloSwift.SwiftFileList
+$SRCROOT/HelloSwift/ViewController.swift
+$SRCROOT/HelloSwift/AppDelegate.swift
+$SRCROOT/HelloSwift/SceneDelegate.swift
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.LinkFileList
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/ViewController.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/AppDelegate.o
+$DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/SceneDelegate.o
+
+==== contents of $DERIVED_DATA/Build/Intermediates.noindex/HelloSwift.build/Debug-iphonesimulator/HelloSwift.build/Objects-normal/x86_64/HelloSwift.SwiftFileList
+$SRCROOT/HelloSwift/ViewController.swift
+$SRCROOT/HelloSwift/AppDelegate.swift
+$SRCROOT/HelloSwift/SceneDelegate.swift
+
