@@ -1,0 +1,163 @@
+[
+  {
+    "Appearances" : {
+      "UIAppearanceAny" : 0
+    },
+    "AssetStorageVersion" : "Xcode 27.2 (27B52) via AssetCatalogAgent-AssetRuntime",
+    "Authoring Tool" : "@(#)PROGRAM:CoreThemeDefinition  PROJECT:CoreThemeDefinition-664 [LAR] [IIO-2851.1.8][LAR] AppleJPEG[1][32]  CMPhoto[1][222]] [IR-120(hw)]",
+    "CoreUIVersion" : 1011,
+    "DumpToolVersion" : 1011.4,
+    "Key Format" : [
+      "kCRThemeAppearanceName",
+      "kCRThemeLocalizationName",
+      "kCRThemeScaleName",
+      "kCRThemeIdiomName",
+      "kCRThemeSubtypeName",
+      "kCRThemeDimension2Name",
+      "kCRThemeIdentifierName",
+      "kCRThemeElementName",
+      "kCRThemePartName"
+    ],
+    "MainVersion" : "@(#)PROGRAM:CoreUI  PROJECT:CoreUI-1011.4 [LAR]",
+    "Platform" : "ios",
+    "PlatformVersion" : "15.0",
+    "SchemaVersion" : 2,
+    "StorageVersion" : 17,
+    "Timestamp" : 1796125110
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.7839999794960022,
+      0.15700000524520874,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "BrandColor",
+    "NameIdentifier" : 3747,
+    "Scale" : 1,
+    "SHA1Digest" : "8139B8978E2EBD53A5FF1D50144DFDE0014C65074114526CACBB77AA4261AC11",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "icon-1024.png",
+    "Scale" : 1,
+    "SHA1Digest" : "0576B10C463D0A55B8C2771AA19C8BB61A41D69F68D7C763CE89391763E28EA2",
+    "SizeOnDisk" : 7307
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "icon-1024.png",
+    "Scale" : 1,
+    "SHA1Digest" : "0576B10C463D0A55B8C2771AA19C8BB61A41D69F68D7C763CE89391763E28EA2",
+    "SizeOnDisk" : 7307
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "deepmap2",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 7295,
+    "Opaque" : false,
+    "PixelHeight" : 100,
+    "PixelWidth" : 100,
+    "RenditionName" : "logo.png",
+    "Scale" : 1,
+    "SHA1Digest" : "BD4E984FA4B6A3D6DAA636BC64DB771B39C5EF7243E3E678A27C535FEA9AE886",
+    "SizeOnDisk" : 679,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "deepmap2",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 7295,
+    "Opaque" : false,
+    "PixelHeight" : 200,
+    "PixelWidth" : 200,
+    "RenditionName" : "logo@2x.png",
+    "Scale" : 2,
+    "SHA1Digest" : "99EC1B5EF13C03D587A5F91E482EC7268C040277831B64AB1E359875EAC306D1",
+    "SizeOnDisk" : 897,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "deepmap2",
+    "Encoding" : "ARGB",
+    "Idiom" : "universal",
+    "Name" : "Logo",
+    "NameIdentifier" : 7295,
+    "Opaque" : false,
+    "PixelHeight" : 300,
+    "PixelWidth" : 300,
+    "RenditionName" : "logo@3x.png",
+    "Scale" : 3,
+    "SHA1Digest" : "BD6DCFA4E4B915C6959C978658C4D33E6BDBBC83331F20891FE4E72D979F7328",
+    "SizeOnDisk" : 1122,
+    "Template Mode" : "automatic"
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:phone"
+    ]
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:pad"
+    ]
+  }
+]

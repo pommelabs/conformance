@@ -13,6 +13,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | App | What it covers |
 | --- | --- |
 | [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app with a scene delegate. No storyboards, asset catalogs or Swift. |
+| [hello-assets](apps/hello-assets) | hello-objc plus an asset catalog (app icon, named colour, 1x/2x/3x image) and a launch storyboard. Exercises `actool` and `ibtool`. |
 
 Planned next: an Objective-C app with an asset catalog and launch storyboard,
 then SwiftUI, Flutter and Expo apps.
@@ -44,3 +45,10 @@ expectations are checked against the real thing.
 - Apps must be original work or permissively licensed, and build with stock
   Xcode.
 - Never add Apple SDK files, or anything generated from them, to this repo.
+
+## Reference outputs
+
+`apps/<name>/reference/xcode-<version>/` and `corpus/` hold what Xcode
+produces from our own inputs (compiled asset catalogs, storyboards, Info.plist
+keys), made on a Mac for black-box comparison. They contain nothing from the
+SDK or Xcode itself.
