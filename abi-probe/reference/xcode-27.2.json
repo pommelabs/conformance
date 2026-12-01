@@ -4151,6 +4151,14 @@
     "ctype": "int",
     "value": 1
    },
+   "ST_NOSUID": {
+    "ctype": "int",
+    "value": 2
+   },
+   "ST_RDONLY": {
+    "ctype": "int",
+    "value": 1
+   },
    "SV_INTERRUPT": {
     "ctype": "int",
     "value": 2
@@ -5299,6 +5307,129 @@
     "dli_sname": {
      "ctype": "other",
      "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneCharClass": {
+    "__mask": {
+     "ctype": "unsigned int",
+     "offset": 16,
+     "size": 4
+    },
+    "__name": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 14
+    }
+   },
+   "_RuneEntry": {
+    "__map": {
+     "ctype": "int",
+     "offset": 8,
+     "size": 4
+    },
+    "__max": {
+     "ctype": "int",
+     "offset": 4,
+     "size": 4
+    },
+    "__min": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__types": {
+     "ctype": "other",
+     "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneLocale": {
+    "__charclasses": {
+     "ctype": "other",
+     "offset": 3200,
+     "size": 8
+    },
+    "__encoding": {
+     "ctype": "other",
+     "offset": 8,
+     "size": 32
+    },
+    "__invalid_rune": {
+     "ctype": "int",
+     "offset": 56,
+     "size": 4
+    },
+    "__magic": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 8
+    },
+    "__maplower": {
+     "ctype": "other",
+     "offset": 1084,
+     "size": 1024
+    },
+    "__maplower_ext": {
+     "ctype": "other",
+     "offset": 3152,
+     "size": 16
+    },
+    "__mapupper": {
+     "ctype": "other",
+     "offset": 2108,
+     "size": 1024
+    },
+    "__mapupper_ext": {
+     "ctype": "other",
+     "offset": 3168,
+     "size": 16
+    },
+    "__ncharclasses": {
+     "ctype": "int",
+     "offset": 3196,
+     "size": 4
+    },
+    "__runetype": {
+     "ctype": "other",
+     "offset": 60,
+     "size": 1024
+    },
+    "__runetype_ext": {
+     "ctype": "other",
+     "offset": 3136,
+     "size": 16
+    },
+    "__sgetrune": {
+     "ctype": "other",
+     "offset": 40,
+     "size": 8
+    },
+    "__sputrune": {
+     "ctype": "other",
+     "offset": 48,
+     "size": 8
+    },
+    "__variable": {
+     "ctype": "void *",
+     "offset": 3184,
+     "size": 8
+    },
+    "__variable_len": {
+     "ctype": "int",
+     "offset": 3192,
+     "size": 4
+    }
+   },
+   "_RuneRange": {
+    "__nranges": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__ranges": {
+     "ctype": "other",
+     "offset": 8,
      "size": 8
     }
    },
@@ -7058,40 +7189,14 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
-   "syms/OSSpinLockLock(0)",
-   "syms/_Block_release(0)",
-   "syms/_dyld_register_func_for_add_image(0)",
-   "syms/_exit(0)",
-   "syms/atomic_thread_fence(memory_order_seq_cst)",
    "syms/c32rtomb(0, 0, 0)",
-   "syms/clearerr(stdin)",
-   "syms/dispatch_after_f(0, 0, 0, 0)",
-   "syms/dispatch_apply_f(1, 0, 0, 0)",
-   "syms/dispatch_async_f(0, 0, 0)",
-   "syms/dispatch_once_f(0, 0, 0)",
-   "syms/dispatch_release(0)",
-   "syms/dispatch_sync_f(0, 0, 0)",
-   "syms/flockfile(stdin)",
-   "syms/freeaddrinfo(0)",
    "syms/getentropy(0, 0)",
    "syms/mbrtoc16(0, 0, 0, 0)",
-   "syms/openlog(0, 0, 0)",
-   "syms/os_unfair_lock_assert_owner(0)",
-   "syms/os_unfair_lock_lock(0)",
-   "syms/os_unfair_lock_unlock(0)",
-   "syms/pthread_testcancel()",
-   "syms/pthread_yield_np()",
-   "syms/rewinddir(0)",
-   "syms/seekdir(0, 0)",
    "syms/sigaddset(0, 1)",
    "syms/sigemptyset(0)",
    "syms/sigfillset(0)",
    "syms/sigismember(0, 1)",
-   "syms/sys_icache_invalidate(0, 0)",
-   "syms/syslog(0, \"a\")",
    "syms/system(\"a\")",
-   "syms/tzset()",
-   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -7116,21 +7221,21 @@
    ],
    "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_1_4_0",
+    "__os_log_helper_16_0_1_4_0 (local)",
     "_os_log_default",
     "_os_log_impl",
     "os_log_type_enabled"
    ],
    "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_log_error_impl",
     "os_log_type_enabled"
    ],
    "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_signpost_emit_with_name_impl",
     "os_signpost_enabled"
@@ -7150,11 +7255,26 @@
    "MB_CUR_MAX_L(0)": [
     "___mb_cur_max_l"
    ],
+   "OSSpinLockLock(0)": [
+    "OSSpinLockLock"
+   ],
    "OS_LOG_DEFAULT": [
     "_os_log_default"
    ],
    "_Block_copy(0)": [
     "_Block_copy"
+   ],
+   "_Block_release(0)": [
+    "_Block_release"
+   ],
+   "_CurrentRuneLocale": [
+    "_CurrentRuneLocale"
+   ],
+   "_DefaultRuneLocale": [
+    "_DefaultRuneLocale",
+    "__stack_chk_fail",
+    "__stack_chk_guard",
+    "memcpy"
    ],
    "_NSGetExecutablePath(0, 0)": [
     "_NSGetExecutablePath"
@@ -7171,6 +7291,12 @@
    "_dyld_image_count()": [
     "_dyld_image_count"
    ],
+   "_dyld_register_func_for_add_image(0)": [
+    "_dyld_register_func_for_add_image"
+   ],
+   "_exit(0)": [
+    "_exit"
+   ],
    "_setjmp(*(jmp_buf *)0)": [
     "_setjmp"
    ],
@@ -7186,6 +7312,7 @@
    "arc4random()": [
     "arc4random"
    ],
+   "atomic_thread_fence(memory_order_seq_cst)": [],
    "backtrace(0, 0)": [
     "backtrace"
    ],
@@ -7203,6 +7330,10 @@
    ],
    "chmod(\"a\", 0)": [
     "chmod"
+   ],
+   "clearerr(stdin)": [
+    "__stdinp",
+    "clearerr"
    ],
    "clock()": [
     "clock"
@@ -7249,6 +7380,15 @@
    "dirname(0)": [
     "dirname"
    ],
+   "dispatch_after_f(0, 0, 0, 0)": [
+    "dispatch_after_f"
+   ],
+   "dispatch_apply_f(1, 0, 0, 0)": [
+    "dispatch_apply_f"
+   ],
+   "dispatch_async_f(0, 0, 0)": [
+    "dispatch_async_f"
+   ],
    "dispatch_get_global_queue(0, 0)": [
     "dispatch_get_global_queue"
    ],
@@ -7257,6 +7397,9 @@
    ],
    "dispatch_group_create()": [
     "dispatch_group_create"
+   ],
+   "dispatch_once_f(0, 0, 0)": [
+    "dispatch_once_f"
    ],
    "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
     "dispatch_queue_attr_make_with_qos_class"
@@ -7268,12 +7411,18 @@
    "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
     "dispatch_queue_create"
    ],
+   "dispatch_release(0)": [
+    "dispatch_release"
+   ],
    "dispatch_semaphore_create(0)": [
     "dispatch_semaphore_create"
    ],
    "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
     "_dispatch_source_type_timer",
     "dispatch_source_create"
+   ],
+   "dispatch_sync_f(0, 0, 0)": [
+    "dispatch_sync_f"
    ],
    "dispatch_time(DISPATCH_TIME_NOW, 1)": [
     "dispatch_time"
@@ -7337,6 +7486,10 @@
    "flock(0, 0)": [
     "flock"
    ],
+   "flockfile(stdin)": [
+    "__stdinp",
+    "flockfile"
+   ],
    "fnmatch(0, 0, 0)": [
     "fnmatch"
    ],
@@ -7353,6 +7506,9 @@
    "fputs(\"a\", stdout)": [
     "__stdoutp",
     "fputs"
+   ],
+   "freeaddrinfo(0)": [
+    "freeaddrinfo"
    ],
    "freelocale(0)": [
     "freelocale"
@@ -7373,6 +7529,9 @@
    ],
    "fstatfs(0, 0)": [
     "fstatfs"
+   ],
+   "fstatvfs(0, 0)": [
+    "fstatvfs"
    ],
    "fsync(0)": [
     "fsync"
@@ -7472,7 +7631,7 @@
     "host_statistics64"
    ],
    "htonl(stdin ? 1 : 0)": [
-    "_OSSwapInt32",
+    "_OSSwapInt32 (local)",
     "__stdinp"
    ],
    "if_nametoindex(\"a\")": [
@@ -7649,7 +7808,7 @@
     "nice"
    ],
    "ntohs(stdin ? 1 : 0)": [
-    "_OSSwapInt16",
+    "_OSSwapInt16 (local)",
     "__stdinp"
    ],
    "open(\"a\", 0)": [
@@ -7660,6 +7819,9 @@
    ],
    "opendir(\"a\")": [
     "opendir"
+   ],
+   "openlog(0, 0, 0)": [
+    "openlog"
    ],
    "os_log_create(\"a\", \"b\")": [
     "os_log_create"
@@ -7672,8 +7834,17 @@
     "_os_log_default",
     "os_signpost_id_generate"
    ],
+   "os_unfair_lock_assert_owner(0)": [
+    "os_unfair_lock_assert_owner"
+   ],
+   "os_unfair_lock_lock(0)": [
+    "os_unfair_lock_lock"
+   ],
    "os_unfair_lock_trylock(0)": [
     "os_unfair_lock_trylock"
+   ],
+   "os_unfair_lock_unlock(0)": [
+    "os_unfair_lock_unlock"
    ],
    "pipe(0)": [
     "pipe"
@@ -7722,6 +7893,9 @@
    ],
    "pthread_equal(0, 0)": [
     "pthread_equal"
+   ],
+   "pthread_from_mach_thread_np(0)": [
+    "pthread_from_mach_thread_np"
    ],
    "pthread_get_stackaddr_np(0)": [
     "pthread_get_stackaddr_np"
@@ -7780,8 +7954,14 @@
    "pthread_sigmask(0, 0, 0)": [
     "pthread_sigmask"
    ],
+   "pthread_testcancel()": [
+    "pthread_testcancel"
+   ],
    "pthread_threadid_np(0, 0)": [
     "pthread_threadid_np"
+   ],
+   "pthread_yield_np()": [
+    "pthread_yield_np"
    ],
    "putc('x', stdout)": [
     "__stdoutp",
@@ -7836,6 +8016,9 @@
    "regexec(0, 0, 0, 0, 0)": [
     "regexec"
    ],
+   "rewinddir(0)": [
+    "rewinddir"
+   ],
    "rmdir(\"a\")": [
     "rmdir"
    ],
@@ -7844,6 +8027,9 @@
    ],
    "sched_yield()": [
     "sched_yield"
+   ],
+   "seekdir(0, 0)": [
+    "seekdir"
    ],
    "select(0, 0, 0, 0, 0)": [
     "select"
@@ -7929,6 +8115,9 @@
    "statfs(\"a\", 0)": [
     "statfs"
    ],
+   "statvfs(\"/\", 0)": [
+    "statvfs"
+   ],
    "statvfs(\"a\", 0)": [
     "statvfs"
    ],
@@ -7977,6 +8166,9 @@
    "swprintf(0, 0, 0)": [
     "swprintf"
    ],
+   "sys_icache_invalidate(0, 0)": [
+    "sys_icache_invalidate"
+   ],
    "sysconf(1)": [
     "sysconf"
    ],
@@ -7985,6 +8177,9 @@
    ],
    "sysctlbyname(\"a\", 0, 0, 0, 0)": [
     "sysctlbyname"
+   ],
+   "syslog(0, \"a\")": [
+    "syslog"
    ],
    "task_info(0, 0, 0, 0)": [
     "task_info"
@@ -8031,6 +8226,9 @@
    "tzname": [
     "tzname"
    ],
+   "tzset()": [
+    "tzset"
+   ],
    "uname(0)": [
     "uname"
    ],
@@ -8051,6 +8249,9 @@
    ],
    "utimes(\"a\", 0)": [
     "utimes"
+   ],
+   "uuid_generate(0)": [
+    "uuid_generate"
    ],
    "vasprintf(0, \"\", (va_list){0})": [
     "vasprintf"
@@ -8128,6 +8329,30 @@
     "ctype": "int",
     "kind": "integer",
     "size": 4
+   },
+   "_RuneCharClass": {
+    "align": 4,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 20
+   },
+   "_RuneEntry": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 24
+   },
+   "_RuneLocale": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 3208
+   },
+   "_RuneRange": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 16
    },
    "blkcnt_t": {
     "align": 8,
@@ -8459,6 +8684,12 @@
     "kind": "pointer",
     "size": 8
    },
+   "mach_port_name_t": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
+   },
    "mach_port_t": {
     "align": 4,
     "ctype": "unsigned int",
@@ -8674,6 +8905,12 @@
     "ctype": "unsigned long long",
     "kind": "integer",
     "size": 8
+   },
+   "rune_t": {
+    "align": 4,
+    "ctype": "int",
+    "kind": "integer",
+    "size": 4
    },
    "sa_family_t": {
     "align": 1,
@@ -13453,6 +13690,14 @@
     "ctype": "int",
     "value": 1
    },
+   "ST_NOSUID": {
+    "ctype": "int",
+    "value": 2
+   },
+   "ST_RDONLY": {
+    "ctype": "int",
+    "value": 1
+   },
    "SV_INTERRUPT": {
     "ctype": "int",
     "value": 2
@@ -14601,6 +14846,129 @@
     "dli_sname": {
      "ctype": "other",
      "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneCharClass": {
+    "__mask": {
+     "ctype": "unsigned int",
+     "offset": 16,
+     "size": 4
+    },
+    "__name": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 14
+    }
+   },
+   "_RuneEntry": {
+    "__map": {
+     "ctype": "int",
+     "offset": 8,
+     "size": 4
+    },
+    "__max": {
+     "ctype": "int",
+     "offset": 4,
+     "size": 4
+    },
+    "__min": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__types": {
+     "ctype": "other",
+     "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneLocale": {
+    "__charclasses": {
+     "ctype": "other",
+     "offset": 3200,
+     "size": 8
+    },
+    "__encoding": {
+     "ctype": "other",
+     "offset": 8,
+     "size": 32
+    },
+    "__invalid_rune": {
+     "ctype": "int",
+     "offset": 56,
+     "size": 4
+    },
+    "__magic": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 8
+    },
+    "__maplower": {
+     "ctype": "other",
+     "offset": 1084,
+     "size": 1024
+    },
+    "__maplower_ext": {
+     "ctype": "other",
+     "offset": 3152,
+     "size": 16
+    },
+    "__mapupper": {
+     "ctype": "other",
+     "offset": 2108,
+     "size": 1024
+    },
+    "__mapupper_ext": {
+     "ctype": "other",
+     "offset": 3168,
+     "size": 16
+    },
+    "__ncharclasses": {
+     "ctype": "int",
+     "offset": 3196,
+     "size": 4
+    },
+    "__runetype": {
+     "ctype": "other",
+     "offset": 60,
+     "size": 1024
+    },
+    "__runetype_ext": {
+     "ctype": "other",
+     "offset": 3136,
+     "size": 16
+    },
+    "__sgetrune": {
+     "ctype": "other",
+     "offset": 40,
+     "size": 8
+    },
+    "__sputrune": {
+     "ctype": "other",
+     "offset": 48,
+     "size": 8
+    },
+    "__variable": {
+     "ctype": "void *",
+     "offset": 3184,
+     "size": 8
+    },
+    "__variable_len": {
+     "ctype": "int",
+     "offset": 3192,
+     "size": 4
+    }
+   },
+   "_RuneRange": {
+    "__nranges": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__ranges": {
+     "ctype": "other",
+     "offset": 8,
      "size": 8
     }
    },
@@ -16360,40 +16728,14 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
-   "syms/OSSpinLockLock(0)",
-   "syms/_Block_release(0)",
-   "syms/_dyld_register_func_for_add_image(0)",
-   "syms/_exit(0)",
-   "syms/atomic_thread_fence(memory_order_seq_cst)",
    "syms/c32rtomb(0, 0, 0)",
-   "syms/clearerr(stdin)",
-   "syms/dispatch_after_f(0, 0, 0, 0)",
-   "syms/dispatch_apply_f(1, 0, 0, 0)",
-   "syms/dispatch_async_f(0, 0, 0)",
-   "syms/dispatch_once_f(0, 0, 0)",
-   "syms/dispatch_release(0)",
-   "syms/dispatch_sync_f(0, 0, 0)",
-   "syms/flockfile(stdin)",
-   "syms/freeaddrinfo(0)",
    "syms/getentropy(0, 0)",
    "syms/mbrtoc16(0, 0, 0, 0)",
-   "syms/openlog(0, 0, 0)",
-   "syms/os_unfair_lock_assert_owner(0)",
-   "syms/os_unfair_lock_lock(0)",
-   "syms/os_unfair_lock_unlock(0)",
-   "syms/pthread_testcancel()",
-   "syms/pthread_yield_np()",
-   "syms/rewinddir(0)",
-   "syms/seekdir(0, 0)",
    "syms/sigaddset(0, 1)",
    "syms/sigemptyset(0)",
    "syms/sigfillset(0)",
    "syms/sigismember(0, 1)",
-   "syms/sys_icache_invalidate(0, 0)",
-   "syms/syslog(0, \"a\")",
    "syms/system(\"a\")",
-   "syms/tzset()",
-   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -16418,21 +16760,21 @@
    ],
    "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_1_4_0",
+    "__os_log_helper_16_0_1_4_0 (local)",
     "_os_log_default",
     "_os_log_impl",
     "os_log_type_enabled"
    ],
    "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_log_error_impl",
     "os_log_type_enabled"
    ],
    "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_signpost_emit_with_name_impl",
     "os_signpost_enabled"
@@ -16452,11 +16794,26 @@
    "MB_CUR_MAX_L(0)": [
     "___mb_cur_max_l"
    ],
+   "OSSpinLockLock(0)": [
+    "OSSpinLockLock"
+   ],
    "OS_LOG_DEFAULT": [
     "_os_log_default"
    ],
    "_Block_copy(0)": [
     "_Block_copy"
+   ],
+   "_Block_release(0)": [
+    "_Block_release"
+   ],
+   "_CurrentRuneLocale": [
+    "_CurrentRuneLocale"
+   ],
+   "_DefaultRuneLocale": [
+    "_DefaultRuneLocale",
+    "__stack_chk_fail",
+    "__stack_chk_guard",
+    "memcpy"
    ],
    "_NSGetExecutablePath(0, 0)": [
     "_NSGetExecutablePath"
@@ -16473,6 +16830,12 @@
    "_dyld_image_count()": [
     "_dyld_image_count"
    ],
+   "_dyld_register_func_for_add_image(0)": [
+    "_dyld_register_func_for_add_image"
+   ],
+   "_exit(0)": [
+    "_exit"
+   ],
    "_setjmp(*(jmp_buf *)0)": [
     "_setjmp"
    ],
@@ -16488,6 +16851,7 @@
    "arc4random()": [
     "arc4random"
    ],
+   "atomic_thread_fence(memory_order_seq_cst)": [],
    "backtrace(0, 0)": [
     "backtrace"
    ],
@@ -16505,6 +16869,10 @@
    ],
    "chmod(\"a\", 0)": [
     "chmod"
+   ],
+   "clearerr(stdin)": [
+    "__stdinp",
+    "clearerr"
    ],
    "clock()": [
     "clock"
@@ -16551,6 +16919,15 @@
    "dirname(0)": [
     "dirname"
    ],
+   "dispatch_after_f(0, 0, 0, 0)": [
+    "dispatch_after_f"
+   ],
+   "dispatch_apply_f(1, 0, 0, 0)": [
+    "dispatch_apply_f"
+   ],
+   "dispatch_async_f(0, 0, 0)": [
+    "dispatch_async_f"
+   ],
    "dispatch_get_global_queue(0, 0)": [
     "dispatch_get_global_queue"
    ],
@@ -16559,6 +16936,9 @@
    ],
    "dispatch_group_create()": [
     "dispatch_group_create"
+   ],
+   "dispatch_once_f(0, 0, 0)": [
+    "dispatch_once_f"
    ],
    "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
     "dispatch_queue_attr_make_with_qos_class"
@@ -16570,12 +16950,18 @@
    "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
     "dispatch_queue_create"
    ],
+   "dispatch_release(0)": [
+    "dispatch_release"
+   ],
    "dispatch_semaphore_create(0)": [
     "dispatch_semaphore_create"
    ],
    "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
     "_dispatch_source_type_timer",
     "dispatch_source_create"
+   ],
+   "dispatch_sync_f(0, 0, 0)": [
+    "dispatch_sync_f"
    ],
    "dispatch_time(DISPATCH_TIME_NOW, 1)": [
     "dispatch_time"
@@ -16639,6 +17025,10 @@
    "flock(0, 0)": [
     "flock"
    ],
+   "flockfile(stdin)": [
+    "__stdinp",
+    "flockfile"
+   ],
    "fnmatch(0, 0, 0)": [
     "fnmatch"
    ],
@@ -16655,6 +17045,9 @@
    "fputs(\"a\", stdout)": [
     "__stdoutp",
     "fputs"
+   ],
+   "freeaddrinfo(0)": [
+    "freeaddrinfo"
    ],
    "freelocale(0)": [
     "freelocale"
@@ -16675,6 +17068,9 @@
    ],
    "fstatfs(0, 0)": [
     "fstatfs"
+   ],
+   "fstatvfs(0, 0)": [
+    "fstatvfs"
    ],
    "fsync(0)": [
     "fsync"
@@ -16774,7 +17170,7 @@
     "host_statistics64"
    ],
    "htonl(stdin ? 1 : 0)": [
-    "_OSSwapInt32",
+    "_OSSwapInt32 (local)",
     "__stdinp"
    ],
    "if_nametoindex(\"a\")": [
@@ -16951,7 +17347,7 @@
     "nice"
    ],
    "ntohs(stdin ? 1 : 0)": [
-    "_OSSwapInt16",
+    "_OSSwapInt16 (local)",
     "__stdinp"
    ],
    "open(\"a\", 0)": [
@@ -16962,6 +17358,9 @@
    ],
    "opendir(\"a\")": [
     "opendir"
+   ],
+   "openlog(0, 0, 0)": [
+    "openlog"
    ],
    "os_log_create(\"a\", \"b\")": [
     "os_log_create"
@@ -16974,8 +17373,17 @@
     "_os_log_default",
     "os_signpost_id_generate"
    ],
+   "os_unfair_lock_assert_owner(0)": [
+    "os_unfair_lock_assert_owner"
+   ],
+   "os_unfair_lock_lock(0)": [
+    "os_unfair_lock_lock"
+   ],
    "os_unfair_lock_trylock(0)": [
     "os_unfair_lock_trylock"
+   ],
+   "os_unfair_lock_unlock(0)": [
+    "os_unfair_lock_unlock"
    ],
    "pipe(0)": [
     "pipe"
@@ -17024,6 +17432,9 @@
    ],
    "pthread_equal(0, 0)": [
     "pthread_equal"
+   ],
+   "pthread_from_mach_thread_np(0)": [
+    "pthread_from_mach_thread_np"
    ],
    "pthread_get_stackaddr_np(0)": [
     "pthread_get_stackaddr_np"
@@ -17082,8 +17493,14 @@
    "pthread_sigmask(0, 0, 0)": [
     "pthread_sigmask"
    ],
+   "pthread_testcancel()": [
+    "pthread_testcancel"
+   ],
    "pthread_threadid_np(0, 0)": [
     "pthread_threadid_np"
+   ],
+   "pthread_yield_np()": [
+    "pthread_yield_np"
    ],
    "putc('x', stdout)": [
     "__stdoutp",
@@ -17138,6 +17555,9 @@
    "regexec(0, 0, 0, 0, 0)": [
     "regexec"
    ],
+   "rewinddir(0)": [
+    "rewinddir"
+   ],
    "rmdir(\"a\")": [
     "rmdir"
    ],
@@ -17146,6 +17566,9 @@
    ],
    "sched_yield()": [
     "sched_yield"
+   ],
+   "seekdir(0, 0)": [
+    "seekdir"
    ],
    "select(0, 0, 0, 0, 0)": [
     "select"
@@ -17231,6 +17654,9 @@
    "statfs(\"a\", 0)": [
     "statfs"
    ],
+   "statvfs(\"/\", 0)": [
+    "statvfs"
+   ],
    "statvfs(\"a\", 0)": [
     "statvfs"
    ],
@@ -17279,6 +17705,9 @@
    "swprintf(0, 0, 0)": [
     "swprintf"
    ],
+   "sys_icache_invalidate(0, 0)": [
+    "sys_icache_invalidate"
+   ],
    "sysconf(1)": [
     "sysconf"
    ],
@@ -17287,6 +17716,9 @@
    ],
    "sysctlbyname(\"a\", 0, 0, 0, 0)": [
     "sysctlbyname"
+   ],
+   "syslog(0, \"a\")": [
+    "syslog"
    ],
    "task_info(0, 0, 0, 0)": [
     "task_info"
@@ -17333,6 +17765,9 @@
    "tzname": [
     "tzname"
    ],
+   "tzset()": [
+    "tzset"
+   ],
    "uname(0)": [
     "uname"
    ],
@@ -17353,6 +17788,9 @@
    ],
    "utimes(\"a\", 0)": [
     "utimes"
+   ],
+   "uuid_generate(0)": [
+    "uuid_generate"
    ],
    "vasprintf(0, \"\", (va_list){0})": [
     "vasprintf"
@@ -17430,6 +17868,30 @@
     "ctype": "int",
     "kind": "integer",
     "size": 4
+   },
+   "_RuneCharClass": {
+    "align": 4,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 20
+   },
+   "_RuneEntry": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 24
+   },
+   "_RuneLocale": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 3208
+   },
+   "_RuneRange": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 16
    },
    "blkcnt_t": {
     "align": 8,
@@ -17761,6 +18223,12 @@
     "kind": "pointer",
     "size": 8
    },
+   "mach_port_name_t": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
+   },
    "mach_port_t": {
     "align": 4,
     "ctype": "unsigned int",
@@ -17976,6 +18444,12 @@
     "ctype": "unsigned long long",
     "kind": "integer",
     "size": 8
+   },
+   "rune_t": {
+    "align": 4,
+    "ctype": "int",
+    "kind": "integer",
+    "size": 4
    },
    "sa_family_t": {
     "align": 1,
@@ -22740,6 +23214,14 @@
     "ctype": "int",
     "value": 1
    },
+   "ST_NOSUID": {
+    "ctype": "int",
+    "value": 2
+   },
+   "ST_RDONLY": {
+    "ctype": "int",
+    "value": 1
+   },
    "SV_INTERRUPT": {
     "ctype": "int",
     "value": 2
@@ -23888,6 +24370,129 @@
     "dli_sname": {
      "ctype": "other",
      "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneCharClass": {
+    "__mask": {
+     "ctype": "unsigned int",
+     "offset": 16,
+     "size": 4
+    },
+    "__name": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 14
+    }
+   },
+   "_RuneEntry": {
+    "__map": {
+     "ctype": "int",
+     "offset": 8,
+     "size": 4
+    },
+    "__max": {
+     "ctype": "int",
+     "offset": 4,
+     "size": 4
+    },
+    "__min": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__types": {
+     "ctype": "other",
+     "offset": 16,
+     "size": 8
+    }
+   },
+   "_RuneLocale": {
+    "__charclasses": {
+     "ctype": "other",
+     "offset": 3200,
+     "size": 8
+    },
+    "__encoding": {
+     "ctype": "other",
+     "offset": 8,
+     "size": 32
+    },
+    "__invalid_rune": {
+     "ctype": "int",
+     "offset": 56,
+     "size": 4
+    },
+    "__magic": {
+     "ctype": "other",
+     "offset": 0,
+     "size": 8
+    },
+    "__maplower": {
+     "ctype": "other",
+     "offset": 1084,
+     "size": 1024
+    },
+    "__maplower_ext": {
+     "ctype": "other",
+     "offset": 3152,
+     "size": 16
+    },
+    "__mapupper": {
+     "ctype": "other",
+     "offset": 2108,
+     "size": 1024
+    },
+    "__mapupper_ext": {
+     "ctype": "other",
+     "offset": 3168,
+     "size": 16
+    },
+    "__ncharclasses": {
+     "ctype": "int",
+     "offset": 3196,
+     "size": 4
+    },
+    "__runetype": {
+     "ctype": "other",
+     "offset": 60,
+     "size": 1024
+    },
+    "__runetype_ext": {
+     "ctype": "other",
+     "offset": 3136,
+     "size": 16
+    },
+    "__sgetrune": {
+     "ctype": "other",
+     "offset": 40,
+     "size": 8
+    },
+    "__sputrune": {
+     "ctype": "other",
+     "offset": 48,
+     "size": 8
+    },
+    "__variable": {
+     "ctype": "void *",
+     "offset": 3184,
+     "size": 8
+    },
+    "__variable_len": {
+     "ctype": "int",
+     "offset": 3192,
+     "size": 4
+    }
+   },
+   "_RuneRange": {
+    "__nranges": {
+     "ctype": "int",
+     "offset": 0,
+     "size": 4
+    },
+    "__ranges": {
+     "ctype": "other",
+     "offset": 8,
      "size": 8
     }
    },
@@ -25654,40 +26259,14 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
-   "syms/OSSpinLockLock(0)",
-   "syms/_Block_release(0)",
-   "syms/_dyld_register_func_for_add_image(0)",
-   "syms/_exit(0)",
-   "syms/atomic_thread_fence(memory_order_seq_cst)",
    "syms/c32rtomb(0, 0, 0)",
-   "syms/clearerr(stdin)",
-   "syms/dispatch_after_f(0, 0, 0, 0)",
-   "syms/dispatch_apply_f(1, 0, 0, 0)",
-   "syms/dispatch_async_f(0, 0, 0)",
-   "syms/dispatch_once_f(0, 0, 0)",
-   "syms/dispatch_release(0)",
-   "syms/dispatch_sync_f(0, 0, 0)",
-   "syms/flockfile(stdin)",
-   "syms/freeaddrinfo(0)",
    "syms/getentropy(0, 0)",
    "syms/mbrtoc16(0, 0, 0, 0)",
-   "syms/openlog(0, 0, 0)",
-   "syms/os_unfair_lock_assert_owner(0)",
-   "syms/os_unfair_lock_lock(0)",
-   "syms/os_unfair_lock_unlock(0)",
-   "syms/pthread_testcancel()",
-   "syms/pthread_yield_np()",
-   "syms/rewinddir(0)",
-   "syms/seekdir(0, 0)",
    "syms/sigaddset(0, 1)",
    "syms/sigemptyset(0)",
    "syms/sigfillset(0)",
    "syms/sigismember(0, 1)",
-   "syms/sys_icache_invalidate(0, 0)",
-   "syms/syslog(0, \"a\")",
    "syms/system(\"a\")",
-   "syms/tzset()",
-   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -25712,21 +26291,21 @@
    ],
    "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_1_4_0",
+    "__os_log_helper_16_0_1_4_0 (local)",
     "_os_log_default",
     "_os_log_impl",
     "os_log_type_enabled"
    ],
    "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_log_error_impl",
     "os_log_type_enabled"
    ],
    "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
     "__dso_handle",
-    "__os_log_helper_16_0_0",
+    "__os_log_helper_16_0_0 (local)",
     "_os_log_default",
     "_os_signpost_emit_with_name_impl",
     "os_signpost_enabled"
@@ -25746,11 +26325,26 @@
    "MB_CUR_MAX_L(0)": [
     "___mb_cur_max_l"
    ],
+   "OSSpinLockLock(0)": [
+    "OSSpinLockLock"
+   ],
    "OS_LOG_DEFAULT": [
     "_os_log_default"
    ],
    "_Block_copy(0)": [
     "_Block_copy"
+   ],
+   "_Block_release(0)": [
+    "_Block_release"
+   ],
+   "_CurrentRuneLocale": [
+    "_CurrentRuneLocale"
+   ],
+   "_DefaultRuneLocale": [
+    "_DefaultRuneLocale",
+    "__stack_chk_fail",
+    "__stack_chk_guard",
+    "memcpy"
    ],
    "_NSGetExecutablePath(0, 0)": [
     "_NSGetExecutablePath"
@@ -25767,6 +26361,12 @@
    "_dyld_image_count()": [
     "_dyld_image_count"
    ],
+   "_dyld_register_func_for_add_image(0)": [
+    "_dyld_register_func_for_add_image"
+   ],
+   "_exit(0)": [
+    "_exit"
+   ],
    "_setjmp(*(jmp_buf *)0)": [
     "_setjmp"
    ],
@@ -25782,6 +26382,7 @@
    "arc4random()": [
     "arc4random"
    ],
+   "atomic_thread_fence(memory_order_seq_cst)": [],
    "backtrace(0, 0)": [
     "backtrace"
    ],
@@ -25799,6 +26400,10 @@
    ],
    "chmod(\"a\", 0)": [
     "chmod"
+   ],
+   "clearerr(stdin)": [
+    "__stdinp",
+    "clearerr"
    ],
    "clock()": [
     "clock"
@@ -25845,6 +26450,15 @@
    "dirname(0)": [
     "dirname"
    ],
+   "dispatch_after_f(0, 0, 0, 0)": [
+    "dispatch_after_f"
+   ],
+   "dispatch_apply_f(1, 0, 0, 0)": [
+    "dispatch_apply_f"
+   ],
+   "dispatch_async_f(0, 0, 0)": [
+    "dispatch_async_f"
+   ],
    "dispatch_get_global_queue(0, 0)": [
     "dispatch_get_global_queue"
    ],
@@ -25853,6 +26467,9 @@
    ],
    "dispatch_group_create()": [
     "dispatch_group_create"
+   ],
+   "dispatch_once_f(0, 0, 0)": [
+    "dispatch_once_f"
    ],
    "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
     "dispatch_queue_attr_make_with_qos_class"
@@ -25864,12 +26481,18 @@
    "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
     "dispatch_queue_create"
    ],
+   "dispatch_release(0)": [
+    "dispatch_release"
+   ],
    "dispatch_semaphore_create(0)": [
     "dispatch_semaphore_create"
    ],
    "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
     "_dispatch_source_type_timer",
     "dispatch_source_create"
+   ],
+   "dispatch_sync_f(0, 0, 0)": [
+    "dispatch_sync_f"
    ],
    "dispatch_time(DISPATCH_TIME_NOW, 1)": [
     "dispatch_time"
@@ -25933,6 +26556,10 @@
    "flock(0, 0)": [
     "flock"
    ],
+   "flockfile(stdin)": [
+    "__stdinp",
+    "flockfile"
+   ],
    "fnmatch(0, 0, 0)": [
     "fnmatch"
    ],
@@ -25949,6 +26576,9 @@
    "fputs(\"a\", stdout)": [
     "__stdoutp",
     "fputs"
+   ],
+   "freeaddrinfo(0)": [
+    "freeaddrinfo"
    ],
    "freelocale(0)": [
     "freelocale"
@@ -25969,6 +26599,9 @@
    ],
    "fstatfs(0, 0)": [
     "fstatfs"
+   ],
+   "fstatvfs(0, 0)": [
+    "fstatvfs"
    ],
    "fsync(0)": [
     "fsync"
@@ -26068,7 +26701,7 @@
     "host_statistics64"
    ],
    "htonl(stdin ? 1 : 0)": [
-    "_OSSwapInt32",
+    "_OSSwapInt32 (local)",
     "__stdinp"
    ],
    "if_nametoindex(\"a\")": [
@@ -26245,7 +26878,7 @@
     "nice"
    ],
    "ntohs(stdin ? 1 : 0)": [
-    "_OSSwapInt16",
+    "_OSSwapInt16 (local)",
     "__stdinp"
    ],
    "open(\"a\", 0)": [
@@ -26256,6 +26889,9 @@
    ],
    "opendir(\"a\")": [
     "opendir"
+   ],
+   "openlog(0, 0, 0)": [
+    "openlog"
    ],
    "os_log_create(\"a\", \"b\")": [
     "os_log_create"
@@ -26268,8 +26904,17 @@
     "_os_log_default",
     "os_signpost_id_generate"
    ],
+   "os_unfair_lock_assert_owner(0)": [
+    "os_unfair_lock_assert_owner"
+   ],
+   "os_unfair_lock_lock(0)": [
+    "os_unfair_lock_lock"
+   ],
    "os_unfair_lock_trylock(0)": [
     "os_unfair_lock_trylock"
+   ],
+   "os_unfair_lock_unlock(0)": [
+    "os_unfair_lock_unlock"
    ],
    "pipe(0)": [
     "pipe"
@@ -26318,6 +26963,9 @@
    ],
    "pthread_equal(0, 0)": [
     "pthread_equal"
+   ],
+   "pthread_from_mach_thread_np(0)": [
+    "pthread_from_mach_thread_np"
    ],
    "pthread_get_stackaddr_np(0)": [
     "pthread_get_stackaddr_np"
@@ -26376,8 +27024,14 @@
    "pthread_sigmask(0, 0, 0)": [
     "pthread_sigmask"
    ],
+   "pthread_testcancel()": [
+    "pthread_testcancel"
+   ],
    "pthread_threadid_np(0, 0)": [
     "pthread_threadid_np"
+   ],
+   "pthread_yield_np()": [
+    "pthread_yield_np"
    ],
    "putc('x', stdout)": [
     "__stdoutp",
@@ -26432,6 +27086,9 @@
    "regexec(0, 0, 0, 0, 0)": [
     "regexec"
    ],
+   "rewinddir(0)": [
+    "rewinddir"
+   ],
    "rmdir(\"a\")": [
     "rmdir"
    ],
@@ -26440,6 +27097,9 @@
    ],
    "sched_yield()": [
     "sched_yield"
+   ],
+   "seekdir(0, 0)": [
+    "seekdir"
    ],
    "select(0, 0, 0, 0, 0)": [
     "select"
@@ -26525,6 +27185,9 @@
    "statfs(\"a\", 0)": [
     "statfs"
    ],
+   "statvfs(\"/\", 0)": [
+    "statvfs"
+   ],
    "statvfs(\"a\", 0)": [
     "statvfs"
    ],
@@ -26573,6 +27236,9 @@
    "swprintf(0, 0, 0)": [
     "swprintf"
    ],
+   "sys_icache_invalidate(0, 0)": [
+    "sys_icache_invalidate"
+   ],
    "sysconf(1)": [
     "sysconf"
    ],
@@ -26581,6 +27247,9 @@
    ],
    "sysctlbyname(\"a\", 0, 0, 0, 0)": [
     "sysctlbyname"
+   ],
+   "syslog(0, \"a\")": [
+    "syslog"
    ],
    "task_info(0, 0, 0, 0)": [
     "task_info"
@@ -26627,6 +27296,9 @@
    "tzname": [
     "tzname"
    ],
+   "tzset()": [
+    "tzset"
+   ],
    "uname(0)": [
     "uname"
    ],
@@ -26647,6 +27319,9 @@
    ],
    "utimes(\"a\", 0)": [
     "utimes"
+   ],
+   "uuid_generate(0)": [
+    "uuid_generate"
    ],
    "vasprintf(0, \"\", (va_list){0})": [
     "__stack_chk_fail",
@@ -26727,6 +27402,30 @@
     "ctype": "int",
     "kind": "integer",
     "size": 4
+   },
+   "_RuneCharClass": {
+    "align": 4,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 20
+   },
+   "_RuneEntry": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 24
+   },
+   "_RuneLocale": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 3208
+   },
+   "_RuneRange": {
+    "align": 8,
+    "ctype": "other",
+    "kind": "struct",
+    "size": 16
    },
    "blkcnt_t": {
     "align": 8,
@@ -27058,6 +27757,12 @@
     "kind": "pointer",
     "size": 8
    },
+   "mach_port_name_t": {
+    "align": 4,
+    "ctype": "unsigned int",
+    "kind": "integer",
+    "size": 4
+   },
    "mach_port_t": {
     "align": 4,
     "ctype": "unsigned int",
@@ -27273,6 +27978,12 @@
     "ctype": "unsigned long long",
     "kind": "integer",
     "size": 8
+   },
+   "rune_t": {
+    "align": 4,
+    "ctype": "int",
+    "kind": "integer",
+    "size": 4
    },
    "sa_family_t": {
     "align": 1,

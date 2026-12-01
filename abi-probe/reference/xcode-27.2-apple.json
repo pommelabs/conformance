@@ -5655,14 +5655,14 @@
     "memcpy"
    ],
    "CGAffineTransformMake(1, 0, 0, 1, 0, 0)": [
-    "__CGAffineTransformMake"
+    "__CGAffineTransformMake (local)"
    ],
    "CGPointEqualToPoint(CGPointZero, CGPointZero)": [
     "CGPointZero",
-    "__CGPointEqualToPoint"
+    "__CGPointEqualToPoint (local)"
    ],
    "CGPointMake(0, 0)": [
-    "CGPointMake"
+    "CGPointMake (local)"
    ],
    "CGPointZero": [
     "CGPointZero"
@@ -5691,7 +5691,7 @@
     "CGRectZero"
    ],
    "CGRectMake(0, 0, 1, 1)": [
-    "CGRectMake"
+    "CGRectMake (local)"
    ],
    "CGRectNull": [
     "CGRectNull"
@@ -5701,16 +5701,16 @@
    ],
    "CGSizeEqualToSize(CGSizeZero, CGSizeZero)": [
     "CGSizeZero",
-    "__CGSizeEqualToSize"
+    "__CGSizeEqualToSize (local)"
    ],
    "CGSizeMake(0, 0)": [
-    "CGSizeMake"
+    "CGSizeMake (local)"
    ],
    "CGSizeZero": [
     "CGSizeZero"
    ],
    "CGVectorMake(0, 0)": [
-    "CGVectorMake"
+    "CGVectorMake (local)"
    ],
    "NSAttachmentAttributeName": [
     "NSAttachmentAttributeName"
@@ -5734,7 +5734,7 @@
     "NSDefaultRunLoopMode"
    ],
    "NSDirectionalEdgeInsetsMake(0, 0, 0, 0)": [
-    "NSDirectionalEdgeInsetsMake"
+    "NSDirectionalEdgeInsetsMake (local)"
    ],
    "NSDirectionalEdgeInsetsZero": [
     "NSDirectionalEdgeInsetsZero"
@@ -6138,16 +6138,16 @@
     "UIDeviceOrientationDidChangeNotification"
    ],
    "UIEdgeInsetsEqualToEdgeInsets(UIEdgeInsetsZero, UIEdgeInsetsZero)": [
-    "UIEdgeInsetsEqualToEdgeInsets",
+    "UIEdgeInsetsEqualToEdgeInsets (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsInsetRect(CGRectZero, UIEdgeInsetsZero)": [
     "CGRectZero",
-    "UIEdgeInsetsInsetRect",
+    "UIEdgeInsetsInsetRect (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsMake(0, 0, 0, 0)": [
-    "UIEdgeInsetsMake"
+    "UIEdgeInsetsMake (local)"
    ],
    "UIEdgeInsetsZero": [
     "UIEdgeInsetsZero"
@@ -6367,7 +6367,7 @@
     "UIMinimumKeepAliveTimeout"
    ],
    "UIOffsetMake(0, 0)": [
-    "UIOffsetMake"
+    "UIOffsetMake (local)"
    ],
    "UIOffsetZero": [
     "UIOffsetZero"
@@ -14200,14 +14200,14 @@
     "memcpy"
    ],
    "CGAffineTransformMake(1, 0, 0, 1, 0, 0)": [
-    "__CGAffineTransformMake"
+    "__CGAffineTransformMake (local)"
    ],
    "CGPointEqualToPoint(CGPointZero, CGPointZero)": [
     "CGPointZero",
-    "__CGPointEqualToPoint"
+    "__CGPointEqualToPoint (local)"
    ],
    "CGPointMake(0, 0)": [
-    "CGPointMake"
+    "CGPointMake (local)"
    ],
    "CGPointZero": [
     "CGPointZero"
@@ -14236,7 +14236,7 @@
     "CGRectZero"
    ],
    "CGRectMake(0, 0, 1, 1)": [
-    "CGRectMake"
+    "CGRectMake (local)"
    ],
    "CGRectNull": [
     "CGRectNull"
@@ -14246,16 +14246,16 @@
    ],
    "CGSizeEqualToSize(CGSizeZero, CGSizeZero)": [
     "CGSizeZero",
-    "__CGSizeEqualToSize"
+    "__CGSizeEqualToSize (local)"
    ],
    "CGSizeMake(0, 0)": [
-    "CGSizeMake"
+    "CGSizeMake (local)"
    ],
    "CGSizeZero": [
     "CGSizeZero"
    ],
    "CGVectorMake(0, 0)": [
-    "CGVectorMake"
+    "CGVectorMake (local)"
    ],
    "NSAttachmentAttributeName": [
     "NSAttachmentAttributeName"
@@ -14279,7 +14279,7 @@
     "NSDefaultRunLoopMode"
    ],
    "NSDirectionalEdgeInsetsMake(0, 0, 0, 0)": [
-    "NSDirectionalEdgeInsetsMake"
+    "NSDirectionalEdgeInsetsMake (local)"
    ],
    "NSDirectionalEdgeInsetsZero": [
     "NSDirectionalEdgeInsetsZero"
@@ -14683,16 +14683,16 @@
     "UIDeviceOrientationDidChangeNotification"
    ],
    "UIEdgeInsetsEqualToEdgeInsets(UIEdgeInsetsZero, UIEdgeInsetsZero)": [
-    "UIEdgeInsetsEqualToEdgeInsets",
+    "UIEdgeInsetsEqualToEdgeInsets (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsInsetRect(CGRectZero, UIEdgeInsetsZero)": [
     "CGRectZero",
-    "UIEdgeInsetsInsetRect",
+    "UIEdgeInsetsInsetRect (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsMake(0, 0, 0, 0)": [
-    "UIEdgeInsetsMake"
+    "UIEdgeInsetsMake (local)"
    ],
    "UIEdgeInsetsZero": [
     "UIEdgeInsetsZero"
@@ -14912,7 +14912,7 @@
     "UIMinimumKeepAliveTimeout"
    ],
    "UIOffsetMake(0, 0)": [
-    "UIOffsetMake"
+    "UIOffsetMake (local)"
    ],
    "UIOffsetZero": [
     "UIOffsetZero"
@@ -22742,14 +22742,14 @@
     "CGAffineTransformIsIdentity"
    ],
    "CGAffineTransformMake(1, 0, 0, 1, 0, 0)": [
-    "__CGAffineTransformMake"
+    "__CGAffineTransformMake (local)"
    ],
    "CGPointEqualToPoint(CGPointZero, CGPointZero)": [
     "CGPointZero",
-    "__CGPointEqualToPoint"
+    "__CGPointEqualToPoint (local)"
    ],
    "CGPointMake(0, 0)": [
-    "CGPointMake"
+    "CGPointMake (local)"
    ],
    "CGPointZero": [
     "CGPointZero"
@@ -22778,7 +22778,7 @@
     "CGRectZero"
    ],
    "CGRectMake(0, 0, 1, 1)": [
-    "CGRectMake"
+    "CGRectMake (local)"
    ],
    "CGRectNull": [
     "CGRectNull"
@@ -22788,16 +22788,16 @@
    ],
    "CGSizeEqualToSize(CGSizeZero, CGSizeZero)": [
     "CGSizeZero",
-    "__CGSizeEqualToSize"
+    "__CGSizeEqualToSize (local)"
    ],
    "CGSizeMake(0, 0)": [
-    "CGSizeMake"
+    "CGSizeMake (local)"
    ],
    "CGSizeZero": [
     "CGSizeZero"
    ],
    "CGVectorMake(0, 0)": [
-    "CGVectorMake"
+    "CGVectorMake (local)"
    ],
    "NSAttachmentAttributeName": [
     "NSAttachmentAttributeName"
@@ -22821,7 +22821,7 @@
     "NSDefaultRunLoopMode"
    ],
    "NSDirectionalEdgeInsetsMake(0, 0, 0, 0)": [
-    "NSDirectionalEdgeInsetsMake"
+    "NSDirectionalEdgeInsetsMake (local)"
    ],
    "NSDirectionalEdgeInsetsZero": [
     "NSDirectionalEdgeInsetsZero"
@@ -23225,16 +23225,16 @@
     "UIDeviceOrientationDidChangeNotification"
    ],
    "UIEdgeInsetsEqualToEdgeInsets(UIEdgeInsetsZero, UIEdgeInsetsZero)": [
-    "UIEdgeInsetsEqualToEdgeInsets",
+    "UIEdgeInsetsEqualToEdgeInsets (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsInsetRect(CGRectZero, UIEdgeInsetsZero)": [
     "CGRectZero",
-    "UIEdgeInsetsInsetRect",
+    "UIEdgeInsetsInsetRect (local)",
     "UIEdgeInsetsZero"
    ],
    "UIEdgeInsetsMake(0, 0, 0, 0)": [
-    "UIEdgeInsetsMake"
+    "UIEdgeInsetsMake (local)"
    ],
    "UIEdgeInsetsZero": [
     "UIEdgeInsetsZero"
@@ -23454,7 +23454,7 @@
     "UIMinimumKeepAliveTimeout"
    ],
    "UIOffsetMake(0, 0)": [
-    "UIOffsetMake"
+    "UIOffsetMake (local)"
    ],
    "UIOffsetZero": [
     "UIOffsetZero"
