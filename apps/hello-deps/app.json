@@ -5,6 +5,10 @@
   "workspace": "HelloDeps.xcworkspace",
   "pods": true,
   "scheme": "HelloDeps",
+  "requires": [
+    "swift-build",
+    "cocoapods"
+  ],
   "expect": {
     "bundle_identifier": "dev.pommelabs.conformance.HelloDeps",
     "executable": "HelloDeps",
