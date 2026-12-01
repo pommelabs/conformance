@@ -40,6 +40,10 @@ TYPES = [
     ("fenv.h", ["fenv_t", "fexcept_t"]),
     ("dirent.h", ["struct dirent"]),
     ("sys/stat.h", ["struct stat"]),
+    ("sys/statvfs.h", ["struct statvfs", "fsblkcnt_t", "fsfilcnt_t"]),
+    ("runetype.h", ["_RuneLocale", "_RuneRange", "_RuneEntry", "_RuneCharClass",
+                    "rune_t"]),
+    ("mach/port.h", ["mach_port_t", "mach_port_name_t"]),
     ("fcntl.h", ["struct flock"]),
     ("sys/socket.h", ["socklen_t", "sa_family_t", "struct sockaddr",
                       "struct sockaddr_storage", "struct msghdr", "struct cmsghdr",
@@ -127,6 +131,17 @@ TYPES = [
 
 # (type, [members]): offset and size of each named member.
 FIELDS = [
+    ("struct statvfs", ["f_bsize", "f_frsize", "f_blocks", "f_bfree", "f_bavail",
+                        "f_files", "f_ffree", "f_favail", "f_fsid", "f_flag",
+                        "f_namemax"]),
+    ("_RuneLocale", ["__magic", "__encoding", "__sgetrune", "__sputrune",
+                     "__invalid_rune", "__runetype", "__maplower", "__mapupper",
+                     "__runetype_ext", "__maplower_ext", "__mapupper_ext",
+                     "__variable", "__variable_len", "__ncharclasses",
+                     "__charclasses"]),
+    ("_RuneRange", ["__nranges", "__ranges"]),
+    ("_RuneEntry", ["__min", "__max", "__map", "__types"]),
+    ("_RuneCharClass", ["__name", "__mask"]),
     ("struct tm", ["tm_sec", "tm_min", "tm_hour", "tm_mday", "tm_mon", "tm_year",
                    "tm_wday", "tm_yday", "tm_isdst", "tm_gmtoff", "tm_zone"]),
     ("struct timespec", ["tv_sec", "tv_nsec"]),
@@ -225,6 +240,8 @@ FIELDS = [
 
 # (header, [names]): integer constants, or pointers cast to intptr_t.
 CONSTS = [
+    ("sys/statvfs.h", ["ST_RDONLY", "ST_NOSUID"]),
+    ("runetype.h", ["_CACHED_RUNES", "_CRMASK"]),
     ("errno.h", ["EPERM", "ENOENT", "ESRCH", "EINTR", "EIO", "ENXIO", "E2BIG",
                  "ENOEXEC", "EBADF", "ECHILD", "EDEADLK", "ENOMEM", "EACCES", "EFAULT",
                  "ENOTBLK", "EBUSY", "EEXIST", "EXDEV", "ENODEV", "ENOTDIR", "EISDIR",
@@ -624,6 +641,12 @@ EXPRS = [
 # (header, expression): the external symbols a call or macro references.
 # This decides symbol names (and any $-suffixed variants) the .tbd must export.
 SYMS = [
+    ("sys/statvfs.h", "statvfs(\"/\", 0)"),
+    ("sys/statvfs.h", "fstatvfs(0, 0)"),
+    ("runetype.h", "_DefaultRuneLocale"),
+    ("runetype.h", "_CurrentRuneLocale"),
+    ("pthread.h", "pthread_mach_thread_np(0)"),
+    ("pthread.h", "pthread_from_mach_thread_np(0)"),
     ("errno.h", "errno"),
     ("stdio.h", "stdin"), ("stdio.h", "stdout"), ("stdio.h", "stderr"),
     ("stdio.h", "getc(stdin)"), ("stdio.h", "putc('x', stdout)"), ("stdio.h", "getchar()"),

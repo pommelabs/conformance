@@ -163,7 +163,10 @@ DIRECTIVES = {".quad": 8, ".long": 4, ".short": 2, ".byte": 1, ".8byte": 8,
 
 
 def parse_syms(asm):
-    """Returns {probe_N: sorted external symbols referenced} for functions."""
+    """Returns {probe_N: sorted external symbols referenced} for functions.
+    A symbol the assembly itself defines (a static inline function emitted
+    at -O0) is marked "name (local)", so it is not mistaken for an export."""
+    local = set(re.findall(r"^_?([A-Za-z_$][\w$]*):", asm, re.M))
     refs, cur = {}, None
     for raw in asm.splitlines():
         line = raw.split(";")[0].split("##")[0].strip()
@@ -179,7 +182,7 @@ def parse_syms(asm):
             continue
         for sym in re.findall(r"\b_([A-Za-z_$][\w$]*)(?:@[A-Z]+)?", line):
             if not sym.startswith("probe_") and not re.match(r"^_?LBB|^_?Ltmp", sym):
-                refs[cur].add(sym)
+                refs[cur].add(sym + " (local)" if sym in local else sym)
     return {k: sorted(v) for k, v in refs.items()}
 
 
