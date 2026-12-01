@@ -7058,6 +7058,40 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
+   "syms/OSSpinLockLock(0)",
+   "syms/_Block_release(0)",
+   "syms/_dyld_register_func_for_add_image(0)",
+   "syms/_exit(0)",
+   "syms/atomic_thread_fence(memory_order_seq_cst)",
+   "syms/c32rtomb(0, 0, 0)",
+   "syms/clearerr(stdin)",
+   "syms/dispatch_after_f(0, 0, 0, 0)",
+   "syms/dispatch_apply_f(1, 0, 0, 0)",
+   "syms/dispatch_async_f(0, 0, 0)",
+   "syms/dispatch_once_f(0, 0, 0)",
+   "syms/dispatch_release(0)",
+   "syms/dispatch_sync_f(0, 0, 0)",
+   "syms/flockfile(stdin)",
+   "syms/freeaddrinfo(0)",
+   "syms/getentropy(0, 0)",
+   "syms/mbrtoc16(0, 0, 0, 0)",
+   "syms/openlog(0, 0, 0)",
+   "syms/os_unfair_lock_assert_owner(0)",
+   "syms/os_unfair_lock_lock(0)",
+   "syms/os_unfair_lock_unlock(0)",
+   "syms/pthread_testcancel()",
+   "syms/pthread_yield_np()",
+   "syms/rewinddir(0)",
+   "syms/seekdir(0, 0)",
+   "syms/sigaddset(0, 1)",
+   "syms/sigemptyset(0)",
+   "syms/sigfillset(0)",
+   "syms/sigismember(0, 1)",
+   "syms/sys_icache_invalidate(0, 0)",
+   "syms/syslog(0, \"a\")",
+   "syms/system(\"a\")",
+   "syms/tzset()",
+   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -7075,6 +7109,983 @@
    "types/ucontext_t/kind",
    "types/ucontext_t/size"
   ],
+  "syms": {
+   "({ assert(stdin); 0; })": [
+    "__assert_rtn",
+    "__stdinp"
+   ],
+   "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_1_4_0",
+    "_os_log_default",
+    "_os_log_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_log_error_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_signpost_emit_with_name_impl",
+    "os_signpost_enabled"
+   ],
+   "({ static dispatch_once_t o; dispatch_once_f(&o, 0, 0); 0; })": [
+    "dispatch_once_f"
+   ],
+   "CC_MD5(0, 0, 0)": [
+    "CC_MD5"
+   ],
+   "CC_SHA256(0, 0, 0)": [
+    "CC_SHA256"
+   ],
+   "MB_CUR_MAX": [
+    "___mb_cur_max"
+   ],
+   "MB_CUR_MAX_L(0)": [
+    "___mb_cur_max_l"
+   ],
+   "OS_LOG_DEFAULT": [
+    "_os_log_default"
+   ],
+   "_Block_copy(0)": [
+    "_Block_copy"
+   ],
+   "_NSGetExecutablePath(0, 0)": [
+    "_NSGetExecutablePath"
+   ],
+   "_dyld_get_image_header(0)": [
+    "_dyld_get_image_header"
+   ],
+   "_dyld_get_image_name(0)": [
+    "_dyld_get_image_name"
+   ],
+   "_dyld_get_image_vmaddr_slide(0)": [
+    "_dyld_get_image_vmaddr_slide"
+   ],
+   "_dyld_image_count()": [
+    "_dyld_image_count"
+   ],
+   "_setjmp(*(jmp_buf *)0)": [
+    "_setjmp"
+   ],
+   "accept(0, 0, 0)": [
+    "accept"
+   ],
+   "access(\"a\", 0)": [
+    "access"
+   ],
+   "aligned_alloc(8, 8)": [
+    "aligned_alloc"
+   ],
+   "arc4random()": [
+    "arc4random"
+   ],
+   "backtrace(0, 0)": [
+    "backtrace"
+   ],
+   "backtrace_symbols(0, 0)": [
+    "backtrace_symbols"
+   ],
+   "basename(0)": [
+    "basename"
+   ],
+   "bind(0, 0, 0)": [
+    "bind"
+   ],
+   "chdir(\"a\")": [
+    "chdir"
+   ],
+   "chmod(\"a\", 0)": [
+    "chmod"
+   ],
+   "clock()": [
+    "clock"
+   ],
+   "clock_gettime(0, 0)": [
+    "clock_gettime"
+   ],
+   "clock_gettime_nsec_np(0)": [
+    "clock_gettime_nsec_np"
+   ],
+   "close(0)": [
+    "close"
+   ],
+   "closedir(0)": [
+    "closedir"
+   ],
+   "confstr(1, 0, 0)": [
+    "confstr"
+   ],
+   "connect(0, 0, 0)": [
+    "connect"
+   ],
+   "copyfile(0, 0, 0, 0)": [
+    "copyfile"
+   ],
+   "crc32(0, 0, 0)": [
+    "crc32"
+   ],
+   "creat(\"a\", 0)": [
+    "creat"
+   ],
+   "crypt(0, 0)": [
+    "crypt"
+   ],
+   "daylight": [
+    "daylight"
+   ],
+   "deflateInit(0, 0)": [
+    "deflateInit_"
+   ],
+   "dirfd(0)": [
+    "dirfd"
+   ],
+   "dirname(0)": [
+    "dirname"
+   ],
+   "dispatch_get_global_queue(0, 0)": [
+    "dispatch_get_global_queue"
+   ],
+   "dispatch_get_main_queue()": [
+    "_dispatch_main_q"
+   ],
+   "dispatch_group_create()": [
+    "dispatch_group_create"
+   ],
+   "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
+    "dispatch_queue_attr_make_with_qos_class"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_CONCURRENT)": [
+    "_dispatch_queue_attr_concurrent",
+    "dispatch_queue_create"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
+    "dispatch_queue_create"
+   ],
+   "dispatch_semaphore_create(0)": [
+    "dispatch_semaphore_create"
+   ],
+   "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
+    "_dispatch_source_type_timer",
+    "dispatch_source_create"
+   ],
+   "dispatch_time(DISPATCH_TIME_NOW, 1)": [
+    "dispatch_time"
+   ],
+   "dladdr(0, 0)": [
+    "dladdr"
+   ],
+   "dlclose(0)": [
+    "dlclose"
+   ],
+   "dlerror()": [
+    "dlerror"
+   ],
+   "dlopen(\"a\", 0)": [
+    "dlopen"
+   ],
+   "dlsym(0, \"a\")": [
+    "dlsym"
+   ],
+   "dup2(0, 1)": [
+    "dup2"
+   ],
+   "errno": [
+    "__error"
+   ],
+   "execv(\"a\", 0)": [
+    "execv"
+   ],
+   "execvp(\"a\", 0)": [
+    "execvp"
+   ],
+   "fcntl(0, 0)": [
+    "fcntl"
+   ],
+   "fdopen(0, \"r\")": [
+    "fdopen"
+   ],
+   "fdopendir(0)": [
+    "fdopendir"
+   ],
+   "feof(stdin)": [
+    "__stdinp",
+    "feof"
+   ],
+   "ferror(stdin)": [
+    "__stdinp",
+    "ferror"
+   ],
+   "fesetenv(FE_DFL_ENV)": [
+    "_FE_DFL_ENV",
+    "fesetenv"
+   ],
+   "fgetwc(stdin)": [
+    "__stdinp",
+    "fgetwc"
+   ],
+   "fileno(stdin)": [
+    "__stdinp",
+    "fileno"
+   ],
+   "flock(0, 0)": [
+    "flock"
+   ],
+   "fnmatch(0, 0, 0)": [
+    "fnmatch"
+   ],
+   "fopen(\"a\", \"r\")": [
+    "fopen"
+   ],
+   "fork()": [
+    "fork"
+   ],
+   "fpclassify(stdin ? 1.0 : 0.0)": [
+    "__fpclassifyd",
+    "__stdinp"
+   ],
+   "fputs(\"a\", stdout)": [
+    "__stdoutp",
+    "fputs"
+   ],
+   "freelocale(0)": [
+    "freelocale"
+   ],
+   "frexp(stdin ? 1.0 : 0.0, 0)": [
+    "__stdinp",
+    "frexp"
+   ],
+   "fseeko(stdin, 0, 0)": [
+    "__stdinp",
+    "fseeko"
+   ],
+   "fstat(0, 0)": [
+    "fstat"
+   ],
+   "fstatat(0, \"a\", 0, 0)": [
+    "fstatat"
+   ],
+   "fstatfs(0, 0)": [
+    "fstatfs"
+   ],
+   "fsync(0)": [
+    "fsync"
+   ],
+   "ftello(stdin)": [
+    "__stdinp",
+    "ftello"
+   ],
+   "ftruncate(0, 0)": [
+    "ftruncate"
+   ],
+   "futimens(0, 0)": [
+    "futimens"
+   ],
+   "fwrite(0, 1, 1, stdout)": [
+    "__stdoutp",
+    "fwrite"
+   ],
+   "gai_strerror(0)": [
+    "gai_strerror"
+   ],
+   "getaddrinfo(0, 0, 0, 0)": [
+    "getaddrinfo"
+   ],
+   "getc(stdin)": [
+    "__stdinp",
+    "getc"
+   ],
+   "getc_unlocked(stdin)": [
+    "__srget",
+    "__stdinp"
+   ],
+   "getchar()": [
+    "getchar"
+   ],
+   "getcwd(0, 0)": [
+    "getcwd"
+   ],
+   "gethostbyname(\"a\")": [
+    "gethostbyname"
+   ],
+   "gethostname(0, 0)": [
+    "gethostname"
+   ],
+   "getifaddrs(0)": [
+    "getifaddrs"
+   ],
+   "getnameinfo(0, 0, 0, 0, 0, 0, 0)": [
+    "getnameinfo"
+   ],
+   "getopt(0, 0, 0)": [
+    "getopt"
+   ],
+   "getpagesize()": [
+    "getpagesize"
+   ],
+   "getpeername(0, 0, 0)": [
+    "getpeername"
+   ],
+   "getpid()": [
+    "getpid"
+   ],
+   "getpriority(0, 0)": [
+    "getpriority"
+   ],
+   "getpwnam(\"a\")": [
+    "getpwnam"
+   ],
+   "getpwuid_r(0, 0, 0, 0, 0)": [
+    "getpwuid_r"
+   ],
+   "getrlimit(0, 0)": [
+    "getrlimit"
+   ],
+   "getrusage(0, 0)": [
+    "getrusage"
+   ],
+   "getsectiondata(0, \"a\", \"b\", 0)": [
+    "getsectiondata"
+   ],
+   "getsockname(0, 0, 0)": [
+    "getsockname"
+   ],
+   "getsockopt(0, 0, 0, 0, 0)": [
+    "getsockopt"
+   ],
+   "gettimeofday(0, 0)": [
+    "gettimeofday"
+   ],
+   "glob(0, 0, 0, 0)": [
+    "glob"
+   ],
+   "gmtime_r(0, 0)": [
+    "gmtime_r"
+   ],
+   "host_statistics64(0, 0, 0, 0)": [
+    "host_statistics64"
+   ],
+   "htonl(stdin ? 1 : 0)": [
+    "_OSSwapInt32",
+    "__stdinp"
+   ],
+   "if_nametoindex(\"a\")": [
+    "if_nametoindex"
+   ],
+   "imaxabs(0)": [
+    "imaxabs"
+   ],
+   "inet_addr(\"a\")": [
+    "inet_addr"
+   ],
+   "inet_ntop(0, 0, 0, 0)": [
+    "inet_ntop"
+   ],
+   "inet_pton(0, 0, 0)": [
+    "inet_pton"
+   ],
+   "inflateInit2(0, 0)": [
+    "inflateInit2_"
+   ],
+   "ioctl(0, 0)": [
+    "ioctl"
+   ],
+   "isalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isalpha"
+   ],
+   "isalpha_l(stdin ? 1 : 0, 0)": [
+    "__stdinp",
+    "isalpha_l"
+   ],
+   "isatty(0)": [
+    "isatty"
+   ],
+   "isdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isdigit"
+   ],
+   "isfinite(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isinf(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isnan(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isspace(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isspace"
+   ],
+   "iswalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "iswalpha"
+   ],
+   "isxdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isxdigit"
+   ],
+   "kevent(0, 0, 0, 0, 0, 0)": [
+    "kevent"
+   ],
+   "kill(0, 1)": [
+    "kill"
+   ],
+   "kqueue()": [
+    "kqueue"
+   ],
+   "ldexp(stdin ? 1.0 : 0.0, 2)": [
+    "__stdinp",
+    "ldexp"
+   ],
+   "lgamma(stdin ? 1.0 : 0.0)": [
+    "__stdinp",
+    "lgamma"
+   ],
+   "listen(0, 0)": [
+    "listen"
+   ],
+   "localeconv()": [
+    "localeconv"
+   ],
+   "localtime_r(0, 0)": [
+    "localtime_r"
+   ],
+   "lockf(0, 0, 0)": [
+    "lockf"
+   ],
+   "lseek(0, 0, 0)": [
+    "lseek"
+   ],
+   "lstat(\"a\", 0)": [
+    "lstat"
+   ],
+   "mach_absolute_time()": [
+    "mach_absolute_time"
+   ],
+   "mach_continuous_time()": [
+    "mach_continuous_time"
+   ],
+   "mach_host_self()": [
+    "mach_host_self"
+   ],
+   "mach_port_deallocate(0, 0)": [
+    "mach_port_deallocate"
+   ],
+   "mach_task_self()": [
+    "mach_task_self_"
+   ],
+   "mach_thread_self()": [
+    "mach_thread_self"
+   ],
+   "mach_timebase_info(0)": [
+    "mach_timebase_info"
+   ],
+   "madvise(0, 0, 0)": [
+    "madvise"
+   ],
+   "malloc_default_zone()": [
+    "malloc_default_zone"
+   ],
+   "malloc_good_size(0)": [
+    "malloc_good_size"
+   ],
+   "malloc_size(0)": [
+    "malloc_size"
+   ],
+   "malloc_zone_malloc(0, 0)": [
+    "malloc_zone_malloc"
+   ],
+   "mbrtowc(0, 0, 0, 0)": [
+    "mbrtowc"
+   ],
+   "memmem(0, 0, 0, 0)": [
+    "memmem"
+   ],
+   "memset_s(0, 0, 0, 0)": [
+    "memset_s"
+   ],
+   "mkdir(\"a\", 0)": [
+    "mkdir"
+   ],
+   "mkdtemp(0)": [
+    "mkdtemp"
+   ],
+   "mkstemp(0)": [
+    "mkstemp"
+   ],
+   "mktime(0)": [
+    "mktime"
+   ],
+   "mlock(0, 0)": [
+    "mlock"
+   ],
+   "mmap(0, 0, 0, 0, 0, 0)": [
+    "mmap"
+   ],
+   "mprotect(0, 0, 0)": [
+    "mprotect"
+   ],
+   "msync(0, 0, 0)": [
+    "msync"
+   ],
+   "munmap(0, 0)": [
+    "munmap"
+   ],
+   "nanosleep(0, 0)": [
+    "nanosleep"
+   ],
+   "newlocale(0, 0, 0)": [
+    "newlocale"
+   ],
+   "nice(0)": [
+    "nice"
+   ],
+   "ntohs(stdin ? 1 : 0)": [
+    "_OSSwapInt16",
+    "__stdinp"
+   ],
+   "open(\"a\", 0)": [
+    "open"
+   ],
+   "openat(0, \"a\", 0)": [
+    "openat"
+   ],
+   "opendir(\"a\")": [
+    "opendir"
+   ],
+   "os_log_create(\"a\", \"b\")": [
+    "os_log_create"
+   ],
+   "os_log_type_enabled(OS_LOG_DEFAULT, OS_LOG_TYPE_DEBUG)": [
+    "_os_log_default",
+    "os_log_type_enabled"
+   ],
+   "os_signpost_id_generate(OS_LOG_DEFAULT)": [
+    "_os_log_default",
+    "os_signpost_id_generate"
+   ],
+   "os_unfair_lock_trylock(0)": [
+    "os_unfair_lock_trylock"
+   ],
+   "pipe(0)": [
+    "pipe"
+   ],
+   "poll(0, 0, 0)": [
+    "poll"
+   ],
+   "popen(\"a\", \"r\")": [
+    "popen"
+   ],
+   "posix_memalign(0, 8, 8)": [
+    "posix_memalign"
+   ],
+   "posix_spawn(0, 0, 0, 0, 0, 0)": [
+    "posix_spawn"
+   ],
+   "pread(0, 0, 0, 0)": [
+    "pread"
+   ],
+   "pselect(0, 0, 0, 0, 0, 0)": [
+    "pselect"
+   ],
+   "pthread_attr_setstacksize(0, 0)": [
+    "pthread_attr_setstacksize"
+   ],
+   "pthread_cancel(0)": [
+    "pthread_cancel"
+   ],
+   "pthread_cond_broadcast(0)": [
+    "pthread_cond_broadcast"
+   ],
+   "pthread_cond_init(0, 0)": [
+    "pthread_cond_init"
+   ],
+   "pthread_cond_timedwait(0, 0, 0)": [
+    "pthread_cond_timedwait"
+   ],
+   "pthread_cond_wait(0, 0)": [
+    "pthread_cond_wait"
+   ],
+   "pthread_create(0, 0, 0, 0)": [
+    "pthread_create"
+   ],
+   "pthread_detach(0)": [
+    "pthread_detach"
+   ],
+   "pthread_equal(0, 0)": [
+    "pthread_equal"
+   ],
+   "pthread_get_stackaddr_np(0)": [
+    "pthread_get_stackaddr_np"
+   ],
+   "pthread_getname_np(0, 0, 0)": [
+    "pthread_getname_np"
+   ],
+   "pthread_getspecific(0)": [
+    "pthread_getspecific"
+   ],
+   "pthread_join(0, 0)": [
+    "pthread_join"
+   ],
+   "pthread_key_create(0, 0)": [
+    "pthread_key_create"
+   ],
+   "pthread_kill(0, 1)": [
+    "pthread_kill"
+   ],
+   "pthread_mach_thread_np(0)": [
+    "pthread_mach_thread_np"
+   ],
+   "pthread_main_np()": [
+    "pthread_main_np"
+   ],
+   "pthread_mutex_init(0, 0)": [
+    "pthread_mutex_init"
+   ],
+   "pthread_mutex_lock(0)": [
+    "pthread_mutex_lock"
+   ],
+   "pthread_once(0, 0)": [
+    "pthread_once"
+   ],
+   "pthread_rwlock_init(0, 0)": [
+    "pthread_rwlock_init"
+   ],
+   "pthread_rwlock_rdlock(0)": [
+    "pthread_rwlock_rdlock"
+   ],
+   "pthread_self()": [
+    "pthread_self"
+   ],
+   "pthread_set_qos_class_self_np(0, 0)": [
+    "pthread_set_qos_class_self_np"
+   ],
+   "pthread_setcancelstate(0, 0)": [
+    "pthread_setcancelstate"
+   ],
+   "pthread_setname_np(\"a\")": [
+    "pthread_setname_np"
+   ],
+   "pthread_setschedparam(0, 0, 0)": [
+    "pthread_setschedparam"
+   ],
+   "pthread_sigmask(0, 0, 0)": [
+    "pthread_sigmask"
+   ],
+   "pthread_threadid_np(0, 0)": [
+    "pthread_threadid_np"
+   ],
+   "putc('x', stdout)": [
+    "__stdoutp",
+    "putc"
+   ],
+   "putc_unlocked('x', stdout)": [
+    "__stdoutp",
+    "__swbuf"
+   ],
+   "putchar('x')": [
+    "putchar"
+   ],
+   "putenv(0)": [
+    "putenv"
+   ],
+   "pwrite(0, 0, 0, 0)": [
+    "pwrite"
+   ],
+   "raise(1)": [
+    "raise"
+   ],
+   "read(0, 0, 0)": [
+    "read"
+   ],
+   "readdir(0)": [
+    "readdir"
+   ],
+   "readdir_r(0, 0, 0)": [
+    "readdir_r"
+   ],
+   "readlink(\"a\", 0, 0)": [
+    "readlink"
+   ],
+   "readv(0, 0, 0)": [
+    "readv"
+   ],
+   "realpath(\"a\", 0)": [
+    "realpath$DARWIN_EXTSN"
+   ],
+   "recv(0, 0, 0, 0)": [
+    "recv"
+   ],
+   "recvfrom(0, 0, 0, 0, 0, 0)": [
+    "recvfrom"
+   ],
+   "recvmsg(0, 0, 0)": [
+    "recvmsg"
+   ],
+   "regcomp(0, 0, 0)": [
+    "regcomp"
+   ],
+   "regexec(0, 0, 0, 0, 0)": [
+    "regexec"
+   ],
+   "rmdir(\"a\")": [
+    "rmdir"
+   ],
+   "scandir(\"a\", 0, 0, 0)": [
+    "scandir"
+   ],
+   "sched_yield()": [
+    "sched_yield"
+   ],
+   "select(0, 0, 0, 0, 0)": [
+    "select"
+   ],
+   "sem_open(\"a\", 0)": [
+    "sem_open"
+   ],
+   "sem_wait(0)": [
+    "sem_wait"
+   ],
+   "send(0, 0, 0, 0)": [
+    "send"
+   ],
+   "sendmsg(0, 0, 0)": [
+    "sendmsg"
+   ],
+   "sendto(0, 0, 0, 0, 0, 0)": [
+    "sendto"
+   ],
+   "setenv(\"a\", \"b\", 1)": [
+    "setenv"
+   ],
+   "setitimer(0, 0, 0)": [
+    "setitimer"
+   ],
+   "setjmp(*(jmp_buf *)0)": [
+    "setjmp"
+   ],
+   "setlocale(0, 0)": [
+    "setlocale"
+   ],
+   "setpriority(0, 0, 0)": [
+    "setpriority"
+   ],
+   "setrlimit(0, 0)": [
+    "setrlimit"
+   ],
+   "setsockopt(0, 0, 0, 0, 0)": [
+    "setsockopt"
+   ],
+   "shm_open(\"a\", 0)": [
+    "shm_open"
+   ],
+   "shutdown(0, 0)": [
+    "shutdown"
+   ],
+   "sigaction(1, 0, 0)": [
+    "sigaction"
+   ],
+   "sigaltstack(0, 0)": [
+    "sigaltstack"
+   ],
+   "signal(1, 0)": [
+    "signal"
+   ],
+   "signbit(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "sigprocmask(0, 0, 0)": [
+    "sigprocmask"
+   ],
+   "sigsetjmp(*(sigjmp_buf *)0, 1)": [
+    "sigsetjmp"
+   ],
+   "sigsuspend(0)": [
+    "sigsuspend"
+   ],
+   "sigwait(0, 0)": [
+    "sigwait"
+   ],
+   "sleep(1)": [
+    "sleep"
+   ],
+   "socket(0, 0, 0)": [
+    "socket"
+   ],
+   "socketpair(0, 0, 0, 0)": [
+    "socketpair"
+   ],
+   "stat(\"a\", 0)": [
+    "stat"
+   ],
+   "statfs(\"a\", 0)": [
+    "statfs"
+   ],
+   "statvfs(\"a\", 0)": [
+    "statvfs"
+   ],
+   "stderr": [
+    "__stderrp"
+   ],
+   "stdin": [
+    "__stdinp"
+   ],
+   "stdout": [
+    "__stdoutp"
+   ],
+   "strerror(0)": [
+    "strerror"
+   ],
+   "strerror_r(0, 0, 0)": [
+    "strerror_r"
+   ],
+   "strftime(0, 0, \"\", 0)": [
+    "strftime"
+   ],
+   "strlcpy(0, 0, 0)": [
+    "__strlcpy_chk"
+   ],
+   "strnlen(0, 0)": [
+    "strnlen"
+   ],
+   "strptime(0, 0, 0)": [
+    "strptime"
+   ],
+   "strsignal(0)": [
+    "strsignal"
+   ],
+   "strtod(\"1\", 0)": [
+    "strtod"
+   ],
+   "strtod_l(\"1\", 0, 0)": [
+    "strtod_l"
+   ],
+   "strtoimax(0, 0, 0)": [
+    "strtoimax"
+   ],
+   "strtok_r(0, 0, 0)": [
+    "strtok_r"
+   ],
+   "swprintf(0, 0, 0)": [
+    "swprintf"
+   ],
+   "sysconf(1)": [
+    "sysconf"
+   ],
+   "sysctl(0, 0, 0, 0, 0, 0)": [
+    "sysctl"
+   ],
+   "sysctlbyname(\"a\", 0, 0, 0, 0)": [
+    "sysctlbyname"
+   ],
+   "task_info(0, 0, 0, 0)": [
+    "task_info"
+   ],
+   "task_threads(0, 0, 0)": [
+    "task_threads"
+   ],
+   "tcgetattr(0, 0)": [
+    "tcgetattr"
+   ],
+   "telldir(0)": [
+    "telldir"
+   ],
+   "thread_info(0, 0, 0, 0)": [
+    "thread_info"
+   ],
+   "thread_policy_set(0, 0, 0, 0)": [
+    "thread_policy_set"
+   ],
+   "time(0)": [
+    "time"
+   ],
+   "timegm(0)": [
+    "timegm"
+   ],
+   "timezone": [
+    "timezone"
+   ],
+   "tmpfile()": [
+    "tmpfile"
+   ],
+   "tolower(stdin ? 1 : 0)": [
+    "__stdinp",
+    "tolower"
+   ],
+   "toupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "toupper"
+   ],
+   "towupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "towupper"
+   ],
+   "tzname": [
+    "tzname"
+   ],
+   "uname(0)": [
+    "uname"
+   ],
+   "unlink(\"a\")": [
+    "unlink"
+   ],
+   "unsetenv(\"a\")": [
+    "unsetenv"
+   ],
+   "uselocale(0)": [
+    "uselocale"
+   ],
+   "usleep(1)": [
+    "usleep"
+   ],
+   "utimensat(0, \"a\", 0, 0)": [
+    "utimensat"
+   ],
+   "utimes(\"a\", 0)": [
+    "utimes"
+   ],
+   "vasprintf(0, \"\", (va_list){0})": [
+    "vasprintf"
+   ],
+   "vm_deallocate(0, 0, 0)": [
+    "vm_deallocate"
+   ],
+   "vm_page_size": [
+    "vm_page_size"
+   ],
+   "wait(0)": [
+    "wait"
+   ],
+   "waitid(0, 0, 0, 0)": [
+    "waitid"
+   ],
+   "waitpid(0, 0, 0)": [
+    "waitpid"
+   ],
+   "wcsftime(0, 0, 0, 0)": [
+    "wcsftime"
+   ],
+   "wcslen(0)": [
+    "wcslen"
+   ],
+   "wcstod(0, 0)": [
+    "wcstod"
+   ],
+   "write(0, 0, 0)": [
+    "write"
+   ],
+   "writev(0, 0, 0)": [
+    "writev"
+   ]
+  },
   "types": {
    "Bytef": {
     "align": 1,
@@ -15349,6 +16360,40 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
+   "syms/OSSpinLockLock(0)",
+   "syms/_Block_release(0)",
+   "syms/_dyld_register_func_for_add_image(0)",
+   "syms/_exit(0)",
+   "syms/atomic_thread_fence(memory_order_seq_cst)",
+   "syms/c32rtomb(0, 0, 0)",
+   "syms/clearerr(stdin)",
+   "syms/dispatch_after_f(0, 0, 0, 0)",
+   "syms/dispatch_apply_f(1, 0, 0, 0)",
+   "syms/dispatch_async_f(0, 0, 0)",
+   "syms/dispatch_once_f(0, 0, 0)",
+   "syms/dispatch_release(0)",
+   "syms/dispatch_sync_f(0, 0, 0)",
+   "syms/flockfile(stdin)",
+   "syms/freeaddrinfo(0)",
+   "syms/getentropy(0, 0)",
+   "syms/mbrtoc16(0, 0, 0, 0)",
+   "syms/openlog(0, 0, 0)",
+   "syms/os_unfair_lock_assert_owner(0)",
+   "syms/os_unfair_lock_lock(0)",
+   "syms/os_unfair_lock_unlock(0)",
+   "syms/pthread_testcancel()",
+   "syms/pthread_yield_np()",
+   "syms/rewinddir(0)",
+   "syms/seekdir(0, 0)",
+   "syms/sigaddset(0, 1)",
+   "syms/sigemptyset(0)",
+   "syms/sigfillset(0)",
+   "syms/sigismember(0, 1)",
+   "syms/sys_icache_invalidate(0, 0)",
+   "syms/syslog(0, \"a\")",
+   "syms/system(\"a\")",
+   "syms/tzset()",
+   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -15366,6 +16411,983 @@
    "types/ucontext_t/kind",
    "types/ucontext_t/size"
   ],
+  "syms": {
+   "({ assert(stdin); 0; })": [
+    "__assert_rtn",
+    "__stdinp"
+   ],
+   "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_1_4_0",
+    "_os_log_default",
+    "_os_log_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_log_error_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_signpost_emit_with_name_impl",
+    "os_signpost_enabled"
+   ],
+   "({ static dispatch_once_t o; dispatch_once_f(&o, 0, 0); 0; })": [
+    "dispatch_once_f"
+   ],
+   "CC_MD5(0, 0, 0)": [
+    "CC_MD5"
+   ],
+   "CC_SHA256(0, 0, 0)": [
+    "CC_SHA256"
+   ],
+   "MB_CUR_MAX": [
+    "___mb_cur_max"
+   ],
+   "MB_CUR_MAX_L(0)": [
+    "___mb_cur_max_l"
+   ],
+   "OS_LOG_DEFAULT": [
+    "_os_log_default"
+   ],
+   "_Block_copy(0)": [
+    "_Block_copy"
+   ],
+   "_NSGetExecutablePath(0, 0)": [
+    "_NSGetExecutablePath"
+   ],
+   "_dyld_get_image_header(0)": [
+    "_dyld_get_image_header"
+   ],
+   "_dyld_get_image_name(0)": [
+    "_dyld_get_image_name"
+   ],
+   "_dyld_get_image_vmaddr_slide(0)": [
+    "_dyld_get_image_vmaddr_slide"
+   ],
+   "_dyld_image_count()": [
+    "_dyld_image_count"
+   ],
+   "_setjmp(*(jmp_buf *)0)": [
+    "_setjmp"
+   ],
+   "accept(0, 0, 0)": [
+    "accept"
+   ],
+   "access(\"a\", 0)": [
+    "access"
+   ],
+   "aligned_alloc(8, 8)": [
+    "aligned_alloc"
+   ],
+   "arc4random()": [
+    "arc4random"
+   ],
+   "backtrace(0, 0)": [
+    "backtrace"
+   ],
+   "backtrace_symbols(0, 0)": [
+    "backtrace_symbols"
+   ],
+   "basename(0)": [
+    "basename"
+   ],
+   "bind(0, 0, 0)": [
+    "bind"
+   ],
+   "chdir(\"a\")": [
+    "chdir"
+   ],
+   "chmod(\"a\", 0)": [
+    "chmod"
+   ],
+   "clock()": [
+    "clock"
+   ],
+   "clock_gettime(0, 0)": [
+    "clock_gettime"
+   ],
+   "clock_gettime_nsec_np(0)": [
+    "clock_gettime_nsec_np"
+   ],
+   "close(0)": [
+    "close"
+   ],
+   "closedir(0)": [
+    "closedir"
+   ],
+   "confstr(1, 0, 0)": [
+    "confstr"
+   ],
+   "connect(0, 0, 0)": [
+    "connect"
+   ],
+   "copyfile(0, 0, 0, 0)": [
+    "copyfile"
+   ],
+   "crc32(0, 0, 0)": [
+    "crc32"
+   ],
+   "creat(\"a\", 0)": [
+    "creat"
+   ],
+   "crypt(0, 0)": [
+    "crypt"
+   ],
+   "daylight": [
+    "daylight"
+   ],
+   "deflateInit(0, 0)": [
+    "deflateInit_"
+   ],
+   "dirfd(0)": [
+    "dirfd"
+   ],
+   "dirname(0)": [
+    "dirname"
+   ],
+   "dispatch_get_global_queue(0, 0)": [
+    "dispatch_get_global_queue"
+   ],
+   "dispatch_get_main_queue()": [
+    "_dispatch_main_q"
+   ],
+   "dispatch_group_create()": [
+    "dispatch_group_create"
+   ],
+   "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
+    "dispatch_queue_attr_make_with_qos_class"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_CONCURRENT)": [
+    "_dispatch_queue_attr_concurrent",
+    "dispatch_queue_create"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
+    "dispatch_queue_create"
+   ],
+   "dispatch_semaphore_create(0)": [
+    "dispatch_semaphore_create"
+   ],
+   "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
+    "_dispatch_source_type_timer",
+    "dispatch_source_create"
+   ],
+   "dispatch_time(DISPATCH_TIME_NOW, 1)": [
+    "dispatch_time"
+   ],
+   "dladdr(0, 0)": [
+    "dladdr"
+   ],
+   "dlclose(0)": [
+    "dlclose"
+   ],
+   "dlerror()": [
+    "dlerror"
+   ],
+   "dlopen(\"a\", 0)": [
+    "dlopen"
+   ],
+   "dlsym(0, \"a\")": [
+    "dlsym"
+   ],
+   "dup2(0, 1)": [
+    "dup2"
+   ],
+   "errno": [
+    "__error"
+   ],
+   "execv(\"a\", 0)": [
+    "execv"
+   ],
+   "execvp(\"a\", 0)": [
+    "execvp"
+   ],
+   "fcntl(0, 0)": [
+    "fcntl"
+   ],
+   "fdopen(0, \"r\")": [
+    "fdopen"
+   ],
+   "fdopendir(0)": [
+    "fdopendir"
+   ],
+   "feof(stdin)": [
+    "__stdinp",
+    "feof"
+   ],
+   "ferror(stdin)": [
+    "__stdinp",
+    "ferror"
+   ],
+   "fesetenv(FE_DFL_ENV)": [
+    "_FE_DFL_ENV",
+    "fesetenv"
+   ],
+   "fgetwc(stdin)": [
+    "__stdinp",
+    "fgetwc"
+   ],
+   "fileno(stdin)": [
+    "__stdinp",
+    "fileno"
+   ],
+   "flock(0, 0)": [
+    "flock"
+   ],
+   "fnmatch(0, 0, 0)": [
+    "fnmatch"
+   ],
+   "fopen(\"a\", \"r\")": [
+    "fopen"
+   ],
+   "fork()": [
+    "fork"
+   ],
+   "fpclassify(stdin ? 1.0 : 0.0)": [
+    "__fpclassifyd",
+    "__stdinp"
+   ],
+   "fputs(\"a\", stdout)": [
+    "__stdoutp",
+    "fputs"
+   ],
+   "freelocale(0)": [
+    "freelocale"
+   ],
+   "frexp(stdin ? 1.0 : 0.0, 0)": [
+    "__stdinp",
+    "frexp"
+   ],
+   "fseeko(stdin, 0, 0)": [
+    "__stdinp",
+    "fseeko"
+   ],
+   "fstat(0, 0)": [
+    "fstat"
+   ],
+   "fstatat(0, \"a\", 0, 0)": [
+    "fstatat"
+   ],
+   "fstatfs(0, 0)": [
+    "fstatfs"
+   ],
+   "fsync(0)": [
+    "fsync"
+   ],
+   "ftello(stdin)": [
+    "__stdinp",
+    "ftello"
+   ],
+   "ftruncate(0, 0)": [
+    "ftruncate"
+   ],
+   "futimens(0, 0)": [
+    "futimens"
+   ],
+   "fwrite(0, 1, 1, stdout)": [
+    "__stdoutp",
+    "fwrite"
+   ],
+   "gai_strerror(0)": [
+    "gai_strerror"
+   ],
+   "getaddrinfo(0, 0, 0, 0)": [
+    "getaddrinfo"
+   ],
+   "getc(stdin)": [
+    "__stdinp",
+    "getc"
+   ],
+   "getc_unlocked(stdin)": [
+    "__srget",
+    "__stdinp"
+   ],
+   "getchar()": [
+    "getchar"
+   ],
+   "getcwd(0, 0)": [
+    "getcwd"
+   ],
+   "gethostbyname(\"a\")": [
+    "gethostbyname"
+   ],
+   "gethostname(0, 0)": [
+    "gethostname"
+   ],
+   "getifaddrs(0)": [
+    "getifaddrs"
+   ],
+   "getnameinfo(0, 0, 0, 0, 0, 0, 0)": [
+    "getnameinfo"
+   ],
+   "getopt(0, 0, 0)": [
+    "getopt"
+   ],
+   "getpagesize()": [
+    "getpagesize"
+   ],
+   "getpeername(0, 0, 0)": [
+    "getpeername"
+   ],
+   "getpid()": [
+    "getpid"
+   ],
+   "getpriority(0, 0)": [
+    "getpriority"
+   ],
+   "getpwnam(\"a\")": [
+    "getpwnam"
+   ],
+   "getpwuid_r(0, 0, 0, 0, 0)": [
+    "getpwuid_r"
+   ],
+   "getrlimit(0, 0)": [
+    "getrlimit"
+   ],
+   "getrusage(0, 0)": [
+    "getrusage"
+   ],
+   "getsectiondata(0, \"a\", \"b\", 0)": [
+    "getsectiondata"
+   ],
+   "getsockname(0, 0, 0)": [
+    "getsockname"
+   ],
+   "getsockopt(0, 0, 0, 0, 0)": [
+    "getsockopt"
+   ],
+   "gettimeofday(0, 0)": [
+    "gettimeofday"
+   ],
+   "glob(0, 0, 0, 0)": [
+    "glob"
+   ],
+   "gmtime_r(0, 0)": [
+    "gmtime_r"
+   ],
+   "host_statistics64(0, 0, 0, 0)": [
+    "host_statistics64"
+   ],
+   "htonl(stdin ? 1 : 0)": [
+    "_OSSwapInt32",
+    "__stdinp"
+   ],
+   "if_nametoindex(\"a\")": [
+    "if_nametoindex"
+   ],
+   "imaxabs(0)": [
+    "imaxabs"
+   ],
+   "inet_addr(\"a\")": [
+    "inet_addr"
+   ],
+   "inet_ntop(0, 0, 0, 0)": [
+    "inet_ntop"
+   ],
+   "inet_pton(0, 0, 0)": [
+    "inet_pton"
+   ],
+   "inflateInit2(0, 0)": [
+    "inflateInit2_"
+   ],
+   "ioctl(0, 0)": [
+    "ioctl"
+   ],
+   "isalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isalpha"
+   ],
+   "isalpha_l(stdin ? 1 : 0, 0)": [
+    "__stdinp",
+    "isalpha_l"
+   ],
+   "isatty(0)": [
+    "isatty"
+   ],
+   "isdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isdigit"
+   ],
+   "isfinite(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isinf(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isnan(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isspace(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isspace"
+   ],
+   "iswalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "iswalpha"
+   ],
+   "isxdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isxdigit"
+   ],
+   "kevent(0, 0, 0, 0, 0, 0)": [
+    "kevent"
+   ],
+   "kill(0, 1)": [
+    "kill"
+   ],
+   "kqueue()": [
+    "kqueue"
+   ],
+   "ldexp(stdin ? 1.0 : 0.0, 2)": [
+    "__stdinp",
+    "ldexp"
+   ],
+   "lgamma(stdin ? 1.0 : 0.0)": [
+    "__stdinp",
+    "lgamma"
+   ],
+   "listen(0, 0)": [
+    "listen"
+   ],
+   "localeconv()": [
+    "localeconv"
+   ],
+   "localtime_r(0, 0)": [
+    "localtime_r"
+   ],
+   "lockf(0, 0, 0)": [
+    "lockf"
+   ],
+   "lseek(0, 0, 0)": [
+    "lseek"
+   ],
+   "lstat(\"a\", 0)": [
+    "lstat"
+   ],
+   "mach_absolute_time()": [
+    "mach_absolute_time"
+   ],
+   "mach_continuous_time()": [
+    "mach_continuous_time"
+   ],
+   "mach_host_self()": [
+    "mach_host_self"
+   ],
+   "mach_port_deallocate(0, 0)": [
+    "mach_port_deallocate"
+   ],
+   "mach_task_self()": [
+    "mach_task_self_"
+   ],
+   "mach_thread_self()": [
+    "mach_thread_self"
+   ],
+   "mach_timebase_info(0)": [
+    "mach_timebase_info"
+   ],
+   "madvise(0, 0, 0)": [
+    "madvise"
+   ],
+   "malloc_default_zone()": [
+    "malloc_default_zone"
+   ],
+   "malloc_good_size(0)": [
+    "malloc_good_size"
+   ],
+   "malloc_size(0)": [
+    "malloc_size"
+   ],
+   "malloc_zone_malloc(0, 0)": [
+    "malloc_zone_malloc"
+   ],
+   "mbrtowc(0, 0, 0, 0)": [
+    "mbrtowc"
+   ],
+   "memmem(0, 0, 0, 0)": [
+    "memmem"
+   ],
+   "memset_s(0, 0, 0, 0)": [
+    "memset_s"
+   ],
+   "mkdir(\"a\", 0)": [
+    "mkdir"
+   ],
+   "mkdtemp(0)": [
+    "mkdtemp"
+   ],
+   "mkstemp(0)": [
+    "mkstemp"
+   ],
+   "mktime(0)": [
+    "mktime"
+   ],
+   "mlock(0, 0)": [
+    "mlock"
+   ],
+   "mmap(0, 0, 0, 0, 0, 0)": [
+    "mmap"
+   ],
+   "mprotect(0, 0, 0)": [
+    "mprotect"
+   ],
+   "msync(0, 0, 0)": [
+    "msync"
+   ],
+   "munmap(0, 0)": [
+    "munmap"
+   ],
+   "nanosleep(0, 0)": [
+    "nanosleep"
+   ],
+   "newlocale(0, 0, 0)": [
+    "newlocale"
+   ],
+   "nice(0)": [
+    "nice"
+   ],
+   "ntohs(stdin ? 1 : 0)": [
+    "_OSSwapInt16",
+    "__stdinp"
+   ],
+   "open(\"a\", 0)": [
+    "open"
+   ],
+   "openat(0, \"a\", 0)": [
+    "openat"
+   ],
+   "opendir(\"a\")": [
+    "opendir"
+   ],
+   "os_log_create(\"a\", \"b\")": [
+    "os_log_create"
+   ],
+   "os_log_type_enabled(OS_LOG_DEFAULT, OS_LOG_TYPE_DEBUG)": [
+    "_os_log_default",
+    "os_log_type_enabled"
+   ],
+   "os_signpost_id_generate(OS_LOG_DEFAULT)": [
+    "_os_log_default",
+    "os_signpost_id_generate"
+   ],
+   "os_unfair_lock_trylock(0)": [
+    "os_unfair_lock_trylock"
+   ],
+   "pipe(0)": [
+    "pipe"
+   ],
+   "poll(0, 0, 0)": [
+    "poll"
+   ],
+   "popen(\"a\", \"r\")": [
+    "popen"
+   ],
+   "posix_memalign(0, 8, 8)": [
+    "posix_memalign"
+   ],
+   "posix_spawn(0, 0, 0, 0, 0, 0)": [
+    "posix_spawn"
+   ],
+   "pread(0, 0, 0, 0)": [
+    "pread"
+   ],
+   "pselect(0, 0, 0, 0, 0, 0)": [
+    "pselect"
+   ],
+   "pthread_attr_setstacksize(0, 0)": [
+    "pthread_attr_setstacksize"
+   ],
+   "pthread_cancel(0)": [
+    "pthread_cancel"
+   ],
+   "pthread_cond_broadcast(0)": [
+    "pthread_cond_broadcast"
+   ],
+   "pthread_cond_init(0, 0)": [
+    "pthread_cond_init"
+   ],
+   "pthread_cond_timedwait(0, 0, 0)": [
+    "pthread_cond_timedwait"
+   ],
+   "pthread_cond_wait(0, 0)": [
+    "pthread_cond_wait"
+   ],
+   "pthread_create(0, 0, 0, 0)": [
+    "pthread_create"
+   ],
+   "pthread_detach(0)": [
+    "pthread_detach"
+   ],
+   "pthread_equal(0, 0)": [
+    "pthread_equal"
+   ],
+   "pthread_get_stackaddr_np(0)": [
+    "pthread_get_stackaddr_np"
+   ],
+   "pthread_getname_np(0, 0, 0)": [
+    "pthread_getname_np"
+   ],
+   "pthread_getspecific(0)": [
+    "pthread_getspecific"
+   ],
+   "pthread_join(0, 0)": [
+    "pthread_join"
+   ],
+   "pthread_key_create(0, 0)": [
+    "pthread_key_create"
+   ],
+   "pthread_kill(0, 1)": [
+    "pthread_kill"
+   ],
+   "pthread_mach_thread_np(0)": [
+    "pthread_mach_thread_np"
+   ],
+   "pthread_main_np()": [
+    "pthread_main_np"
+   ],
+   "pthread_mutex_init(0, 0)": [
+    "pthread_mutex_init"
+   ],
+   "pthread_mutex_lock(0)": [
+    "pthread_mutex_lock"
+   ],
+   "pthread_once(0, 0)": [
+    "pthread_once"
+   ],
+   "pthread_rwlock_init(0, 0)": [
+    "pthread_rwlock_init"
+   ],
+   "pthread_rwlock_rdlock(0)": [
+    "pthread_rwlock_rdlock"
+   ],
+   "pthread_self()": [
+    "pthread_self"
+   ],
+   "pthread_set_qos_class_self_np(0, 0)": [
+    "pthread_set_qos_class_self_np"
+   ],
+   "pthread_setcancelstate(0, 0)": [
+    "pthread_setcancelstate"
+   ],
+   "pthread_setname_np(\"a\")": [
+    "pthread_setname_np"
+   ],
+   "pthread_setschedparam(0, 0, 0)": [
+    "pthread_setschedparam"
+   ],
+   "pthread_sigmask(0, 0, 0)": [
+    "pthread_sigmask"
+   ],
+   "pthread_threadid_np(0, 0)": [
+    "pthread_threadid_np"
+   ],
+   "putc('x', stdout)": [
+    "__stdoutp",
+    "putc"
+   ],
+   "putc_unlocked('x', stdout)": [
+    "__stdoutp",
+    "__swbuf"
+   ],
+   "putchar('x')": [
+    "putchar"
+   ],
+   "putenv(0)": [
+    "putenv"
+   ],
+   "pwrite(0, 0, 0, 0)": [
+    "pwrite"
+   ],
+   "raise(1)": [
+    "raise"
+   ],
+   "read(0, 0, 0)": [
+    "read"
+   ],
+   "readdir(0)": [
+    "readdir"
+   ],
+   "readdir_r(0, 0, 0)": [
+    "readdir_r"
+   ],
+   "readlink(\"a\", 0, 0)": [
+    "readlink"
+   ],
+   "readv(0, 0, 0)": [
+    "readv"
+   ],
+   "realpath(\"a\", 0)": [
+    "realpath$DARWIN_EXTSN"
+   ],
+   "recv(0, 0, 0, 0)": [
+    "recv"
+   ],
+   "recvfrom(0, 0, 0, 0, 0, 0)": [
+    "recvfrom"
+   ],
+   "recvmsg(0, 0, 0)": [
+    "recvmsg"
+   ],
+   "regcomp(0, 0, 0)": [
+    "regcomp"
+   ],
+   "regexec(0, 0, 0, 0, 0)": [
+    "regexec"
+   ],
+   "rmdir(\"a\")": [
+    "rmdir"
+   ],
+   "scandir(\"a\", 0, 0, 0)": [
+    "scandir"
+   ],
+   "sched_yield()": [
+    "sched_yield"
+   ],
+   "select(0, 0, 0, 0, 0)": [
+    "select"
+   ],
+   "sem_open(\"a\", 0)": [
+    "sem_open"
+   ],
+   "sem_wait(0)": [
+    "sem_wait"
+   ],
+   "send(0, 0, 0, 0)": [
+    "send"
+   ],
+   "sendmsg(0, 0, 0)": [
+    "sendmsg"
+   ],
+   "sendto(0, 0, 0, 0, 0, 0)": [
+    "sendto"
+   ],
+   "setenv(\"a\", \"b\", 1)": [
+    "setenv"
+   ],
+   "setitimer(0, 0, 0)": [
+    "setitimer"
+   ],
+   "setjmp(*(jmp_buf *)0)": [
+    "setjmp"
+   ],
+   "setlocale(0, 0)": [
+    "setlocale"
+   ],
+   "setpriority(0, 0, 0)": [
+    "setpriority"
+   ],
+   "setrlimit(0, 0)": [
+    "setrlimit"
+   ],
+   "setsockopt(0, 0, 0, 0, 0)": [
+    "setsockopt"
+   ],
+   "shm_open(\"a\", 0)": [
+    "shm_open"
+   ],
+   "shutdown(0, 0)": [
+    "shutdown"
+   ],
+   "sigaction(1, 0, 0)": [
+    "sigaction"
+   ],
+   "sigaltstack(0, 0)": [
+    "sigaltstack"
+   ],
+   "signal(1, 0)": [
+    "signal"
+   ],
+   "signbit(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "sigprocmask(0, 0, 0)": [
+    "sigprocmask"
+   ],
+   "sigsetjmp(*(sigjmp_buf *)0, 1)": [
+    "sigsetjmp"
+   ],
+   "sigsuspend(0)": [
+    "sigsuspend"
+   ],
+   "sigwait(0, 0)": [
+    "sigwait"
+   ],
+   "sleep(1)": [
+    "sleep"
+   ],
+   "socket(0, 0, 0)": [
+    "socket"
+   ],
+   "socketpair(0, 0, 0, 0)": [
+    "socketpair"
+   ],
+   "stat(\"a\", 0)": [
+    "stat"
+   ],
+   "statfs(\"a\", 0)": [
+    "statfs"
+   ],
+   "statvfs(\"a\", 0)": [
+    "statvfs"
+   ],
+   "stderr": [
+    "__stderrp"
+   ],
+   "stdin": [
+    "__stdinp"
+   ],
+   "stdout": [
+    "__stdoutp"
+   ],
+   "strerror(0)": [
+    "strerror"
+   ],
+   "strerror_r(0, 0, 0)": [
+    "strerror_r"
+   ],
+   "strftime(0, 0, \"\", 0)": [
+    "strftime"
+   ],
+   "strlcpy(0, 0, 0)": [
+    "__strlcpy_chk"
+   ],
+   "strnlen(0, 0)": [
+    "strnlen"
+   ],
+   "strptime(0, 0, 0)": [
+    "strptime"
+   ],
+   "strsignal(0)": [
+    "strsignal"
+   ],
+   "strtod(\"1\", 0)": [
+    "strtod"
+   ],
+   "strtod_l(\"1\", 0, 0)": [
+    "strtod_l"
+   ],
+   "strtoimax(0, 0, 0)": [
+    "strtoimax"
+   ],
+   "strtok_r(0, 0, 0)": [
+    "strtok_r"
+   ],
+   "swprintf(0, 0, 0)": [
+    "swprintf"
+   ],
+   "sysconf(1)": [
+    "sysconf"
+   ],
+   "sysctl(0, 0, 0, 0, 0, 0)": [
+    "sysctl"
+   ],
+   "sysctlbyname(\"a\", 0, 0, 0, 0)": [
+    "sysctlbyname"
+   ],
+   "task_info(0, 0, 0, 0)": [
+    "task_info"
+   ],
+   "task_threads(0, 0, 0)": [
+    "task_threads"
+   ],
+   "tcgetattr(0, 0)": [
+    "tcgetattr"
+   ],
+   "telldir(0)": [
+    "telldir"
+   ],
+   "thread_info(0, 0, 0, 0)": [
+    "thread_info"
+   ],
+   "thread_policy_set(0, 0, 0, 0)": [
+    "thread_policy_set"
+   ],
+   "time(0)": [
+    "time"
+   ],
+   "timegm(0)": [
+    "timegm"
+   ],
+   "timezone": [
+    "timezone"
+   ],
+   "tmpfile()": [
+    "tmpfile"
+   ],
+   "tolower(stdin ? 1 : 0)": [
+    "__stdinp",
+    "tolower"
+   ],
+   "toupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "toupper"
+   ],
+   "towupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "towupper"
+   ],
+   "tzname": [
+    "tzname"
+   ],
+   "uname(0)": [
+    "uname"
+   ],
+   "unlink(\"a\")": [
+    "unlink"
+   ],
+   "unsetenv(\"a\")": [
+    "unsetenv"
+   ],
+   "uselocale(0)": [
+    "uselocale"
+   ],
+   "usleep(1)": [
+    "usleep"
+   ],
+   "utimensat(0, \"a\", 0, 0)": [
+    "utimensat"
+   ],
+   "utimes(\"a\", 0)": [
+    "utimes"
+   ],
+   "vasprintf(0, \"\", (va_list){0})": [
+    "vasprintf"
+   ],
+   "vm_deallocate(0, 0, 0)": [
+    "vm_deallocate"
+   ],
+   "vm_page_size": [
+    "vm_page_size"
+   ],
+   "wait(0)": [
+    "wait"
+   ],
+   "waitid(0, 0, 0, 0)": [
+    "waitid"
+   ],
+   "waitpid(0, 0, 0)": [
+    "waitpid"
+   ],
+   "wcsftime(0, 0, 0, 0)": [
+    "wcsftime"
+   ],
+   "wcslen(0)": [
+    "wcslen"
+   ],
+   "wcstod(0, 0)": [
+    "wcstod"
+   ],
+   "write(0, 0, 0)": [
+    "write"
+   ],
+   "writev(0, 0, 0)": [
+    "writev"
+   ]
+  },
   "types": {
    "Bytef": {
     "align": 1,
@@ -23632,6 +25654,40 @@
    "consts/TCP_INFO/value",
    "consts/math_errhandling/value",
    "consts/vm_page_size/value",
+   "syms/OSSpinLockLock(0)",
+   "syms/_Block_release(0)",
+   "syms/_dyld_register_func_for_add_image(0)",
+   "syms/_exit(0)",
+   "syms/atomic_thread_fence(memory_order_seq_cst)",
+   "syms/c32rtomb(0, 0, 0)",
+   "syms/clearerr(stdin)",
+   "syms/dispatch_after_f(0, 0, 0, 0)",
+   "syms/dispatch_apply_f(1, 0, 0, 0)",
+   "syms/dispatch_async_f(0, 0, 0)",
+   "syms/dispatch_once_f(0, 0, 0)",
+   "syms/dispatch_release(0)",
+   "syms/dispatch_sync_f(0, 0, 0)",
+   "syms/flockfile(stdin)",
+   "syms/freeaddrinfo(0)",
+   "syms/getentropy(0, 0)",
+   "syms/mbrtoc16(0, 0, 0, 0)",
+   "syms/openlog(0, 0, 0)",
+   "syms/os_unfair_lock_assert_owner(0)",
+   "syms/os_unfair_lock_lock(0)",
+   "syms/os_unfair_lock_unlock(0)",
+   "syms/pthread_testcancel()",
+   "syms/pthread_yield_np()",
+   "syms/rewinddir(0)",
+   "syms/seekdir(0, 0)",
+   "syms/sigaddset(0, 1)",
+   "syms/sigemptyset(0)",
+   "syms/sigfillset(0)",
+   "syms/sigismember(0, 1)",
+   "syms/sys_icache_invalidate(0, 0)",
+   "syms/syslog(0, \"a\")",
+   "syms/system(\"a\")",
+   "syms/tzset()",
+   "syms/uuid_generate(0)",
    "types/char16_t/align",
    "types/char16_t/ctype",
    "types/char16_t/kind",
@@ -23649,6 +25705,986 @@
    "types/ucontext_t/kind",
    "types/ucontext_t/size"
   ],
+  "syms": {
+   "({ assert(stdin); 0; })": [
+    "__assert_rtn",
+    "__stdinp"
+   ],
+   "({ os_log(OS_LOG_DEFAULT, \"x %d\", 1); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_1_4_0",
+    "_os_log_default",
+    "_os_log_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_log_error(OS_LOG_DEFAULT, \"x\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_log_error_impl",
+    "os_log_type_enabled"
+   ],
+   "({ os_signpost_interval_begin(OS_LOG_DEFAULT, 1, \"n\"); 0; })": [
+    "__dso_handle",
+    "__os_log_helper_16_0_0",
+    "_os_log_default",
+    "_os_signpost_emit_with_name_impl",
+    "os_signpost_enabled"
+   ],
+   "({ static dispatch_once_t o; dispatch_once_f(&o, 0, 0); 0; })": [
+    "dispatch_once_f"
+   ],
+   "CC_MD5(0, 0, 0)": [
+    "CC_MD5"
+   ],
+   "CC_SHA256(0, 0, 0)": [
+    "CC_SHA256"
+   ],
+   "MB_CUR_MAX": [
+    "___mb_cur_max"
+   ],
+   "MB_CUR_MAX_L(0)": [
+    "___mb_cur_max_l"
+   ],
+   "OS_LOG_DEFAULT": [
+    "_os_log_default"
+   ],
+   "_Block_copy(0)": [
+    "_Block_copy"
+   ],
+   "_NSGetExecutablePath(0, 0)": [
+    "_NSGetExecutablePath"
+   ],
+   "_dyld_get_image_header(0)": [
+    "_dyld_get_image_header"
+   ],
+   "_dyld_get_image_name(0)": [
+    "_dyld_get_image_name"
+   ],
+   "_dyld_get_image_vmaddr_slide(0)": [
+    "_dyld_get_image_vmaddr_slide"
+   ],
+   "_dyld_image_count()": [
+    "_dyld_image_count"
+   ],
+   "_setjmp(*(jmp_buf *)0)": [
+    "_setjmp"
+   ],
+   "accept(0, 0, 0)": [
+    "accept"
+   ],
+   "access(\"a\", 0)": [
+    "access"
+   ],
+   "aligned_alloc(8, 8)": [
+    "aligned_alloc"
+   ],
+   "arc4random()": [
+    "arc4random"
+   ],
+   "backtrace(0, 0)": [
+    "backtrace"
+   ],
+   "backtrace_symbols(0, 0)": [
+    "backtrace_symbols"
+   ],
+   "basename(0)": [
+    "basename"
+   ],
+   "bind(0, 0, 0)": [
+    "bind"
+   ],
+   "chdir(\"a\")": [
+    "chdir"
+   ],
+   "chmod(\"a\", 0)": [
+    "chmod"
+   ],
+   "clock()": [
+    "clock"
+   ],
+   "clock_gettime(0, 0)": [
+    "clock_gettime"
+   ],
+   "clock_gettime_nsec_np(0)": [
+    "clock_gettime_nsec_np"
+   ],
+   "close(0)": [
+    "close"
+   ],
+   "closedir(0)": [
+    "closedir"
+   ],
+   "confstr(1, 0, 0)": [
+    "confstr"
+   ],
+   "connect(0, 0, 0)": [
+    "connect"
+   ],
+   "copyfile(0, 0, 0, 0)": [
+    "copyfile"
+   ],
+   "crc32(0, 0, 0)": [
+    "crc32"
+   ],
+   "creat(\"a\", 0)": [
+    "creat"
+   ],
+   "crypt(0, 0)": [
+    "crypt"
+   ],
+   "daylight": [
+    "daylight"
+   ],
+   "deflateInit(0, 0)": [
+    "deflateInit_"
+   ],
+   "dirfd(0)": [
+    "dirfd"
+   ],
+   "dirname(0)": [
+    "dirname"
+   ],
+   "dispatch_get_global_queue(0, 0)": [
+    "dispatch_get_global_queue"
+   ],
+   "dispatch_get_main_queue()": [
+    "_dispatch_main_q"
+   ],
+   "dispatch_group_create()": [
+    "dispatch_group_create"
+   ],
+   "dispatch_queue_attr_make_with_qos_class(0, 0, 0)": [
+    "dispatch_queue_attr_make_with_qos_class"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_CONCURRENT)": [
+    "_dispatch_queue_attr_concurrent",
+    "dispatch_queue_create"
+   ],
+   "dispatch_queue_create(\"a\", DISPATCH_QUEUE_SERIAL)": [
+    "dispatch_queue_create"
+   ],
+   "dispatch_semaphore_create(0)": [
+    "dispatch_semaphore_create"
+   ],
+   "dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, 0)": [
+    "_dispatch_source_type_timer",
+    "dispatch_source_create"
+   ],
+   "dispatch_time(DISPATCH_TIME_NOW, 1)": [
+    "dispatch_time"
+   ],
+   "dladdr(0, 0)": [
+    "dladdr"
+   ],
+   "dlclose(0)": [
+    "dlclose"
+   ],
+   "dlerror()": [
+    "dlerror"
+   ],
+   "dlopen(\"a\", 0)": [
+    "dlopen"
+   ],
+   "dlsym(0, \"a\")": [
+    "dlsym"
+   ],
+   "dup2(0, 1)": [
+    "dup2"
+   ],
+   "errno": [
+    "__error"
+   ],
+   "execv(\"a\", 0)": [
+    "execv"
+   ],
+   "execvp(\"a\", 0)": [
+    "execvp"
+   ],
+   "fcntl(0, 0)": [
+    "fcntl"
+   ],
+   "fdopen(0, \"r\")": [
+    "fdopen"
+   ],
+   "fdopendir(0)": [
+    "fdopendir"
+   ],
+   "feof(stdin)": [
+    "__stdinp",
+    "feof"
+   ],
+   "ferror(stdin)": [
+    "__stdinp",
+    "ferror"
+   ],
+   "fesetenv(FE_DFL_ENV)": [
+    "_FE_DFL_ENV",
+    "fesetenv"
+   ],
+   "fgetwc(stdin)": [
+    "__stdinp",
+    "fgetwc"
+   ],
+   "fileno(stdin)": [
+    "__stdinp",
+    "fileno"
+   ],
+   "flock(0, 0)": [
+    "flock"
+   ],
+   "fnmatch(0, 0, 0)": [
+    "fnmatch"
+   ],
+   "fopen(\"a\", \"r\")": [
+    "fopen"
+   ],
+   "fork()": [
+    "fork"
+   ],
+   "fpclassify(stdin ? 1.0 : 0.0)": [
+    "__fpclassifyd",
+    "__stdinp"
+   ],
+   "fputs(\"a\", stdout)": [
+    "__stdoutp",
+    "fputs"
+   ],
+   "freelocale(0)": [
+    "freelocale"
+   ],
+   "frexp(stdin ? 1.0 : 0.0, 0)": [
+    "__stdinp",
+    "frexp"
+   ],
+   "fseeko(stdin, 0, 0)": [
+    "__stdinp",
+    "fseeko"
+   ],
+   "fstat(0, 0)": [
+    "fstat"
+   ],
+   "fstatat(0, \"a\", 0, 0)": [
+    "fstatat"
+   ],
+   "fstatfs(0, 0)": [
+    "fstatfs"
+   ],
+   "fsync(0)": [
+    "fsync"
+   ],
+   "ftello(stdin)": [
+    "__stdinp",
+    "ftello"
+   ],
+   "ftruncate(0, 0)": [
+    "ftruncate"
+   ],
+   "futimens(0, 0)": [
+    "futimens"
+   ],
+   "fwrite(0, 1, 1, stdout)": [
+    "__stdoutp",
+    "fwrite"
+   ],
+   "gai_strerror(0)": [
+    "gai_strerror"
+   ],
+   "getaddrinfo(0, 0, 0, 0)": [
+    "getaddrinfo"
+   ],
+   "getc(stdin)": [
+    "__stdinp",
+    "getc"
+   ],
+   "getc_unlocked(stdin)": [
+    "__srget",
+    "__stdinp"
+   ],
+   "getchar()": [
+    "getchar"
+   ],
+   "getcwd(0, 0)": [
+    "getcwd"
+   ],
+   "gethostbyname(\"a\")": [
+    "gethostbyname"
+   ],
+   "gethostname(0, 0)": [
+    "gethostname"
+   ],
+   "getifaddrs(0)": [
+    "getifaddrs"
+   ],
+   "getnameinfo(0, 0, 0, 0, 0, 0, 0)": [
+    "getnameinfo"
+   ],
+   "getopt(0, 0, 0)": [
+    "getopt"
+   ],
+   "getpagesize()": [
+    "getpagesize"
+   ],
+   "getpeername(0, 0, 0)": [
+    "getpeername"
+   ],
+   "getpid()": [
+    "getpid"
+   ],
+   "getpriority(0, 0)": [
+    "getpriority"
+   ],
+   "getpwnam(\"a\")": [
+    "getpwnam"
+   ],
+   "getpwuid_r(0, 0, 0, 0, 0)": [
+    "getpwuid_r"
+   ],
+   "getrlimit(0, 0)": [
+    "getrlimit"
+   ],
+   "getrusage(0, 0)": [
+    "getrusage"
+   ],
+   "getsectiondata(0, \"a\", \"b\", 0)": [
+    "getsectiondata"
+   ],
+   "getsockname(0, 0, 0)": [
+    "getsockname"
+   ],
+   "getsockopt(0, 0, 0, 0, 0)": [
+    "getsockopt"
+   ],
+   "gettimeofday(0, 0)": [
+    "gettimeofday"
+   ],
+   "glob(0, 0, 0, 0)": [
+    "glob"
+   ],
+   "gmtime_r(0, 0)": [
+    "gmtime_r"
+   ],
+   "host_statistics64(0, 0, 0, 0)": [
+    "host_statistics64"
+   ],
+   "htonl(stdin ? 1 : 0)": [
+    "_OSSwapInt32",
+    "__stdinp"
+   ],
+   "if_nametoindex(\"a\")": [
+    "if_nametoindex"
+   ],
+   "imaxabs(0)": [
+    "imaxabs"
+   ],
+   "inet_addr(\"a\")": [
+    "inet_addr"
+   ],
+   "inet_ntop(0, 0, 0, 0)": [
+    "inet_ntop"
+   ],
+   "inet_pton(0, 0, 0)": [
+    "inet_pton"
+   ],
+   "inflateInit2(0, 0)": [
+    "inflateInit2_"
+   ],
+   "ioctl(0, 0)": [
+    "ioctl"
+   ],
+   "isalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isalpha"
+   ],
+   "isalpha_l(stdin ? 1 : 0, 0)": [
+    "__stdinp",
+    "isalpha_l"
+   ],
+   "isatty(0)": [
+    "isatty"
+   ],
+   "isdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isdigit"
+   ],
+   "isfinite(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isinf(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isnan(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "isspace(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isspace"
+   ],
+   "iswalpha(stdin ? 1 : 0)": [
+    "__stdinp",
+    "iswalpha"
+   ],
+   "isxdigit(stdin ? 1 : 0)": [
+    "__stdinp",
+    "isxdigit"
+   ],
+   "kevent(0, 0, 0, 0, 0, 0)": [
+    "kevent"
+   ],
+   "kill(0, 1)": [
+    "kill"
+   ],
+   "kqueue()": [
+    "kqueue"
+   ],
+   "ldexp(stdin ? 1.0 : 0.0, 2)": [
+    "__stdinp",
+    "ldexp"
+   ],
+   "lgamma(stdin ? 1.0 : 0.0)": [
+    "__stdinp",
+    "lgamma"
+   ],
+   "listen(0, 0)": [
+    "listen"
+   ],
+   "localeconv()": [
+    "localeconv"
+   ],
+   "localtime_r(0, 0)": [
+    "localtime_r"
+   ],
+   "lockf(0, 0, 0)": [
+    "lockf"
+   ],
+   "lseek(0, 0, 0)": [
+    "lseek"
+   ],
+   "lstat(\"a\", 0)": [
+    "lstat"
+   ],
+   "mach_absolute_time()": [
+    "mach_absolute_time"
+   ],
+   "mach_continuous_time()": [
+    "mach_continuous_time"
+   ],
+   "mach_host_self()": [
+    "mach_host_self"
+   ],
+   "mach_port_deallocate(0, 0)": [
+    "mach_port_deallocate"
+   ],
+   "mach_task_self()": [
+    "mach_task_self_"
+   ],
+   "mach_thread_self()": [
+    "mach_thread_self"
+   ],
+   "mach_timebase_info(0)": [
+    "mach_timebase_info"
+   ],
+   "madvise(0, 0, 0)": [
+    "madvise"
+   ],
+   "malloc_default_zone()": [
+    "malloc_default_zone"
+   ],
+   "malloc_good_size(0)": [
+    "malloc_good_size"
+   ],
+   "malloc_size(0)": [
+    "malloc_size"
+   ],
+   "malloc_zone_malloc(0, 0)": [
+    "malloc_zone_malloc"
+   ],
+   "mbrtowc(0, 0, 0, 0)": [
+    "mbrtowc"
+   ],
+   "memmem(0, 0, 0, 0)": [
+    "memmem"
+   ],
+   "memset_s(0, 0, 0, 0)": [
+    "memset_s"
+   ],
+   "mkdir(\"a\", 0)": [
+    "mkdir"
+   ],
+   "mkdtemp(0)": [
+    "mkdtemp"
+   ],
+   "mkstemp(0)": [
+    "mkstemp"
+   ],
+   "mktime(0)": [
+    "mktime"
+   ],
+   "mlock(0, 0)": [
+    "mlock"
+   ],
+   "mmap(0, 0, 0, 0, 0, 0)": [
+    "mmap"
+   ],
+   "mprotect(0, 0, 0)": [
+    "mprotect"
+   ],
+   "msync(0, 0, 0)": [
+    "msync"
+   ],
+   "munmap(0, 0)": [
+    "munmap"
+   ],
+   "nanosleep(0, 0)": [
+    "nanosleep"
+   ],
+   "newlocale(0, 0, 0)": [
+    "newlocale"
+   ],
+   "nice(0)": [
+    "nice"
+   ],
+   "ntohs(stdin ? 1 : 0)": [
+    "_OSSwapInt16",
+    "__stdinp"
+   ],
+   "open(\"a\", 0)": [
+    "open"
+   ],
+   "openat(0, \"a\", 0)": [
+    "openat"
+   ],
+   "opendir(\"a\")": [
+    "opendir"
+   ],
+   "os_log_create(\"a\", \"b\")": [
+    "os_log_create"
+   ],
+   "os_log_type_enabled(OS_LOG_DEFAULT, OS_LOG_TYPE_DEBUG)": [
+    "_os_log_default",
+    "os_log_type_enabled"
+   ],
+   "os_signpost_id_generate(OS_LOG_DEFAULT)": [
+    "_os_log_default",
+    "os_signpost_id_generate"
+   ],
+   "os_unfair_lock_trylock(0)": [
+    "os_unfair_lock_trylock"
+   ],
+   "pipe(0)": [
+    "pipe"
+   ],
+   "poll(0, 0, 0)": [
+    "poll"
+   ],
+   "popen(\"a\", \"r\")": [
+    "popen"
+   ],
+   "posix_memalign(0, 8, 8)": [
+    "posix_memalign"
+   ],
+   "posix_spawn(0, 0, 0, 0, 0, 0)": [
+    "posix_spawn"
+   ],
+   "pread(0, 0, 0, 0)": [
+    "pread"
+   ],
+   "pselect(0, 0, 0, 0, 0, 0)": [
+    "pselect"
+   ],
+   "pthread_attr_setstacksize(0, 0)": [
+    "pthread_attr_setstacksize"
+   ],
+   "pthread_cancel(0)": [
+    "pthread_cancel"
+   ],
+   "pthread_cond_broadcast(0)": [
+    "pthread_cond_broadcast"
+   ],
+   "pthread_cond_init(0, 0)": [
+    "pthread_cond_init"
+   ],
+   "pthread_cond_timedwait(0, 0, 0)": [
+    "pthread_cond_timedwait"
+   ],
+   "pthread_cond_wait(0, 0)": [
+    "pthread_cond_wait"
+   ],
+   "pthread_create(0, 0, 0, 0)": [
+    "pthread_create"
+   ],
+   "pthread_detach(0)": [
+    "pthread_detach"
+   ],
+   "pthread_equal(0, 0)": [
+    "pthread_equal"
+   ],
+   "pthread_get_stackaddr_np(0)": [
+    "pthread_get_stackaddr_np"
+   ],
+   "pthread_getname_np(0, 0, 0)": [
+    "pthread_getname_np"
+   ],
+   "pthread_getspecific(0)": [
+    "pthread_getspecific"
+   ],
+   "pthread_join(0, 0)": [
+    "pthread_join"
+   ],
+   "pthread_key_create(0, 0)": [
+    "pthread_key_create"
+   ],
+   "pthread_kill(0, 1)": [
+    "pthread_kill"
+   ],
+   "pthread_mach_thread_np(0)": [
+    "pthread_mach_thread_np"
+   ],
+   "pthread_main_np()": [
+    "pthread_main_np"
+   ],
+   "pthread_mutex_init(0, 0)": [
+    "pthread_mutex_init"
+   ],
+   "pthread_mutex_lock(0)": [
+    "pthread_mutex_lock"
+   ],
+   "pthread_once(0, 0)": [
+    "pthread_once"
+   ],
+   "pthread_rwlock_init(0, 0)": [
+    "pthread_rwlock_init"
+   ],
+   "pthread_rwlock_rdlock(0)": [
+    "pthread_rwlock_rdlock"
+   ],
+   "pthread_self()": [
+    "pthread_self"
+   ],
+   "pthread_set_qos_class_self_np(0, 0)": [
+    "pthread_set_qos_class_self_np"
+   ],
+   "pthread_setcancelstate(0, 0)": [
+    "pthread_setcancelstate"
+   ],
+   "pthread_setname_np(\"a\")": [
+    "pthread_setname_np"
+   ],
+   "pthread_setschedparam(0, 0, 0)": [
+    "pthread_setschedparam"
+   ],
+   "pthread_sigmask(0, 0, 0)": [
+    "pthread_sigmask"
+   ],
+   "pthread_threadid_np(0, 0)": [
+    "pthread_threadid_np"
+   ],
+   "putc('x', stdout)": [
+    "__stdoutp",
+    "putc"
+   ],
+   "putc_unlocked('x', stdout)": [
+    "__stdoutp",
+    "__swbuf"
+   ],
+   "putchar('x')": [
+    "putchar"
+   ],
+   "putenv(0)": [
+    "putenv"
+   ],
+   "pwrite(0, 0, 0, 0)": [
+    "pwrite"
+   ],
+   "raise(1)": [
+    "raise"
+   ],
+   "read(0, 0, 0)": [
+    "read"
+   ],
+   "readdir(0)": [
+    "readdir"
+   ],
+   "readdir_r(0, 0, 0)": [
+    "readdir_r"
+   ],
+   "readlink(\"a\", 0, 0)": [
+    "readlink"
+   ],
+   "readv(0, 0, 0)": [
+    "readv"
+   ],
+   "realpath(\"a\", 0)": [
+    "realpath$DARWIN_EXTSN"
+   ],
+   "recv(0, 0, 0, 0)": [
+    "recv"
+   ],
+   "recvfrom(0, 0, 0, 0, 0, 0)": [
+    "recvfrom"
+   ],
+   "recvmsg(0, 0, 0)": [
+    "recvmsg"
+   ],
+   "regcomp(0, 0, 0)": [
+    "regcomp"
+   ],
+   "regexec(0, 0, 0, 0, 0)": [
+    "regexec"
+   ],
+   "rmdir(\"a\")": [
+    "rmdir"
+   ],
+   "scandir(\"a\", 0, 0, 0)": [
+    "scandir"
+   ],
+   "sched_yield()": [
+    "sched_yield"
+   ],
+   "select(0, 0, 0, 0, 0)": [
+    "select"
+   ],
+   "sem_open(\"a\", 0)": [
+    "sem_open"
+   ],
+   "sem_wait(0)": [
+    "sem_wait"
+   ],
+   "send(0, 0, 0, 0)": [
+    "send"
+   ],
+   "sendmsg(0, 0, 0)": [
+    "sendmsg"
+   ],
+   "sendto(0, 0, 0, 0, 0, 0)": [
+    "sendto"
+   ],
+   "setenv(\"a\", \"b\", 1)": [
+    "setenv"
+   ],
+   "setitimer(0, 0, 0)": [
+    "setitimer"
+   ],
+   "setjmp(*(jmp_buf *)0)": [
+    "setjmp"
+   ],
+   "setlocale(0, 0)": [
+    "setlocale"
+   ],
+   "setpriority(0, 0, 0)": [
+    "setpriority"
+   ],
+   "setrlimit(0, 0)": [
+    "setrlimit"
+   ],
+   "setsockopt(0, 0, 0, 0, 0)": [
+    "setsockopt"
+   ],
+   "shm_open(\"a\", 0)": [
+    "shm_open"
+   ],
+   "shutdown(0, 0)": [
+    "shutdown"
+   ],
+   "sigaction(1, 0, 0)": [
+    "sigaction"
+   ],
+   "sigaltstack(0, 0)": [
+    "sigaltstack"
+   ],
+   "signal(1, 0)": [
+    "signal"
+   ],
+   "signbit(stdin ? 1.0 : 0.0)": [
+    "__stdinp"
+   ],
+   "sigprocmask(0, 0, 0)": [
+    "sigprocmask"
+   ],
+   "sigsetjmp(*(sigjmp_buf *)0, 1)": [
+    "sigsetjmp"
+   ],
+   "sigsuspend(0)": [
+    "sigsuspend"
+   ],
+   "sigwait(0, 0)": [
+    "sigwait"
+   ],
+   "sleep(1)": [
+    "sleep"
+   ],
+   "socket(0, 0, 0)": [
+    "socket"
+   ],
+   "socketpair(0, 0, 0, 0)": [
+    "socketpair"
+   ],
+   "stat(\"a\", 0)": [
+    "stat"
+   ],
+   "statfs(\"a\", 0)": [
+    "statfs"
+   ],
+   "statvfs(\"a\", 0)": [
+    "statvfs"
+   ],
+   "stderr": [
+    "__stderrp"
+   ],
+   "stdin": [
+    "__stdinp"
+   ],
+   "stdout": [
+    "__stdoutp"
+   ],
+   "strerror(0)": [
+    "strerror"
+   ],
+   "strerror_r(0, 0, 0)": [
+    "strerror_r"
+   ],
+   "strftime(0, 0, \"\", 0)": [
+    "strftime"
+   ],
+   "strlcpy(0, 0, 0)": [
+    "__strlcpy_chk"
+   ],
+   "strnlen(0, 0)": [
+    "strnlen"
+   ],
+   "strptime(0, 0, 0)": [
+    "strptime"
+   ],
+   "strsignal(0)": [
+    "strsignal"
+   ],
+   "strtod(\"1\", 0)": [
+    "strtod"
+   ],
+   "strtod_l(\"1\", 0, 0)": [
+    "strtod_l"
+   ],
+   "strtoimax(0, 0, 0)": [
+    "strtoimax"
+   ],
+   "strtok_r(0, 0, 0)": [
+    "strtok_r"
+   ],
+   "swprintf(0, 0, 0)": [
+    "swprintf"
+   ],
+   "sysconf(1)": [
+    "sysconf"
+   ],
+   "sysctl(0, 0, 0, 0, 0, 0)": [
+    "sysctl"
+   ],
+   "sysctlbyname(\"a\", 0, 0, 0, 0)": [
+    "sysctlbyname"
+   ],
+   "task_info(0, 0, 0, 0)": [
+    "task_info"
+   ],
+   "task_threads(0, 0, 0)": [
+    "task_threads"
+   ],
+   "tcgetattr(0, 0)": [
+    "tcgetattr"
+   ],
+   "telldir(0)": [
+    "telldir"
+   ],
+   "thread_info(0, 0, 0, 0)": [
+    "thread_info"
+   ],
+   "thread_policy_set(0, 0, 0, 0)": [
+    "thread_policy_set"
+   ],
+   "time(0)": [
+    "time"
+   ],
+   "timegm(0)": [
+    "timegm"
+   ],
+   "timezone": [
+    "timezone"
+   ],
+   "tmpfile()": [
+    "tmpfile"
+   ],
+   "tolower(stdin ? 1 : 0)": [
+    "__stdinp",
+    "tolower"
+   ],
+   "toupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "toupper"
+   ],
+   "towupper(stdin ? 1 : 0)": [
+    "__stdinp",
+    "towupper"
+   ],
+   "tzname": [
+    "tzname"
+   ],
+   "uname(0)": [
+    "uname"
+   ],
+   "unlink(\"a\")": [
+    "unlink"
+   ],
+   "unsetenv(\"a\")": [
+    "unsetenv"
+   ],
+   "uselocale(0)": [
+    "uselocale"
+   ],
+   "usleep(1)": [
+    "usleep"
+   ],
+   "utimensat(0, \"a\", 0, 0)": [
+    "utimensat"
+   ],
+   "utimes(\"a\", 0)": [
+    "utimes"
+   ],
+   "vasprintf(0, \"\", (va_list){0})": [
+    "__stack_chk_fail",
+    "__stack_chk_guard",
+    "memset",
+    "vasprintf"
+   ],
+   "vm_deallocate(0, 0, 0)": [
+    "vm_deallocate"
+   ],
+   "vm_page_size": [
+    "vm_page_size"
+   ],
+   "wait(0)": [
+    "wait"
+   ],
+   "waitid(0, 0, 0, 0)": [
+    "waitid"
+   ],
+   "waitpid(0, 0, 0)": [
+    "waitpid"
+   ],
+   "wcsftime(0, 0, 0, 0)": [
+    "wcsftime"
+   ],
+   "wcslen(0)": [
+    "wcslen"
+   ],
+   "wcstod(0, 0)": [
+    "wcstod"
+   ],
+   "write(0, 0, 0)": [
+    "write"
+   ],
+   "writev(0, 0, 0)": [
+    "writev"
+   ]
+  },
   "types": {
    "Bytef": {
     "align": 1,
