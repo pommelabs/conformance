@@ -81,6 +81,9 @@ def generate():
     for h, _, _ in spec.EXPRS:
         if h not in headers:
             headers.append(h)
+    for h, _ in spec.SYMS:
+        if h not in headers:
+            headers.append(h)
     header_of_type = {}
     for h, types in spec.TYPES:
         for t in types:
@@ -119,6 +122,8 @@ def generate():
         probes.append((["inits", init], "bytes", guard_name(h), (typ, init)))
     for h, name, expr in spec.EXPRS:
         val(["exprs", name], expr, guard_name(h))
+    for h, expr in spec.SYMS:
+        probes.append((["syms", expr], "syms", guard_name(h), expr))
 
     first_line = sum(s.count("\n") + 1 for s in out) + 1
     body = []
@@ -127,6 +132,9 @@ def generate():
         if kind == "value":
             text = (f"__attribute__((used)) const long long probe_{i} = "
                     f"(long long)(__INTPTR_TYPE__)({expr});")
+        elif kind == "syms":
+            text = (f"__attribute__((used)) void probe_{i}(void) "
+                    f"{{ __auto_type __v = ({expr}); (void)__v; }}")
         else:
             typ, init = expr
             text = f"__attribute__((used)) const {typ} probe_{i} = {init};"
@@ -139,6 +147,27 @@ def generate():
 
 DIRECTIVES = {".quad": 8, ".long": 4, ".short": 2, ".byte": 1, ".8byte": 8,
               ".4byte": 4, ".2byte": 2}
+
+
+def parse_syms(asm):
+    """Returns {probe_N: sorted external symbols referenced} for functions."""
+    refs, cur = {}, None
+    for raw in asm.splitlines():
+        line = raw.split(";")[0].split("##")[0].strip()
+        m = re.match(r"^_?(probe_\d+):$", line)
+        if m:
+            cur = m.group(1)
+            refs[cur] = set()
+            continue
+        if cur is None:
+            continue
+        if line.startswith(".cfi_endproc"):
+            cur = None
+            continue
+        for sym in re.findall(r"\b_([A-Za-z_$][\w$]*)(?:@[A-Z]+)?", line):
+            if not sym.startswith("probe_") and not re.match(r"^_?LBB|^_?Ltmp", sym):
+                refs[cur].add(sym)
+    return {k: sorted(v) for k, v in refs.items()}
 
 
 def parse_asm(asm):
@@ -244,9 +273,16 @@ def measure(args):
             asm, missing = compile_target(args.clang, sdk, target, head, body, lines,
                                            headers, work)
             data = parse_asm(asm)
+            funcs = parse_syms(asm)
             res = {"missing": []}
             for i, (path, kind, _, _) in enumerate(probes):
                 key = f"probe_{i}"
+                if kind == "syms":
+                    if i in missing or key not in funcs:
+                        res["missing"].append("/".join(path))
+                    else:
+                        res.setdefault("syms", {})[path[1]] = funcs[key]
+                    continue
                 if i in missing or key not in data:
                     res["missing"].append("/".join(path))
                     continue
