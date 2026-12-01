@@ -123,7 +123,10 @@ def generate():
     for h, name, expr in spec.EXPRS:
         val(["exprs", name], expr, guard_name(h))
     for h, expr in spec.SYMS:
+        # The value is kept (so a variable is really read) unless the call
+        # returns void; then the second form compiles instead.
         probes.append((["syms", expr], "syms", guard_name(h), expr))
+        probes.append((["syms", expr], "symsv", guard_name(h), expr))
 
     first_line = sum(s.count("\n") + 1 for s in out) + 1
     body = []
@@ -133,6 +136,9 @@ def generate():
             text = (f"__attribute__((used)) const long long probe_{i} = "
                     f"(long long)(__INTPTR_TYPE__)({expr});")
         elif kind == "syms":
+            text = (f"__attribute__((used)) void probe_{i}(void) "
+                    f"{{ __auto_type __v = ({expr}); (void)__v; }}")
+        elif kind == "symsv":
             text = (f"__attribute__((used)) void probe_{i}(void) "
                     f"{{ (void)({expr}); }}")
         else:
@@ -277,11 +283,10 @@ def measure(args):
             res = {"missing": []}
             for i, (path, kind, _, _) in enumerate(probes):
                 key = f"probe_{i}"
-                if kind == "syms":
-                    if i in missing or key not in funcs:
-                        res["missing"].append("/".join(path))
-                    else:
-                        res.setdefault("syms", {})[path[1]] = funcs[key]
+                if kind in ("syms", "symsv"):
+                    syms = res.setdefault("syms", {})
+                    if i not in missing and key in funcs and path[1] not in syms:
+                        syms[path[1]] = funcs[key]
                     continue
                 if i in missing or key not in data:
                     res["missing"].append("/".join(path))
@@ -302,6 +307,7 @@ def measure(args):
             for name, c in res.get("consts", {}).items():
                 if c.get("ctype", "").startswith("unsigned") and c.get("value", 0) < 0:
                     c["value"] += 1 << 64
+            res["missing"] += ["syms/" + e for h, e in spec.SYMS if e not in res.get("syms", {})]
             res["missing"] = sorted(set(res["missing"]))
             result[target] = res
             print(f"{target}: {len(probes) - len(missing)} of {len(probes)} probes",
