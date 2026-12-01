@@ -1,0 +1,15 @@
+CoreUI: failed to create an image because of a bad pixel format or failure to create an appropriate image provider for encoding 'uncompressed'
+Unable to create unsliced image from csi bitmap data.
+carutil: couldn't materialize rendition 'Logo' skipping
+CoreUI: failed to create an image because of a bad pixel format or failure to create an appropriate image provider for encoding 'uncompressed'
+Unable to create unsliced image from csi bitmap data.
+carutil: couldn't materialize rendition 'AppIcon' skipping
+CoreUI: failed to create an image because of a bad pixel format or failure to create an appropriate image provider for encoding 'uncompressed'
+Unable to create unsliced image from csi bitmap data.
+carutil: couldn't materialize rendition 'AppIcon' skipping
+CoreUI: failed to create an image because of a bad pixel format or failure to create an appropriate image provider for encoding 'uncompressed'
+Unable to create unsliced image from csi bitmap data.
+carutil: couldn't materialize rendition 'Logo' skipping
+CoreUI: failed to create an image because of a bad pixel format or failure to create an appropriate image provider for encoding 'uncompressed'
+Unable to create unsliced image from csi bitmap data.
+carutil: couldn't materialize rendition 'Logo' skipping
