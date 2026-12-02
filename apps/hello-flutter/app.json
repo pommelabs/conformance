@@ -1,0 +1,27 @@
+{
+  "name": "hello-flutter",
+  "description": "Flutter 3.50.1's counter app template (`flutter create --platforms ios`), with Flutter's Swift Package Manager integration turned off in pubspec.yaml and no plugins, so no CocoaPods. A Swift Runner with a scene delegate and Base.lproj storyboards; Flutter's Run Script and Thin Binary phases (xcode_backend.sh) build App.framework with `flutter assemble`, which runs gen_snapshot and `xcrun clang`, and embed the prebuilt Flutter.framework.",
+  "kind": "flutter",
+  "flutter": ".",
+  "flutter_version": "3.50.1",
+  "project": "ios/Runner.xcodeproj",
+  "scheme": "Runner",
+  "requires": [
+    "flutter"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.helloFlutter",
+    "executable": "Runner",
+    "files": [
+      "Runner",
+      "Info.plist",
+      "PkgInfo",
+      "Base.lproj/Main.storyboardc/Info.plist",
+      "Base.lproj/LaunchScreen.storyboardc/Info.plist",
+      "Frameworks/Flutter.framework/Flutter",
+      "Frameworks/App.framework/App",
+      "Frameworks/App.framework/flutter_assets/AssetManifest.bin",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

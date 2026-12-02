@@ -18,6 +18,8 @@ container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-proj
 pods=$(json 'd.get("pods", False)')
 # React Native apps: the directory holding package.json, relative to the app.
 react_native=$(json 'd.get("react_native", "")')
+# Flutter apps: the directory holding pubspec.yaml, relative to the app.
+flutter_app=$(json 'd.get("flutter", "")')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -39,6 +41,21 @@ if [ -n "$react_native" ]; then
   if [ "$(uname -s)" = Linux ]; then
     # react-native-xcode.sh defaults to the macOS hermesc.
     export HERMES_CLI_PATH="$app_dir/$react_native/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
+  fi
+fi
+if [ -n "$flutter_app" ]; then
+  # Writes ios/Flutter/Generated.xcconfig (FLUTTER_ROOT and so on) and
+  # GeneratedPluginRegistrant, which aren't committed.
+  (cd "$flutter_app" && flutter pub get)
+  if [ "$(uname -s)" != Darwin ]; then
+    # Release builds compile Dart with gen_snapshot, which Flutter ships
+    # for macOS only. banane's scripts/flutter-gen-snapshot.sh builds one.
+    flutter_root=$(cd "$(dirname "$(readlink -f "$(command -v flutter)")")/.." && pwd)
+    gs="$flutter_root/bin/cache/artifacts/engine/ios-release/gen_snapshot_arm64"
+    if [ ! -f "$gs" ] || ! "$gs" --version >/dev/null 2>&1; then
+      echo "FAIL: $gs doesn't run on this host; build one with banane's scripts/flutter-gen-snapshot.sh" >&2
+      exit 1
+    fi
   fi
 fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
