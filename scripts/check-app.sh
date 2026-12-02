@@ -6,6 +6,7 @@
 # Usage: scripts/check-app.sh apps/<name> [output-dir]
 set -eu
 app_dir=$(cd "$1" && pwd)
+scripts_dir=$(cd "$(dirname "$0")" && pwd)
 out=${2:-$(mktemp -d)}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
@@ -63,7 +64,14 @@ if [ -n "$expo_app" ]; then
   # The lockfile has react 19.3.0 beside react-dom 19.3.1 (from expo-router's
   # web dependencies), which npm's peer check rejects though iOS never loads
   # react-dom.
-  (cd "$expo_app" && npm ci --legacy-peer-deps && npx expo prebuild --platform ios --clean --no-install)
+  prebuild_node_options=${NODE_OPTIONS:-}
+  case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*)
+      prebuild_node_options="--require \"$(cygpath -w "$scripts_dir/expo-prebuild-on-windows.cjs")\""
+      ;;
+  esac
+  (cd "$expo_app" && npm ci --legacy-peer-deps &&
+    NODE_OPTIONS="$prebuild_node_options" npx expo prebuild --platform ios --clean --no-install)
   if [ "$(uname -s)" != Darwin ]; then
     # Expo reads its prebuilt modules' Info.plists out of their tarballs
     # with bsdtar's member globs; GNU tar needs --wildcards to match them,
