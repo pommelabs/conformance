@@ -10,7 +10,9 @@ out=${2:-$(mktemp -d)}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
-json() { python3 -c "import json,sys; d=json.load(open('$app_dir/app.json')); print(eval(sys.argv[1]))" "$1"; }
+# Paths go to Python as arguments, not inside its code: on Windows, Git Bash
+# rewrites /c/... arguments to C:/... for native programs, but not code.
+json() { python3 -c "import json,sys; d=json.load(open(sys.argv[2])); print(eval(sys.argv[1]))" "$1" "$app_dir/app.json"; }
 # Either a project or (for CocoaPods apps) a workspace.
 container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
 pods=$(json 'd.get("pods", False)')
@@ -44,10 +46,10 @@ appdir="$out/unzipped/Payload/$executable.app"
 for f in $(json '" ".join(d["expect"]["files"])'); do
   [ -e "$appdir/$f" ] || { echo "FAIL: $f missing from the app bundle" >&2; exit 1; }
 done
-got=$(python3 -c "import plistlib; print(plistlib.load(open('$appdir/Info.plist','rb'))['CFBundleIdentifier'])")
+got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleIdentifier'])" "$appdir/Info.plist")
 [ "$got" = "$bundle_id" ] || { echo "FAIL: bundle identifier $got, expected $bundle_id" >&2; exit 1; }
 # iOS 27 terminates apps that don't adopt the scene life cycle.
-python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open('$appdir/Info.plist','rb')))" ||
+python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open(sys.argv[1],'rb')))" "$appdir/Info.plist" ||
   { echo "FAIL: Info.plist has no UIApplicationSceneManifest" >&2; exit 1; }
 min_sdk=$(json 'd["expect"].get("min_sdk", "27.0")')
 python3 - "$appdir/$executable" "$min_sdk" <<'PY'
