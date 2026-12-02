@@ -60,7 +60,10 @@ if [ -n "$expo_app" ]; then
   # node_modules and ios/ aren't committed: `expo prebuild` writes the iOS
   # project from app.json (Expo's Continuous Native Generation), then
   # CocoaPods installs React Native's and Expo's pods.
-  (cd "$expo_app" && npm ci && npx expo prebuild --platform ios --clean --no-install)
+  # The lockfile has react 19.3.0 beside react-dom 19.3.1 (from expo-router's
+  # web dependencies), which npm's peer check rejects though iOS never loads
+  # react-dom.
+  (cd "$expo_app" && npm ci --legacy-peer-deps && npx expo prebuild --platform ios --clean --no-install)
   if [ "$(uname -s)" != Darwin ]; then
     # Expo reads its prebuilt modules' Info.plists out of their tarballs
     # with bsdtar's member globs; GNU tar needs --wildcards to match them,
@@ -96,7 +99,7 @@ xcodebuild -exportArchive -archivePath "$out/$scheme.xcarchive" \
 
 ipa="$out/export/$scheme.ipa"
 [ -f "$ipa" ] || { echo "FAIL: no $ipa" >&2; exit 1; }
-rm -rf "$out/unzipped" && mkdir "$out/unzipped" && (cd "$out/unzipped" && unzip -q "$ipa")
+rm -rf "$out/unzipped" && mkdir "$out/unzipped" && python3 -m zipfile -e "$ipa" "$out/unzipped"
 appdir="$out/unzipped/Payload/$executable.app"
 for f in $(json '" ".join(d["expect"]["files"])'); do
   [ -e "$appdir/$f" ] || { echo "FAIL: $f missing from the app bundle" >&2; exit 1; }
