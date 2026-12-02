@@ -16,9 +16,9 @@
                   <BuildableReference
                      BuildableIdentifier = "primary"
                      BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-                     BuildableName = "HelloRN.app"
-                     BlueprintName = "HelloRN"
-                     ReferencedContainer = "container:HelloRN.xcodeproj">
+                     BuildableName = "HelloReactNative.app"
+                     BlueprintName = "HelloReactNative"
+                     ReferencedContainer = "container:HelloReactNative.xcodeproj">
                   </BuildableReference>
                </EnvironmentBuildable>
             </ActionContent>
@@ -34,9 +34,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "HelloRN.app"
-               BlueprintName = "HelloRN"
-               ReferencedContainer = "container:HelloRN.xcodeproj">
+               BuildableName = "HelloReactNative.app"
+               BlueprintName = "HelloReactNative"
+               ReferencedContainer = "container:HelloReactNative.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -52,9 +52,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "HelloRNTests.xctest"
-               BlueprintName = "HelloRNTests"
-               ReferencedContainer = "container:HelloRN.xcodeproj">
+               BuildableName = "HelloReactNativeTests.xctest"
+               BlueprintName = "HelloReactNativeTests"
+               ReferencedContainer = "container:HelloReactNative.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -74,9 +74,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "HelloRN.app"
-            BlueprintName = "HelloRN"
-            ReferencedContainer = "container:HelloRN.xcodeproj">
+            BuildableName = "HelloReactNative.app"
+            BlueprintName = "HelloReactNative"
+            ReferencedContainer = "container:HelloReactNative.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -91,9 +91,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "HelloRN.app"
-            BlueprintName = "HelloRN"
-            ReferencedContainer = "container:HelloRN.xcodeproj">
+            BuildableName = "HelloReactNative.app"
+            BlueprintName = "HelloReactNative"
+            ReferencedContainer = "container:HelloReactNative.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

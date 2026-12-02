@@ -1,19 +1,19 @@
 {
-  "name": "hello-rn",
+  "name": "hello-react-native",
   "description": "The React Native 0.88.1 template app (TypeScript, Hermes, react-native-safe-area-context), converted to Swift Package Manager with `react-native spm add --deintegrate`, so it uses React Native's prebuilt React, ReactNativeDependencies and hermesvm xcframeworks instead of CocoaPods. Exercises npm, React Native's SwiftPM local packages, codegen and autolinking, the Hermes bundle phase and embedded dynamic frameworks.",
   "kind": "react-native",
-  "react_native": "HelloRN",
-  "project": "HelloRN/ios/HelloRN.xcodeproj",
-  "scheme": "HelloRN",
+  "react_native": "HelloReactNative",
+  "project": "HelloReactNative/ios/HelloReactNative.xcodeproj",
+  "scheme": "HelloReactNative",
   "requires": [
     "swift-build",
     "node"
   ],
   "expect": {
-    "bundle_identifier": "dev.pommelabs.conformance.HelloRN",
-    "executable": "HelloRN",
+    "bundle_identifier": "dev.pommelabs.conformance.HelloReactNative",
+    "executable": "HelloReactNative",
     "files": [
-      "HelloRN",
+      "HelloReactNative",
       "Info.plist",
       "PkgInfo",
       "main.jsbundle",
