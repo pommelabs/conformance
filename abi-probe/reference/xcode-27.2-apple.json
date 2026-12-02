@@ -6375,6 +6375,12 @@
    "types/UITextInputPasswordRules/size"
   ],
   "syms": {
+   "@[]": [
+    "__NSArray0__struct"
+   ],
+   "@{}": [
+    "__NSDictionary0__struct"
+   ],
    "CACurrentMediaTime()": [
     "CACurrentMediaTime"
    ],
@@ -15791,6 +15797,12 @@
    "types/UITextInputPasswordRules/size"
   ],
   "syms": {
+   "@[]": [
+    "__NSArray0__struct"
+   ],
+   "@{}": [
+    "__NSDictionary0__struct"
+   ],
    "CACurrentMediaTime()": [
     "CACurrentMediaTime"
    ],
@@ -25207,6 +25219,12 @@
    "types/UITextInputPasswordRules/size"
   ],
   "syms": {
+   "@[]": [
+    "__NSArray0__struct"
+   ],
+   "@{}": [
+    "__NSDictionary0__struct"
+   ],
    "CACurrentMediaTime()": [
     "CACurrentMediaTime"
    ],
