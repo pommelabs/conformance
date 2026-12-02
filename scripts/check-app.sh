@@ -41,6 +41,12 @@ use_host_hermesc() {
   esac
 }
 
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*)
+    # Git for Windows' GNU tar reads C:\... as host "C"; keep it a file.
+    export TAR_OPTIONS="--force-local${TAR_OPTIONS:+ $TAR_OPTIONS}" ;;
+esac
+
 cd "$app_dir"
 if [ "$pods" = True ]; then
   pod install
