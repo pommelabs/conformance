@@ -1,0 +1,27 @@
+{
+  "name": "hello-rn-query",
+  "description": "hello-rn with networking: TanStack Query (React Query) fetches three quotes from dummyjson.com, a free API that needs no key, through React Native's fetch, which uses NSURLSession on iOS. The server is asked to wait 1.5 s, and a timer counts while it does, so a network request that blocked the JavaScript thread would show up as a stalled count. Same SwiftPM setup as hello-rn.",
+  "kind": "react-native",
+  "react_native": "HelloRNQuery",
+  "project": "HelloRNQuery/ios/HelloRNQuery.xcodeproj",
+  "scheme": "HelloRNQuery",
+  "requires": [
+    "swift-build",
+    "node"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloRNQuery",
+    "executable": "HelloRNQuery",
+    "files": [
+      "HelloRNQuery",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "LaunchScreen.storyboardc/Info.plist",
+      "Frameworks/React.framework/React",
+      "Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "Frameworks/hermesvm.framework/hermesvm",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
