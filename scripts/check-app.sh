@@ -37,7 +37,12 @@ use_host_hermesc() {
   local h="$app_dir/$1/node_modules/hermes-compiler/hermesc"
   case "$(uname -s)" in
     Linux) export HERMES_CLI_PATH="$h/linux64-bin/hermesc" ;;
-    MINGW* | MSYS* | CYGWIN*) export HERMES_CLI_PATH="$h/win64-bin/hermesc.exe" ;;
+    MINGW* | MSYS* | CYGWIN*)
+      export HERMES_CLI_PATH="$h/win64-bin/hermesc.exe"
+      # The bundle step runs its config command with Node's execSync, which
+      # is cmd.exe on Windows; the script's default single-quotes its paths.
+      export CONFIG_CMD="\"$(cygpath -w "$(command -v node)")\" \"$(cygpath -w "$app_dir/$1/node_modules/react-native/cli.js")\" config"
+      ;;
   esac
 }
 
