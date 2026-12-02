@@ -16,6 +16,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-assets](apps/hello-assets) | hello-objc plus an asset catalog (app icon, named colour, 1x/2x/3x image) and a launch storyboard. Exercises `actool` and `ibtool`. |
 | [hello-swift](apps/hello-swift) | hello-objc in Swift: `@main`, a struct, string interpolation. Exercises swiftc and the Swift overlays. |
 | [hello-deps](apps/hello-deps) | hello-swift with an Objective-C pod (CocoaPods, from a local podspec) and a Swift package (swift-collections' `DequeModule`). Exercises `pod install`, workspaces and package resolution. |
+| [hello-rn](apps/hello-rn) | The React Native 0.88.1 template app on Swift Package Manager (no CocoaPods): npm, codegen and autolinking packages, the Hermes bundle phase and React Native's prebuilt React, ReactNativeDependencies and hermesvm frameworks. `node_modules` and `ios/build` aren't committed; `check-app.sh` recreates them. |
 
 Planned next: an Objective-C app with an asset catalog and launch storyboard,
 then SwiftUI, Flutter and Expo apps.
@@ -28,6 +29,8 @@ apps/<name>/
   <Name>/               sources
   app.json              scheme and what the built .ipa must contain
   Podfile, Podfile.lock CocoaPods apps: check-app.sh runs `pod install` first
+  <Name>/package.json   React Native apps ("react_native" in app.json): check-app.sh
+                        runs `npm ci` and `react-native spm update` first
 scripts/check-app.sh    archive, export and check one app
 ```
 

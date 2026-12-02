@@ -16,6 +16,8 @@ json() { python3 -c "import json,sys; d=json.load(open(sys.argv[2])); print(eval
 # Either a project or (for CocoaPods apps) a workspace.
 container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
 pods=$(json 'd.get("pods", False)')
+# React Native apps: the directory holding package.json, relative to the app.
+react_native=$(json 'd.get("react_native", "")')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -29,6 +31,15 @@ PLIST
 cd "$app_dir"
 if [ "$pods" = True ]; then
   pod install
+fi
+if [ -n "$react_native" ]; then
+  # node_modules and ios/build (React Native's prebuilt xcframeworks, codegen
+  # and autolinking packages) are not committed; recreate them.
+  (cd "$react_native" && npm ci && npx react-native spm update --yes)
+  if [ "$(uname -s)" = Linux ]; then
+    # react-native-xcode.sh defaults to the macOS hermesc.
+    export HERMES_CLI_PATH="$app_dir/$react_native/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
+  fi
 fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
 xcodebuild $container -scheme "$scheme" -configuration Release \
