@@ -1,0 +1,19 @@
+{
+  "name": "hello-swiftui",
+  "description": "A SwiftUI app laid out like Xcode's new-project template: a folder synchronized with the project (objectVersion 77), a generated Info.plist, an asset catalog with generated Swift asset symbols (Image(.logo), Color(.brand)), @State, a button and a #Preview. Exercises the SwiftUI and DeveloperToolsSupport interfaces, the #Preview macro and synchronized groups.",
+  "kind": "swiftui",
+  "project": "HelloSwiftUI.xcodeproj",
+  "scheme": "HelloSwiftUI",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloSwiftUI",
+    "executable": "HelloSwiftUI",
+    "files": [
+      "HelloSwiftUI",
+      "Info.plist",
+      "PkgInfo",
+      "Assets.car",
+      "AppIcon60x60@2x.png",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

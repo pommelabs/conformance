@@ -1,0 +1,93 @@
+@__swiftmacro_12HelloSwiftUI11ContentViewV4taps33_5686A47B7F2176056BCE8A407254553BLL5StatefMp_.swift
+------------------------------
+private var __taps = SwiftUICore.State._makeStorage({
+        0
+    })
+
+@SwiftUICore._StatePropertyWrapperStorage(initialValue: "JHMxMkhlbGxvU3dpZnRVSTExQ29udGVudFZpZXdWNHRhcHMzM181Njg2QTQ3QjdGMjE3NjA1NkJDRThBNDA3MjU0NTUzQkxMNVN0YXRlZk1wXzIwX2luaXRpYWxTdG9yZWRWYWx1ZV9mTXVf")
+private var _taps: SwiftUICore.State<_>! = SwiftUICore._stateNil(of: {
+        SwiftUICore.State(initialValue: 0)
+    })
+
+@SwiftUICore._StateProjectedValue
+private var $taps = SwiftUICore.State(initialValue: 0).projectedValue
+
+@SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKHsgMCB9KQ==")
+private static var $s12HelloSwiftUI11ContentViewV4taps33_5686A47B7F2176056BCE8A407254553BLL5StatefMp_20_initialStoredValue_fMu_ = (SwiftUICore.State._makeStorage(initialValue: 0))
+------------------------------
+@__swiftmacro_12HelloSwiftUI11ContentViewV4taps33_5686A47B7F2176056BCE8A407254553BLL5StatefMa_.swift
+------------------------------
+{
+    get {
+        __taps.wrappedValue
+    }
+    nonmutating set {
+        __taps.wrappedValue = newValue
+    }
+}
+------------------------------
+@__swiftmacro_12HelloSwiftUI11ContentViewV5_taps33_5686A47B7F2176056BCE8A407254553BLL28_StatePropertyWrapperStoragefMa_.swift
+------------------------------
+{
+    @storageRestrictions(initializes: __taps)
+    init(initialValue) {
+        if initialValue == nil {
+            __taps = Self.$s12HelloSwiftUI11ContentViewV4taps33_5686A47B7F2176056BCE8A407254553BLL5StatefMp_20_initialStoredValue_fMu_
+        } else {
+            __taps = SwiftUICore.State._makeStorage(initialValue: initialValue.wrappedValue)
+        }
+    }
+    get {
+        SwiftUICore.State(initialValue: __taps.wrappedValue)
+    }
+    set {
+        if newValue != nil {
+            __taps = SwiftUICore.State._makeStorage(initialValue: newValue.wrappedValue)
+        }
+    }
+}
+------------------------------
+@__swiftmacro_12HelloSwiftUI11ContentViewV5$taps33_5686A47B7F2176056BCE8A407254553BLL20_StateProjectedValuefMa_.swift
+------------------------------
+{
+    get {
+        __taps.projectedValue
+    }
+}
+------------------------------
+@__swiftmacro_12HelloSwiftUI11ContentViewV04$s12ab4UI11dE79V4taps33_5686A47B7F2176056BCE8A407254553BLL5StatefMp_20_initialStoredValue_fMu_05_5686ijklM1BLL013_StateInitialrS0fMa_.swift
+------------------------------
+{
+    get {
+        SwiftUICore.State._makeStorage({
+                0
+            })
+    }
+}
+------------------------------
+@__swiftmacro_12HelloSwiftUI0022ContentViewswift_tiAIefMX26_0_33_5686A47B7F2176056BCE8A407254553BLl7PreviewfMf_.swift
+------------------------------
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, visionOS 1.0, watchOS 10.0, *)
+nonisolated struct $s12HelloSwiftUI0022ContentViewswift_tiAIefMX26_0_33_5686A47B7F2176056BCE8A407254553BLl7PreviewfMf_15PreviewRegistryfMu_: DeveloperToolsSupport.PreviewRegistry {
+    static var fileID: String {
+        "HelloSwiftUI/ContentView.swift"
+    }
+    static var line: Int {
+        27
+    }
+    static var column: Int {
+        1
+    }
+
+    @MainActor static func makePreview() throws -> DeveloperToolsSupport.Preview {
+        DeveloperToolsSupport.Preview {
+            func __b_buildView(@SwiftUI.ViewBuilder body: () -> any SwiftUI.View) -> any SwiftUI.View {
+                body()
+            }
+            return __b_buildView {
+                ContentView()
+            }
+        }
+    }
+}
+------------------------------
