@@ -43,8 +43,14 @@ use_host_hermesc() {
 
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*)
-    # Git for Windows' GNU tar reads C:\... as host "C"; keep it a file.
-    export TAR_OPTIONS="--force-local${TAR_OPTIONS:+ $TAR_OPTIONS}" ;;
+    # React Native and Expo unpack their prebuilt frameworks with `tar`.
+    # Git for Windows' GNU tar reads C:\... as a remote host and can't make
+    # the frameworks' symbolic links; Windows' own tar (bsdtar) does both,
+    # and is what those tools expect on macOS. A copy of it alone keeps the
+    # rest of System32 (find, sort) off PATH.
+    mkdir -p "$out/host-bin"
+    cp "$SYSTEMROOT/System32/tar.exe" "$out/host-bin/"
+    export PATH="$out/host-bin:$PATH" ;;
 esac
 
 cd "$app_dir"
