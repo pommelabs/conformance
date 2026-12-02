@@ -32,6 +32,15 @@ cat > "$out/ExportOptions.plist" <<PLIST
 <plist version="1.0"><dict><key>method</key><string>debugging</string></dict></plist>
 PLIST
 
+# react-native-xcode.sh defaults to the macOS hermesc; use this host's.
+use_host_hermesc() {
+  local h="$app_dir/$1/node_modules/hermes-compiler/hermesc"
+  case "$(uname -s)" in
+    Linux) export HERMES_CLI_PATH="$h/linux64-bin/hermesc" ;;
+    MINGW* | MSYS* | CYGWIN*) export HERMES_CLI_PATH="$h/win64-bin/hermesc.exe" ;;
+  esac
+}
+
 cd "$app_dir"
 if [ "$pods" = True ]; then
   pod install
@@ -40,12 +49,7 @@ if [ -n "$react_native" ]; then
   # node_modules and ios/build (React Native's prebuilt xcframeworks, codegen
   # and autolinking packages) are not committed; recreate them.
   (cd "$react_native" && npm ci && npx react-native spm update --yes)
-  # react-native-xcode.sh defaults to the macOS hermesc.
-  hermesc="$app_dir/$react_native/node_modules/hermes-compiler/hermesc"
-  case "$(uname -s)" in
-    Linux) export HERMES_CLI_PATH="$hermesc/linux64-bin/hermesc" ;;
-    MINGW* | MSYS* | CYGWIN*) export HERMES_CLI_PATH="$hermesc/win64-bin/hermesc.exe" ;;
-  esac
+  use_host_hermesc "$react_native"
 fi
 if [ -n "$expo_app" ]; then
   # node_modules and ios/ aren't committed: `expo prebuild` writes the iOS
@@ -59,10 +63,7 @@ if [ -n "$expo_app" ]; then
     export TAR_OPTIONS="--wildcards${TAR_OPTIONS:+ $TAR_OPTIONS}"
   fi
   (cd "$expo_app/ios" && pod install)
-  if [ "$(uname -s)" = Linux ]; then
-    # react-native-xcode.sh defaults to the macOS hermesc.
-    export HERMES_CLI_PATH="$app_dir/$expo_app/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
-  fi
+  use_host_hermesc "$expo_app"
 fi
 if [ -n "$flutter_app" ]; then
   # Writes ios/Flutter/Generated.xcconfig (FLUTTER_ROOT and so on) and
