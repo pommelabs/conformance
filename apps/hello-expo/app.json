@@ -1,0 +1,31 @@
+{
+  "name": "hello-expo",
+  "description": "A minimal Expo SDK 58 app with Expo Router (React Native 0.88.1, TypeScript): a native stack with two screens under src/app. The iOS project isn't committed; check-app.sh generates it with `expo prebuild`, as Expo's Continuous Native Generation does, then runs `pod install`. Exercises Expo's config plugins and prebuild, CocoaPods with React Native's and Expo's prebuilt xcframeworks, Expo autolinking, expo-modules-core's build phases (ExpoModulesJSI is built from its Swift package with a nested xcodebuild), Expo's Swift macro plugin, and the libraries Expo Router brings in (react-native-screens, reanimated, worklets, gesture-handler, safe-area-context).",
+  "kind": "expo",
+  "expo": "HelloExpo",
+  "workspace": "HelloExpo/ios/HelloExpo.xcworkspace",
+  "scheme": "HelloExpo",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloExpo",
+    "executable": "HelloExpo",
+    "files": [
+      "HelloExpo",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "Expo.plist",
+      "SplashScreen.storyboardc/Info.plist",
+      "Frameworks/React.framework/React",
+      "Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "Frameworks/hermesvm.framework/hermesvm",
+      "Frameworks/ExpoModulesCore.framework/ExpoModulesCore",
+      "Frameworks/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

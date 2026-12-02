@@ -20,6 +20,8 @@ pods=$(json 'd.get("pods", False)')
 react_native=$(json 'd.get("react_native", "")')
 # Flutter apps: the directory holding pubspec.yaml, relative to the app.
 flutter_app=$(json 'd.get("flutter", "")')
+# Expo apps: the directory holding package.json, relative to the app.
+expo_app=$(json 'd.get("expo", "")')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -41,6 +43,23 @@ if [ -n "$react_native" ]; then
   if [ "$(uname -s)" = Linux ]; then
     # react-native-xcode.sh defaults to the macOS hermesc.
     export HERMES_CLI_PATH="$app_dir/$react_native/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
+  fi
+fi
+if [ -n "$expo_app" ]; then
+  # node_modules and ios/ aren't committed: `expo prebuild` writes the iOS
+  # project from app.json (Expo's Continuous Native Generation), then
+  # CocoaPods installs React Native's and Expo's pods.
+  (cd "$expo_app" && npm ci && npx expo prebuild --platform ios --clean --no-install)
+  if [ "$(uname -s)" != Darwin ]; then
+    # Expo reads its prebuilt modules' Info.plists out of their tarballs
+    # with bsdtar's member globs; GNU tar needs --wildcards to match them,
+    # or every Expo module is built from source instead.
+    export TAR_OPTIONS="--wildcards${TAR_OPTIONS:+ $TAR_OPTIONS}"
+  fi
+  (cd "$expo_app/ios" && pod install)
+  if [ "$(uname -s)" = Linux ]; then
+    # react-native-xcode.sh defaults to the macOS hermesc.
+    export HERMES_CLI_PATH="$app_dir/$expo_app/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
   fi
 fi
 if [ -n "$flutter_app" ]; then
