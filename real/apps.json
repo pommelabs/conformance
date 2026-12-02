@@ -1,0 +1,51 @@
+{
+  "comment": "Real open-source apps, pinned. check-real-apps.py clones each at its commit, runs its prepare steps, archives it with whatever xcodebuild is on PATH and ranks what failed. Nothing from these apps is copied into this repo.",
+  "apps": [
+    {
+      "name": "countries-swiftui",
+      "repo": "https://github.com/nalexn/clean-architecture-swiftui",
+      "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232",
+      "license": "MIT",
+      "covers": "Small SwiftUI app: SwiftData, Combine, two SPM packages",
+      "project": "CountriesSwiftUI.xcodeproj",
+      "scheme": "CountriesSwiftUI"
+    },
+    {
+      "name": "ice-cubes",
+      "repo": "https://github.com/Dimillian/IceCubesApp",
+      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c",
+      "license": "AGPL-3.0",
+      "covers": "Large SwiftUI Mastodon client: Observation, local SPM packages, extensions, widgets",
+      "prepare": ["cp IceCubesApp.xcconfig.template IceCubesApp.xcconfig"],
+      "project": "IceCubesApp.xcodeproj",
+      "scheme": "IceCubesApp"
+    },
+    {
+      "name": "mastodon",
+      "repo": "https://github.com/mastodon/mastodon-ios",
+      "commit": "f3dc8d37ad81a8aaa5607f0086bd78d3e41430fb",
+      "license": "GPL-3.0",
+      "covers": "UIKit and SwiftUI app with a large local SPM package and extensions",
+      "project": "Mastodon.xcodeproj",
+      "scheme": "Mastodon"
+    },
+    {
+      "name": "wikipedia",
+      "repo": "https://github.com/wikimedia/wikipedia-ios",
+      "commit": "13a5863a501f800b07c2d511a3688a55817f7f83",
+      "license": "MIT",
+      "covers": "Large mixed Objective-C and Swift UIKit app with frameworks and SPM",
+      "project": "Wikipedia.xcodeproj",
+      "scheme": "Wikipedia"
+    },
+    {
+      "name": "expo-blank",
+      "generate": "expo",
+      "expo": {"create_expo_app": "5.0.0", "template": "blank"},
+      "license": "MIT",
+      "covers": "Expo's blank template after expo prebuild: React Native, Hermes, CocoaPods at scale",
+      "workspace": "ios/expoblank.xcworkspace",
+      "scheme": "expoblank"
+    }
+  ]
+}
