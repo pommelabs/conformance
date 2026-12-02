@@ -40,10 +40,12 @@ if [ -n "$react_native" ]; then
   # node_modules and ios/build (React Native's prebuilt xcframeworks, codegen
   # and autolinking packages) are not committed; recreate them.
   (cd "$react_native" && npm ci && npx react-native spm update --yes)
-  if [ "$(uname -s)" = Linux ]; then
-    # react-native-xcode.sh defaults to the macOS hermesc.
-    export HERMES_CLI_PATH="$app_dir/$react_native/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
-  fi
+  # react-native-xcode.sh defaults to the macOS hermesc.
+  hermesc="$app_dir/$react_native/node_modules/hermes-compiler/hermesc"
+  case "$(uname -s)" in
+    Linux) export HERMES_CLI_PATH="$hermesc/linux64-bin/hermesc" ;;
+    MINGW* | MSYS* | CYGWIN*) export HERMES_CLI_PATH="$hermesc/win64-bin/hermesc.exe" ;;
+  esac
 fi
 if [ -n "$expo_app" ]; then
   # node_modules and ios/ aren't committed: `expo prebuild` writes the iOS
