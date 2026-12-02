@@ -18,9 +18,10 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-swiftui](apps/hello-swiftui) | Xcode 27.2's SwiftUI app template, unchanged in shape: a synchronized folder (objectVersion 77), `@main` App, `@State`, a button, `#Preview`, and generated asset symbols (`Image(.logo)`, `Color(.brand)`). Exercises cerise's SwiftUI SDK, banane's `#Preview` plugin and actool's Swift asset symbols. |
 | [hello-deps](apps/hello-deps) | hello-swift with an Objective-C pod (CocoaPods, from a local podspec) and a Swift package (swift-collections' `DequeModule`). Exercises `pod install`, workspaces and package resolution. |
 | [hello-rn](apps/hello-rn) | The React Native 0.88.1 template app on Swift Package Manager (no CocoaPods): npm, codegen and autolinking packages, the Hermes bundle phase and React Native's prebuilt React, ReactNativeDependencies and hermesvm frameworks. `node_modules` and `ios/build` aren't committed; `check-app.sh` recreates them. |
+| [hello-expo](apps/hello-expo) | A minimal Expo SDK 58 app with Expo Router: two screens in a native stack. `ios/` isn't committed; `check-app.sh` runs `npm ci`, `expo prebuild` and `pod install`. Exercises Expo's prebuild and autolinking, CocoaPods with React Native's and Expo's prebuilt xcframeworks, expo-modules-core's build phases (a nested `xcodebuild` of the ExpoModulesJSI Swift package), Expo's Swift macros, and react-native-screens, reanimated and gesture-handler. Doesn't build with banane yet. |
 | [hello-flutter](apps/hello-flutter) | Flutter 3.50.1's counter app template, with Flutter's Swift Package Manager integration off and no plugins. Exercises Flutter's `xcode_backend.sh` build phases (`flutter assemble`, gen_snapshot, `xcrun clang`, `plutil`, `rsync`), Base.lproj storyboards, the prebuilt Flutter.framework and its headers (UserNotifications, CoreMedia). `ios/Flutter/Generated.xcconfig` isn't committed; `check-app.sh` runs `flutter pub get` first. On Linux, release builds need banane's `scripts/flutter-gen-snapshot.sh`. |
 
-Planned next: Expo apps, and Flutter with plugins and Swift Package Manager.
+Planned next: Flutter with plugins and Swift Package Manager.
 
 ## Layout
 
@@ -34,6 +35,8 @@ apps/<name>/
                         runs `npm ci` and `react-native spm update` first
   pubspec.yaml          Flutter apps ("flutter" in app.json): check-app.sh runs
                         `flutter pub get` first
+  <Name>/app.json       Expo apps ("expo" in app.json): check-app.sh runs `npm ci`,
+                        `expo prebuild --platform ios` and `pod install` first
 scripts/check-app.sh    archive, export and check one app
 ```
 
