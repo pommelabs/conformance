@@ -984,6 +984,7 @@ SYMS = [
     (G, "CGRectIsEmpty(CGRectZero)"), (G, "CGRectIsNull(CGRectZero)"),
     (G, "CGAffineTransformIsIdentity(CGAffineTransformIdentity)"),
     (G, "kCGColorSpaceSRGB"), (G, "kCGColorSpaceDisplayP3"),
+    (F, "@[]"), (F, "@{}"),
     (F, "NSMakeRange(0, 1)"), (F, "NSMaxRange(NSMakeRange(0, 1))"),
     (F, "NSLocationInRange(0, NSMakeRange(0, 1))"),
     (F, "NSEqualRanges(NSMakeRange(0, 1), NSMakeRange(0, 1))"),
