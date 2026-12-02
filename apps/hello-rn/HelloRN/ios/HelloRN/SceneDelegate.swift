@@ -30,7 +30,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     #endif
     
     reactNativeFactory?.startReactNative(
-      withModuleName: "HelloReactNative",
+      withModuleName: "HelloRN",
       in: window,
       connectionOptions: connectionOptions
     )
