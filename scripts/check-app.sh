@@ -6,6 +6,7 @@
 # Usage: scripts/check-app.sh apps/<name> [output-dir]
 set -eu
 app_dir=$(cd "$1" && pwd)
+scripts_dir=$(cd "$(dirname "$0")" && pwd)
 out=${2:-$(mktemp -d)}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
@@ -32,6 +33,20 @@ cat > "$out/ExportOptions.plist" <<PLIST
 <plist version="1.0"><dict><key>method</key><string>debugging</string></dict></plist>
 PLIST
 
+# react-native-xcode.sh defaults to the macOS hermesc; use this host's.
+use_host_hermesc() {
+  local h="$app_dir/$1/node_modules/hermes-compiler/hermesc"
+  case "$(uname -s)" in
+    Linux) export HERMES_CLI_PATH="$h/linux64-bin/hermesc" ;;
+    MINGW* | MSYS* | CYGWIN*)
+      export HERMES_CLI_PATH="$h/win64-bin/hermesc.exe"
+      # The bundle step runs its config command with Node's execSync, which
+      # is cmd.exe on Windows; the script's default single-quotes its paths.
+      export CONFIG_CMD="\"$(cygpath -w "$(command -v node)")\" \"$(cygpath -w "$app_dir/$1/node_modules/react-native/cli.js")\" config"
+      ;;
+  esac
+}
+
 cd "$app_dir"
 if [ "$pods" = True ]; then
   pod install
@@ -40,16 +55,25 @@ if [ -n "$react_native" ]; then
   # node_modules and ios/build (React Native's prebuilt xcframeworks, codegen
   # and autolinking packages) are not committed; recreate them.
   (cd "$react_native" && npm ci && npx react-native spm update --yes)
-  if [ "$(uname -s)" = Linux ]; then
-    # react-native-xcode.sh defaults to the macOS hermesc.
-    export HERMES_CLI_PATH="$app_dir/$react_native/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
-  fi
+  use_host_hermesc "$react_native"
 fi
 if [ -n "$expo_app" ]; then
   # node_modules and ios/ aren't committed: `expo prebuild` writes the iOS
   # project from app.json (Expo's Continuous Native Generation), then
   # CocoaPods installs React Native's and Expo's pods.
-  (cd "$expo_app" && npm ci && npx expo prebuild --platform ios --clean --no-install)
+  # The lockfile has react 19.3.0 beside react-dom 19.3.1 (from expo-router's
+  # web dependencies), which npm's peer check rejects though iOS never loads
+  # react-dom.
+  prebuild="npx expo"
+  case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*)
+      # By node, not npx: npx.cmd's own node runs must see the real platform.
+      prebuild="node --require $(cygpath -w "$scripts_dir/expo-prebuild-on-windows.cjs") node_modules/expo/bin/cli"
+      ;;
+  esac
+  # shellcheck disable=SC2086 # $prebuild is a command and its arguments
+  (cd "$expo_app" && npm ci --legacy-peer-deps &&
+    $prebuild prebuild --platform ios --clean --no-install)
   if [ "$(uname -s)" != Darwin ]; then
     # Expo reads its prebuilt modules' Info.plists out of their tarballs
     # with bsdtar's member globs; GNU tar needs --wildcards to match them,
@@ -57,10 +81,7 @@ if [ -n "$expo_app" ]; then
     export TAR_OPTIONS="--wildcards${TAR_OPTIONS:+ $TAR_OPTIONS}"
   fi
   (cd "$expo_app/ios" && pod install)
-  if [ "$(uname -s)" = Linux ]; then
-    # react-native-xcode.sh defaults to the macOS hermesc.
-    export HERMES_CLI_PATH="$app_dir/$expo_app/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
-  fi
+  use_host_hermesc "$expo_app"
 fi
 if [ -n "$flutter_app" ]; then
   # Writes ios/Flutter/Generated.xcconfig (FLUTTER_ROOT and so on) and
@@ -88,7 +109,7 @@ xcodebuild -exportArchive -archivePath "$out/$scheme.xcarchive" \
 
 ipa="$out/export/$scheme.ipa"
 [ -f "$ipa" ] || { echo "FAIL: no $ipa" >&2; exit 1; }
-rm -rf "$out/unzipped" && mkdir "$out/unzipped" && (cd "$out/unzipped" && unzip -q "$ipa")
+rm -rf "$out/unzipped" && mkdir "$out/unzipped" && python3 -m zipfile -e "$ipa" "$out/unzipped"
 appdir="$out/unzipped/Payload/$executable.app"
 for f in $(json '" ".join(d["expect"]["files"])'); do
   [ -e "$appdir/$f" ] || { echo "FAIL: $f missing from the app bundle" >&2; exit 1; }
