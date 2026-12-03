@@ -52,6 +52,9 @@ everything):
   title shadow colour, a flow layout with header and footer reference sizes,
   a collection view cell whose constraints join its subviews, the cell and
   its safe area, with an outlet to one of them.
+- `Web.xib`: a `UIWebView` with a tag and background colour, an animating
+  activity indicator with a colour, and a collection view cell whose
+  id-less content view has no safe area guide, with constraints to the cell.
 
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
