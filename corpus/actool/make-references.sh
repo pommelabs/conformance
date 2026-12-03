@@ -18,11 +18,15 @@ compile() { # name, extra args, inputs...
       --minimum-deployment-target 15.0 --target-device iphone --target-device ipad \
       --output-partial-info-plist "$dest/partial.plist" \
       --output-format human-readable-text --errors --warnings --notices \
-      $extra "$@" > "$dest/actool.txt" 2>&1; then
+      $extra "$@" > "$dest/actool.raw" 2>&1; then
     [ -f "$dest/Assets.car" ] && xcrun assetutil --info "$dest/Assets.car" > "$dest/Assets.car.json"
   else
     echo "$name" >> "$out/failures.txt"
   fi
+  # Keep the log free of this machine's paths and of NSLog timestamps.
+  grep -v '^[0-9]\{4\}-[0-9][0-9]-[0-9][0-9] ' "$dest/actool.raw" |
+    sed "s|file://$here/||g; s|$here/||g" > "$dest/actool.txt"
+  rm -f "$dest/actool.raw"
 }
 compile Plain "--app-icon Plain" "$here/Plain.icon"
 compile Symbols "" "$here/Symbols.xcassets"
