@@ -35,3 +35,20 @@ everything):
 - `Cells.xib`: top-level table view and collection view cells with custom
   classes, reuse identifiers and outlets; a table view and a collection view
   with a flow layout.
+- `Text.xib`: every Dynamic Type text style, system font weights, italic
+  and named (Courier New) fonts, Display P3, calibrated RGB and white
+  colours, system colours, and label options (lines, line breaks, scaling,
+  shadows, priorities).
+- `Inputs.xib`: text fields with smart-typing traits, keyboard and return
+  key types, clear button modes; buttons that are disabled, tagged, use
+  system symbol images per state, edge insets and configurations with title
+  fonts; a white large activity indicator; blurs in seven styles.
+- `Lists.xib`: plain and grouped table views (row and section heights,
+  separator colour and style, self-sizing), scroll view options (paging,
+  bouncing, indicators, keyboard dismissal), a horizontal flow layout with
+  spacing, a collection view cell with constraints and a custom size, a
+  table view cell with a selection style, design-time user guides.
+
+`Navigation.storyboard`: a navigation controller presented as a form sheet,
+with a root view controller relationship segue, a navigation item with a
+system bar button item and an action, and a Display P3 background.
