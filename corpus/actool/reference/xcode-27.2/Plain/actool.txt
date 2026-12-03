@@ -1,0 +1,6 @@
+/* com.apple.actool.compilation-results */
+reference/xcode-27.2/Plain/Assets.car
+reference/xcode-27.2/Plain/Plain60x60@2x.png
+reference/xcode-27.2/Plain/Plain76x76@2x~ipad.png
+reference/xcode-27.2/Plain/partial.plist
+

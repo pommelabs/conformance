@@ -1,0 +1,4 @@
+/* com.apple.actool.compilation-results */
+reference/xcode-27.2/Symbols/Assets.car
+reference/xcode-27.2/Symbols/partial.plist
+
