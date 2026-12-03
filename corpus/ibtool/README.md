@@ -48,6 +48,10 @@ everything):
   bouncing, indicators, keyboard dismissal), a horizontal flow layout with
   spacing, a collection view cell with constraints and a custom size, a
   table view cell with a selection style, design-time user guides.
+- `Extras.xib`: a File's Owner outlet to a constraint, a button state with a
+  title shadow colour, a flow layout with header and footer reference sizes,
+  a collection view cell whose constraints join its subviews, the cell and
+  its safe area, with an outlet to one of them.
 
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
