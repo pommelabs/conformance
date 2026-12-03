@@ -1,0 +1,4 @@
+# Godot's import cache, and the Xcode project `godot --export-release iOS`
+# writes (with ~800 MB of prebuilt engine libraries); check-app.sh recreates both.
+.godot/
+ios/

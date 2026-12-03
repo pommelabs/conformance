@@ -1,0 +1,26 @@
+{
+  "name": "hello-godot",
+  "description": "A one-screen Godot 4.7.2 game (a label and a counting button in GDScript, Mobile renderer), exported for iOS with `godot --export-release iOS`. Godot writes an Xcode project with a Swift and C++ stub target that links the engine from XCFrameworks of static libraries (libgodot.a, MoltenVK) and bundles the game as HelloGodot.pck. Exercises XCFrameworks, a localized InfoPlist.strings, and a large static link against Metal, GameController, CoreHaptics, AVFAudio, OpenGLES, IOSurface and SwiftUI. `ios/` isn't committed; check-app.sh runs the export first.",
+  "kind": "godot",
+  "godot": ".",
+  "godot_version": "4.7.2",
+  "project": "ios/HelloGodot.xcodeproj",
+  "scheme": "HelloGodot",
+  "requires": [
+    "godot"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.helloGodot",
+    "executable": "HelloGodot",
+    "min_sdk": "27.0",
+    "files": [
+      "HelloGodot",
+      "HelloGodot.pck",
+      "Info.plist",
+      "PkgInfo",
+      "Assets.car",
+      "en.lproj/InfoPlist.strings",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

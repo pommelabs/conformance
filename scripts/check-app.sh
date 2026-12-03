@@ -23,6 +23,8 @@ react_native=$(json 'd.get("react_native", "")')
 flutter_app=$(json 'd.get("flutter", "")')
 # Expo apps: the directory holding package.json, relative to the app.
 expo_app=$(json 'd.get("expo", "")')
+# Godot apps: the directory holding project.godot, relative to the app.
+godot_app=$(json 'd.get("godot", "")')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -97,6 +99,17 @@ if [ -n "$flutter_app" ]; then
       exit 1
     fi
   fi
+fi
+if [ -n "$godot_app" ]; then
+  # The Xcode project and the engine's XCFrameworks aren't committed:
+  # Godot's iOS export writes them (export_project_only, so it stops before
+  # building, as it must off macOS). It needs Godot's iOS export template
+  # installed; the .ipa name names the Xcode project. GODOT names the editor binary when it isn't `godot`.
+  godot=${GODOT:-godot}
+  (cd "$godot_app" && rm -rf ios && mkdir ios &&
+    "$godot" --headless --path . --import &&
+    "$godot" --headless --path . --export-release iOS ios/HelloGodot.ipa)
+  [ -d "$(json 'd["project"]')" ] || { echo "FAIL: Godot's export wrote no Xcode project" >&2; exit 1; }
 fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
 xcodebuild $container -scheme "$scheme" -configuration Release \
