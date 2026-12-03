@@ -84,6 +84,18 @@ if [ -n "$expo_app" ]; then
   fi
   (cd "$expo_app/ios" && pod install)
   use_host_hermesc "$expo_app"
+  if [ -n "${HERMES_CLI_PATH:-}" ]; then
+    # The Pods xcconfig sets HERMES_CLI_PATH to the macOS hermesc, and a
+    # build setting wins over the environment. The bundle phase sources
+    # ios/.xcode.env.local last, so the host's hermesc goes there.
+    printf 'export HERMES_CLI_PATH="%s"\n' "$HERMES_CLI_PATH" > "$expo_app/ios/.xcode.env.local"
+  fi
+  if [ "$(uname -s)" != Darwin ]; then
+    # Lets the "[Expo] Configure project" phase scan for @ExpoModule classes.
+    expo_scan="$scripts_dir/expo-scan-modules-off-macos.cjs"
+    case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) expo_scan=$(cygpath -w "$expo_scan") ;; esac
+    export NODE_OPTIONS="--require \"$expo_scan\"${NODE_OPTIONS:+ $NODE_OPTIONS}"
+  fi
 fi
 if [ -n "$flutter_app" ]; then
   # Writes ios/Flutter/Generated.xcconfig (FLUTTER_ROOT and so on) and
