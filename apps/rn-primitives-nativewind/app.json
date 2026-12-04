@@ -1,0 +1,25 @@
+{
+  "name": "rn-primitives-nativewind",
+  "description": "rn-primitives' expo-nativewind example app (github.com/roninoss/rn-primitives, apps/expo-nativewind, MIT), unchanged apart from standalone npm dependencies and a move from Expo SDK 55 to Expo SDK 58 (React Native 0.88.1, for iOS 27's scene life cycle; the splash screen settings moved into the expo-splash-screen plugin and expo-constants was added, as expo-doctor asks): Expo Router, NativeWind 4 (Tailwind CSS 3) and every rn-primitives component (accordion, dialogs, menus, popovers, select, slider, switch, tabs, toggles, tooltip and more) on its own screen, styled with CSS variables and a persisted light and dark theme. Uses react-native-reanimated 4 with react-native-worklets, react-native-svg (lucide icons), react-native-screens, safe-area-context and AsyncStorage.",
+  "kind": "expo",
+  "expo": "RNPrimitives",
+  "workspace": "RNPrimitives/ios/RNPrimitives.xcworkspace",
+  "scheme": "RNPrimitives",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.RNPrimitives",
+    "executable": "RNPrimitives",
+    "files": [
+      "RNPrimitives",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "Expo.plist",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
