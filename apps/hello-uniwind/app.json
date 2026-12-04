@@ -1,0 +1,31 @@
+{
+  "name": "hello-uniwind",
+  "description": "A blank Expo SDK 58 app (React Native 0.88.1, TypeScript, no router) styled entirely with Uniwind 1.14, the Tailwind CSS 4 bindings for React Native: utility classes for layout, spacing, typography, colours, borders, shadows, opacity, transforms and linear gradients; light, dark and a custom theme switched with Uniwind.setTheme; CSS variables, ScopedTheme and ScopedVariables; a custom breakpoint, platform, active:, focus:, disabled:, data-[...]: and rtl: variants; @utility with hairlineWidth(), fontScale(), pixelRatio() and light-dark(); withUniwind and useResolveClassNames. Three pages, switched with tabs at the top. Uniwind's Metro plugin compiles global.css at bundle time, so the native build is the same as hello-expo-list's.",
+  "kind": "expo",
+  "expo": "HelloUniwind",
+  "workspace": "HelloUniwind/ios/HelloUniwind.xcworkspace",
+  "scheme": "HelloUniwind",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloUniwind",
+    "executable": "HelloUniwind",
+    "files": [
+      "HelloUniwind",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "Expo.plist",
+      "SplashScreen.storyboardc/Info.plist",
+      "Frameworks/React.framework/React",
+      "Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "Frameworks/hermesvm.framework/hermesvm",
+      "Frameworks/ExpoModulesCore.framework/ExpoModulesCore",
+      "Frameworks/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

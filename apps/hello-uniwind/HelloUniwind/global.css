@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+/* Design tokens: every bg-*, text-* and border-* below that isn't a stock
+   Tailwind colour comes from here. */
+@theme {
+  --color-brand: #e11d48;
+  --color-brand-soft: #fecdd3;
+  --font-mono: 'Menlo';
+  --radius-card: 18px;
+  /* A breakpoint that is active on a 402-point-wide iPhone, unlike sm: (640). */
+  --breakpoint-phone: 400px;
+}
+
+/* Theme variables: light, dark and a custom "ocean" theme (registered in
+   metro.config.js's extraThemes). */
+@layer theme {
+  :root {
+    @variant light {
+      --color-surface: #ffffff;
+      --color-canvas: #f4f4f5;
+      --color-ink: #18181b;
+      --color-muted: #71717a;
+      --color-accent: #7c3aed;
+    }
+    @variant dark {
+      --color-surface: #27272a;
+      --color-canvas: #09090b;
+      --color-ink: #fafafa;
+      --color-muted: #a1a1aa;
+      --color-accent: #a78bfa;
+    }
+    @variant ocean {
+      --color-surface: #0c4a6e;
+      --color-canvas: #082f49;
+      --color-ink: #e0f2fe;
+      --color-muted: #7dd3fc;
+      --color-accent: #22d3ee;
+    }
+  }
+}
+
+/* A component class; in @layer components so utilities can still override it. */
+@layer components {
+  .card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    gap: 8px;
+  }
+}
+
+/* Custom utilities with Uniwind's CSS functions. */
+@utility h-hairline {
+  height: hairlineWidth();
+}
+@utility text-scaled {
+  font-size: fontScale(15);
+}
+@utility w-ratio {
+  width: pixelRatio(20);
+}
+@utility bg-adaptive {
+  background-color: light-dark(#dcfce7, #14532d);
+}
