@@ -1,0 +1,18 @@
+{
+  "name": "hello-app-delegate",
+  "description": "hello-objc without scenes, built with the iOS 26 SDK: the app delegate makes the window in application:didFinishLaunchingWithOptions:, as apps built before the iOS 27 SDK may (Expo SDK 55 and Godot 4.6 apps do).",
+  "kind": "objc",
+  "sdk": "26.4",
+  "project": "HelloAppDelegate.xcodeproj",
+  "scheme": "HelloAppDelegate",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloAppDelegate",
+    "executable": "HelloAppDelegate",
+    "files": [
+      "HelloAppDelegate",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

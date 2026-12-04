@@ -13,6 +13,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | App | What it covers |
 | --- | --- |
 | [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app with a scene delegate. No storyboards, asset catalogs or Swift. |
+| [hello-app-delegate](apps/hello-app-delegate) | hello-objc without scenes, built with the iOS 26 SDK (`"sdk": "26.4"`): the app delegate makes the window, as apps built before the iOS 27 SDK may (Expo SDK 55, Godot 4.6). |
 | [hello-assets](apps/hello-assets) | hello-objc plus an asset catalog (app icon, named colour, 1x/2x/3x image) and a launch storyboard. Exercises `actool` and `ibtool`. |
 | [hello-webkit](apps/hello-webkit) | hello-objc with a `WKWebView`: an inline HTML page whose script posts a message to the app (`WKScriptMessageHandler`), a navigation delegate, and `evaluateJavaScript:` reading the page's title back. No network. |
 | [hello-swift](apps/hello-swift) | hello-objc in Swift: `@main`, a struct, string interpolation. Exercises swiftc and the Swift overlays. |
@@ -48,6 +49,17 @@ scripts/check-app.sh    archive, export and check one app
 scripts/expo-scan-modules-off-macos.cjs
                         lets Expo autolinking scan for modules off macOS
 ```
+
+## iOS SDK versions
+
+Apps are built with the newest iOS SDK unless `app.json` names another with
+`"sdk"`, such as `"26.4"`, as building with that version's Xcode would.
+check-app.sh passes `-sdk iphoneos<version>` (and `BANANE_SDK_VERSION`, for
+nested builds) and checks the app is stamped with it (`LC_BUILD_VERSION`,
+`DTSDKName`). The scene manifest check applies only to apps built with the
+iOS 27 SDK or later (Apple's TN3187). cerise supports the current SDK and
+the one before it; write the older one with cerise's
+`scripts/make-sdk-version.py 26.4 DIR` and `banane sdk add` both of its SDKs.
 
 ## Running
 

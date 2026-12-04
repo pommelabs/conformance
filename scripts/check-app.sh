@@ -26,6 +26,13 @@ expo_app=$(json 'd.get("expo", "")')
 # Godot apps: the directory holding project.godot, relative to the app.
 godot_app=$(json 'd.get("godot", "")')
 scheme=$(json 'd["scheme"]')
+# The iOS SDK version the app is built with, such as 26.4, as building it
+# with that version's Xcode would. Without one, the newest SDK.
+sdk=$(json 'd.get("sdk", "")')
+if [ -n "$sdk" ]; then
+  # banane's choice for every xcodebuild the build runs, nested ones too.
+  export BANANE_SDK_VERSION="$sdk"
+fi
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
 
@@ -125,7 +132,7 @@ if [ -n "$godot_app" ]; then
 fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
 xcodebuild $container -scheme "$scheme" -configuration Release \
-  -sdk iphoneos -destination generic/platform=iOS \
+  -sdk "iphoneos$sdk" -destination generic/platform=iOS \
   -archivePath "$out/$scheme.xcarchive" \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
   archive
@@ -141,14 +148,22 @@ for f in $(json '" ".join(d["expect"]["files"])'); do
 done
 got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleIdentifier'])" "$appdir/Info.plist")
 [ "$got" = "$bundle_id" ] || { echo "FAIL: bundle identifier $got, expected $bundle_id" >&2; exit 1; }
-# iOS 27 terminates apps that don't adopt the scene life cycle.
-python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open(sys.argv[1],'rb')))" "$appdir/Info.plist" ||
-  { echo "FAIL: Info.plist has no UIApplicationSceneManifest" >&2; exit 1; }
-min_sdk=$(json 'd["expect"].get("min_sdk", "27.0")')
-python3 - "$appdir/$executable" "$min_sdk" <<'PY'
+# iOS 27 terminates apps built with the iOS 27 SDK or later that don't
+# adopt the scene life cycle (Apple's TN3187).
+if [ "${sdk%%.*}" = "" ] || [ "${sdk%%.*}" -ge 27 ]; then
+  python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open(sys.argv[1],'rb')))" "$appdir/Info.plist" ||
+    { echo "FAIL: Info.plist has no UIApplicationSceneManifest" >&2; exit 1; }
+fi
+if [ -n "$sdk" ]; then
+  got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb')).get('DTSDKName'))" "$appdir/Info.plist")
+  [ "$got" = "iphoneos$sdk" ] || { echo "FAIL: DTSDKName $got, expected iphoneos$sdk" >&2; exit 1; }
+fi
+min_sdk=$(json 'd["expect"].get("min_sdk", d.get("sdk", "27.0"))')
+python3 - "$appdir/$executable" "$min_sdk" "$sdk" <<'PY'
 import struct, sys
 data = open(sys.argv[1], 'rb').read()
 min_sdk = tuple(int(x) for x in sys.argv[2].split('.'))
+want_sdk = tuple(int(x) for x in sys.argv[3].split('.')) if sys.argv[3] else None
 def ver(v): return (v >> 16, (v >> 8) & 0xff)
 magic, cputype = struct.unpack_from('<II', data, 0)
 assert magic == 0xfeedfacf, 'not a 64-bit Mach-O'
@@ -163,6 +178,7 @@ for _ in range(ncmds):
         assert platform == 2, f'platform {platform}, expected iOS (2)'
         # Frameworks change behaviour based on the SDK an app was built against.
         assert ver(sdk) >= min_sdk, f'built against SDK {ver(sdk)}, expected {min_sdk} or later'
+        assert want_sdk is None or ver(sdk) == want_sdk, f'built against SDK {ver(sdk)}, expected {want_sdk} (app.json "sdk")'
         assert ver(sdk) >= ver(minos), 'SDK older than the deployment target'
     if cmd == 0x8000001c:  # LC_RPATH
         name_off = struct.unpack_from('<I', data, off + 8)[0]
