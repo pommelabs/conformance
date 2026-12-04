@@ -1,7 +1,0 @@
-# Godot's import cache; the plugins native/build-plugins.sh builds (and the
-# sources it fetches); and the Xcode project `godot --export-release iOS`
-# writes. check-app.sh recreates all of them.
-.godot/
-ios/
-xcode/
-native/.cache/

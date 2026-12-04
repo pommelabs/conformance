@@ -23,13 +23,8 @@ react_native=$(json 'd.get("react_native", "")')
 flutter_app=$(json 'd.get("flutter", "")')
 # Expo apps: the directory holding package.json, relative to the app.
 expo_app=$(json 'd.get("expo", "")')
-# Godot apps: the directory holding project.godot, relative to the app, and
-# the export path (relative to it) that names the Xcode project.
+# Godot apps: the directory holding project.godot, relative to the app.
 godot_app=$(json 'd.get("godot", "")')
-godot_export=$(json 'd.get("godot_export", "ios/HelloGodot.ipa")')
-# A script (relative to the app) that prepares sources before the build,
-# such as Godot plugins that are compiled from source.
-prebuild=$(json 'd.get("prebuild", "")')
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
@@ -55,9 +50,6 @@ use_host_hermesc() {
 }
 
 cd "$app_dir"
-if [ -n "$prebuild" ]; then
-  sh "$prebuild"
-fi
 if [ "$pods" = True ]; then
   pod install
 fi
@@ -126,10 +118,9 @@ if [ -n "$godot_app" ]; then
   # building, as it must off macOS). It needs Godot's iOS export template
   # installed; the .ipa name names the Xcode project. GODOT names the editor binary when it isn't `godot`.
   godot=${GODOT:-godot}
-  export_dir=$(dirname "$godot_export")
-  (cd "$godot_app" && rm -rf "$export_dir" && mkdir "$export_dir" &&
+  (cd "$godot_app" && rm -rf ios && mkdir ios &&
     "$godot" --headless --path . --import &&
-    "$godot" --headless --path . --export-release iOS "$godot_export")
+    "$godot" --headless --path . --export-release iOS ios/HelloGodot.ipa)
   [ -d "$(json 'd["project"]')" ] || { echo "FAIL: Godot's export wrote no Xcode project" >&2; exit 1; }
 fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
