@@ -1,0 +1,32 @@
+{
+  "name": "hello-expo-list",
+  "description": "A blank Expo SDK 58 app (React Native 0.88.1, TypeScript, no router) with a FlatList of 31 rows, each with an image and two lines of text: 30 rows cycle through six bundled PNGs (Metro copies them into the bundle's assets/ folder and RCTImageLoader decodes them with UIImage), and the first row loads a PNG from dummyjson.com through NSURLSession. Uses react-native-safe-area-context. Exercises the same Expo prebuild and CocoaPods path as hello-expo, plus React Native's Image, scrolling and view recycling. The remote row needs network access at run time.",
+  "kind": "expo",
+  "expo": "HelloExpoList",
+  "workspace": "HelloExpoList/ios/HelloExpoList.xcworkspace",
+  "scheme": "HelloExpoList",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloExpoList",
+    "executable": "HelloExpoList",
+    "files": [
+      "HelloExpoList",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "assets/assets/fruit/apple.png",
+      "Expo.plist",
+      "SplashScreen.storyboardc/Info.plist",
+      "Frameworks/React.framework/React",
+      "Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "Frameworks/hermesvm.framework/hermesvm",
+      "Frameworks/ExpoModulesCore.framework/ExpoModulesCore",
+      "Frameworks/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "HelloExpoList",
+    "slug": "HelloExpoList",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.pommelabs.conformance.HelloExpoList"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "dev.pommelabs.conformance.helloexpolist"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
