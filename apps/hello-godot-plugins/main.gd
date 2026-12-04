@@ -9,7 +9,6 @@ const ACHIEVEMENT := "dev.pommelabs.conformance.helloGodotPlugins.firstTap"
 const PRODUCT := "dev.pommelabs.conformance.helloGodotPlugins.coins100"
 
 var taps := 0
-var apple_user_id := ""
 
 @onready var log_label: RichTextLabel = $Margin/VBox/Log
 @onready var buttons: GridContainer = $Margin/VBox/Buttons
@@ -21,7 +20,6 @@ func _ready() -> void:
 	_add("Game Center: dashboard", _game_center_show)
 	_add("Buy 100 coins", _store_buy)
 	_add("Restore purchases", _store_restore)
-	_add("Sign in with Apple", _apple_sign_in)
 	_add("Push notifications", _push_register)
 	_add("iCloud: save taps", _icloud_save)
 	_add("Pick a photo", _photo_pick)
@@ -29,10 +27,6 @@ func _ready() -> void:
 	_add("Haptics", _haptics)
 	_add("Speak", _speak)
 
-	if Engine.has_singleton("AppleSignIn"):
-		var s := Engine.get_singleton("AppleSignIn")
-		s.completed.connect(_on_apple_sign_in)
-		s.credential_state.connect(func(user: String, state: String): _log("Apple ID %s: %s" % [user, state]))
 	if Engine.has_singleton("APN"):
 		Engine.get_singleton("APN").device_address_changed.connect(func(id: String): _log("Push token: " + id))
 	if Engine.has_singleton("PhotoPicker"):
@@ -55,7 +49,7 @@ func _process(_delta: float) -> void:
 
 func _plugins() -> PackedStringArray:
 	var found := PackedStringArray()
-	for name in ["GameCenter", "InAppStore", "AppleSignIn", "APN", "ICloud", "PhotoPicker"]:
+	for name in ["GameCenter", "InAppStore", "APN", "ICloud", "PhotoPicker"]:
 		if Engine.has_singleton(name):
 			found.append(name)
 	return found if not found.is_empty() else PackedStringArray(["none (not running on iOS)"])
@@ -113,21 +107,6 @@ func _store_restore() -> void:
 	var store := _plugin("InAppStore")
 	if store:
 		store.restore_purchases()
-
-
-func _apple_sign_in() -> void:
-	var s := _plugin("AppleSignIn")
-	if not s:
-		return
-	if apple_user_id != "":
-		s.check_credential_state(apple_user_id)
-	s.sign_in()
-
-
-func _on_apple_sign_in(result: Dictionary) -> void:
-	_log("Sign in with Apple: %s" % result)
-	if result.get("result") == "ok":
-		apple_user_id = result["user"]
 
 
 func _push_register() -> void:

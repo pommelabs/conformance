@@ -1,14 +1,16 @@
 #!/bin/sh
 # Builds the game's iOS plugins into ios/plugins/, where Godot's iOS export
 # looks for them: Godot's official plugins (godot-ios-plugins: Game Center,
-# in-app purchases, push notifications, iCloud and the photo picker) and our
-# own Sign in with Apple plugin in native/apple_sign_in.
+# in-app purchases, push notifications, iCloud and the photo picker),
+# unmodified.
 #
 # Godot iOS plugins are static libraries compiled against the engine's own
-# headers, so this fetches Godot's source at the version app.json pins,
-# generates the few headers its build writes, and compiles each plugin with
-# `xcrun clang` for iOS devices, as the plugins' own scripts do. Godot's
-# export then links them into the Xcode project it writes.
+# headers, so this fetches Godot's source at the version app.json pins (as
+# the plugins' README says: the engine tag you export with), generates the
+# few headers its build writes, and compiles each plugin for iOS devices with
+# `xcrun clang` and the flags of the plugins' SConstruct (`target=release
+# version=4.0`). Godot's export then links them into the Xcode project it
+# writes.
 #
 # Needs git, python3 and SCons (`pip install scons`), and Xcode's tools or
 # banane's. Sources are cached in $GODOT_PLUGINS_CACHE (native/.cache).
@@ -36,10 +38,11 @@ fetch() { # url ref dir
 
 godot="$cache/godot-$godot_version"
 fetch https://github.com/godotengine/godot.git "$godot_version-stable" "$godot"
-# Headers Godot's build generates, which the plugins include through
-# class_db.h, version.h and resource.h. They don't depend on the platform,
+# Headers Godot's build generates, which core's headers include (their
+# names change between Godot versions). They don't depend on the platform,
 # so SCons builds them for the host.
-gen="core/version_generated.gen.h core/disabled_classes.gen.h core/object/gdvirtual.gen.h core/extension/gdextension_interface.gen.h"
+gen=$(cd "$godot" && grep -rhoE '#include "core/[A-Za-z0-9_/]+[.]gen[.](h|inc)"' core --include='*.h' |
+  sed 's/^#include "//; s/"$//' | sort -u)
 missing=
 for g in $gen; do [ -f "$godot/$g" ] || missing="$missing $g"; done
 if [ -n "$missing" ]; then
@@ -53,25 +56,21 @@ if [ -n "$missing" ]; then
 fi
 
 src="$cache/godot-ios-plugins"
-if [ ! -f "$src/.fetched-$plugins_rev" ]; then
-  fetch https://github.com/godotengine/godot-ios-plugins.git "$plugins_rev" "$src"
-  # Two fixes the plugins need for Godot 4.7; see the patch.
-  git -C "$src" apply "$native/godot-ios-plugins-godot-4.7.patch"
-fi
+fetch https://github.com/godotengine/godot-ios-plugins.git "$plugins_rev" "$src"
 
 out="$app/ios/plugins"
 build="$cache/build"
 rm -rf "$out" "$build"
 mkdir -p "$out" "$build"
 
-# The flags of Godot's release export template (template_release for iOS),
-# so the plugins see the engine's classes as libgodot.a was built with them.
-set -- -arch arm64 -miphoneos-version-min=16.0 -fobjc-arc -fmodules -fcxx-modules \
-  -fvisibility=hidden -fno-exceptions -O2 \
-  -DNDEBUG -DNS_BLOCK_ASSERTIONS=1 \
-  -DIOS_ENABLED -DAPPLE_EMBEDDED_ENABLED -DUNIX_ENABLED -DCOREAUDIO_ENABLED \
-  -DMETAL_ENABLED -DVULKAN_ENABLED -DRD_ENABLED -DGLES3_ENABLED -DGLES_SILENCE_DEPRECATION \
-  -I"$godot" -I"$godot/platform/ios"
+# The flags of the plugins' SConstruct for `target=release version=4.0`
+# (arch=arm64, device).
+set -- -arch arm64 -miphoneos-version-min=12.0 -fmodules -fcxx-modules \
+  -fobjc-arc -fmessage-length=0 -fno-strict-aliasing -fpascal-strings -fblocks \
+  -fvisibility=hidden -fno-exceptions -Wno-ambiguous-macro -Wall -Werror=return-type \
+  -stdlib=libc++ -DPTRCALL_ENABLED \
+  -I"$src" -I"$godot" -I"$godot/platform/ios"
+cxxflags="-std=gnu++17 -O2 -ftree-vectorize -fomit-frame-pointer -DNDEBUG -DNS_BLOCK_ASSERTIONS=1 -DVULKAN_ENABLED -DNEED_LONG_INT -DLIBYUV_DISABLE_NEON -DIOS_ENABLED -DUNIX_ENABLED -DCOREAUDIO_ENABLED"
 
 # Compiles a plugin's sources (from directory $2) into $out/$1.xcframework.
 build_plugin() { # name dir flags...
@@ -83,8 +82,9 @@ build_plugin() { # name dir flags...
     o="$build/$name/$(basename "$f").o"
     mkdir -p "$build/$name"
     case "$f" in
-      *.m) xcrun --sdk iphoneos clang -x objective-c -std=gnu17 "$@" -I"$dir" -c "$f" -o "$o" ;;
-      *) xcrun --sdk iphoneos clang++ -x objective-c++ -std=gnu++17 "$@" -I"$dir" -c "$f" -o "$o" ;;
+      *.m) xcrun --sdk iphoneos clang -std=gnu11 "$@" -c "$f" -o "$o" ;;
+      # shellcheck disable=SC2086 # $cxxflags is a list of flags
+      *) xcrun --sdk iphoneos clang++ $cxxflags "$@" -c "$f" -o "$o" ;;
     esac
     objs="$objs $o"
   done
@@ -95,8 +95,6 @@ build_plugin() { # name dir flags...
 }
 
 for p in $plugins; do
-  build_plugin "$p" "$src/plugins/$p" "$@" -I"$src"
+  build_plugin "$p" "$src/plugins/$p" "$@"
   cp "$src/plugins/$p/$p.gdip" "$out/"
 done
-build_plugin apple_sign_in "$native/apple_sign_in" "$@"
-cp "$native/apple_sign_in/apple_sign_in.gdip" "$out/"
