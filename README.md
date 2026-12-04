@@ -14,6 +14,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | --- | --- |
 | [hello-objc](apps/hello-objc) | One-screen Objective-C UIKit app with a scene delegate. No storyboards, asset catalogs or Swift. |
 | [hello-assets](apps/hello-assets) | hello-objc plus an asset catalog (app icon, named colour, 1x/2x/3x image) and a launch storyboard. Exercises `actool` and `ibtool`. |
+| [hello-webkit](apps/hello-webkit) | hello-objc with a `WKWebView`: an inline HTML page whose script posts a message to the app (`WKScriptMessageHandler`), a navigation delegate, and `evaluateJavaScript:` reading the page's title back. No network. |
 | [hello-swift](apps/hello-swift) | hello-objc in Swift: `@main`, a struct, string interpolation. Exercises swiftc and the Swift overlays. |
 | [hello-swiftui](apps/hello-swiftui) | Xcode 27.2's SwiftUI app template, unchanged in shape: a synchronized folder (objectVersion 77), `@main` App, `@State`, a button, `#Preview`, and generated asset symbols (`Image(.logo)`, `Color(.brand)`). Exercises cerise's SwiftUI SDK, banane's `#Preview` plugin and actool's Swift asset symbols. |
 | [hello-deps](apps/hello-deps) | hello-swift with an Objective-C pod (CocoaPods, from a local podspec) and a Swift package (swift-collections' `DequeModule`). Exercises `pod install`, workspaces and package resolution. |
