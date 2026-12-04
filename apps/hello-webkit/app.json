@@ -1,0 +1,17 @@
+{
+  "name": "hello-webkit",
+  "description": "hello-objc with a WKWebView: an inline HTML page whose script posts a message to the app, a navigation delegate, and evaluateJavaScript reading the page's title back. Exercises cerise's WebKit and, in pomme, WPE WebKit.",
+  "kind": "objc",
+  "project": "HelloWebKit.xcodeproj",
+  "scheme": "HelloWebKit",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloWebKit",
+    "executable": "HelloWebKit",
+    "files": [
+      "HelloWebKit",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
