@@ -25,6 +25,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-uniwind](apps/hello-uniwind) | hello-expo-list's build styled entirely with [Uniwind](https://uniwind.dev) 1.14 (Tailwind CSS 4 for React Native), across three tabbed pages: layout, spacing, typography, colours, borders, radii, shadows, opacity, transforms and linear gradients; light, dark and a custom `ocean` theme switched with `Uniwind.setTheme`, CSS variables, `ScopedTheme`, `ScopedVariables` and `light-dark()`; a custom breakpoint and platform, `active:`, `focus:`, `disabled:`, `data-[...]:` and `rtl:` variants; `@utility` with `hairlineWidth()`, `fontScale()` and `pixelRatio()`; `withUniwind` and `useResolveClassNames`. Uniwind's Metro plugin compiles `global.css` when the JS is bundled, so the native build is hello-expo-list's. |
 | [hello-flutter](apps/hello-flutter) | Flutter 3.50.1's counter app template, with Flutter's Swift Package Manager integration off and no plugins. Exercises Flutter's `xcode_backend.sh` build phases (`flutter assemble`, gen_snapshot, `xcrun clang`, `plutil`, `rsync`), Base.lproj storyboards, the prebuilt Flutter.framework and its headers (UserNotifications, CoreMedia). `ios/Flutter/Generated.xcconfig` isn't committed; `check-app.sh` runs `flutter pub get` first. On Linux, release builds need banane's `scripts/flutter-gen-snapshot.sh`. |
 | [hello-godot](apps/hello-godot) | A one-screen Godot 4.7.2 game (GDScript, Mobile renderer). `ios/` isn't committed: `check-app.sh` runs Godot's iOS export (`godot --headless --export-release iOS`), which writes an Xcode project with a Swift and C++ stub target, the game's `.pck`, and the engine as XCFrameworks of static libraries (libgodot, MoltenVK). Exercises XCFrameworks, a localized `InfoPlist.strings`, and a large static link against Metal, GameController, CoreHaptics, AVFAudio, OpenGLES, IOSurface and SwiftUI. Needs Godot and its iOS export template; set `GODOT` if the editor isn't `godot` on `PATH`. |
+| [hello-godot-plugins](apps/hello-godot-plugins) | A Godot 4.7.2 game that uses iOS plugins from GDScript: Godot's official [godot-ios-plugins](https://github.com/godotengine/godot-ios-plugins) (Game Center, in-app purchases, push notifications, iCloud key-value storage, the photo picker) and a Sign in with Apple plugin of its own, plus Godot's built-in camera, haptics and speech. `native/build-plugins.sh` (run by `check-app.sh` as the app's `prebuild`) compiles the plugins from source against Godot's headers with `xcrun clang` and `xcodebuild -create-xcframework`; Godot's export links them into the Xcode project it writes in `xcode/`. Exercises GameKit, StoreKit, AuthenticationServices, UserNotifications, Photos, `UIImagePickerController` and AVFoundation's capture devices, system frameworks named by absolute path, and entitlements with `$(TeamIdentifierPrefix)`. Also needs SCons. |
 
 Planned next: Flutter with plugins and Swift Package Manager.
 
@@ -43,7 +44,11 @@ apps/<name>/
   <Name>/app.json       Expo apps ("expo" in app.json): check-app.sh runs `npm ci`,
                         `expo prebuild --platform ios` and `pod install` first
   project.godot         Godot apps ("godot" in app.json): check-app.sh runs Godot's
-                        iOS export, which writes ios/, first
+                        iOS export, which writes ios/ (or the "godot_export"
+                        path's directory), first
+  "prebuild" in app.json
+                        a script check-app.sh runs first, such as one that
+                        compiles Godot plugins from source
 scripts/check-app.sh    archive, export and check one app
 scripts/expo-scan-modules-off-macos.cjs
                         lets Expo autolinking scan for modules off macOS

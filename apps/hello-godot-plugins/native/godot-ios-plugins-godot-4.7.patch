@@ -1,0 +1,32 @@
+Fixes for building godot-ios-plugins (caafb2c) against Godot 4.7:
+- Godot 4.7's app delegate services are UIApplicationDelegate and
+  UIWindowSceneDelegate objects, so the push notification delegate has to
+  conform to both to be added as one.
+- photo_picker.h uses ClassDB, which Godot 4.7's object.h no longer
+  includes.
+
+diff --git a/plugins/apn/godot_apn_delegate.h b/plugins/apn/godot_apn_delegate.h
+index 7edd151..d63bb30 100644
+--- a/plugins/apn/godot_apn_delegate.h
++++ b/plugins/apn/godot_apn_delegate.h
+@@ -31,7 +31,7 @@
+ #import <UIKit/UIKit.h>
+ #import <UserNotifications/UserNotifications.h>
+ 
+-@interface GodotAPNAppDelegate : NSObject <UIApplicationDelegate>
++@interface GodotAPNAppDelegate : NSObject <UIApplicationDelegate, UIWindowSceneDelegate>
+ 
+ + (instancetype)shared;
+ - (void)registerPushNotificationsWithOptions:(UNAuthorizationOptions)options;
+diff --git a/plugins/photo_picker/photo_picker.h b/plugins/photo_picker/photo_picker.h
+index 621f2f2..d28ffe0 100644
+--- a/plugins/photo_picker/photo_picker.h
++++ b/plugins/photo_picker/photo_picker.h
+@@ -35,6 +35,7 @@
+ 
+ #if VERSION_MAJOR == 4
+ #include "core/io/image.h"
++#include "core/object/class_db.h"
+ #include "core/object/object.h"
+ #else
+ #include "core/image.h"
