@@ -4,6 +4,9 @@
 # the exported .ipa against the app's app.json.
 #
 # Usage: scripts/check-app.sh apps/<name> [output-dir]
+#
+# With CHECK_APP_PREPARE_ONLY=1 it stops after the steps that generate the
+# project (npm ci, pod install, expo prebuild and so on), before building.
 set -eu
 app_dir=$(cd "$1" && pwd)
 scripts_dir=$(cd "$(dirname "$0")" && pwd)
@@ -123,6 +126,8 @@ if [ -n "$godot_app" ]; then
     "$godot" --headless --path . --export-release iOS ios/HelloGodot.ipa)
   [ -d "$(json 'd["project"]')" ] || { echo "FAIL: Godot's export wrote no Xcode project" >&2; exit 1; }
 fi
+# capture-simulator.sh builds for the Simulator itself, after these steps.
+[ "${CHECK_APP_PREPARE_ONLY:-}" = 1 ] && exit 0
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
 xcodebuild $container -scheme "$scheme" -configuration Release \
   -sdk iphoneos -destination generic/platform=iOS \
