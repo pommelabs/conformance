@@ -1,0 +1,31 @@
+{
+  "name": "hello-expo-ui",
+  "description": "A kitchen sink for Expo UI's universal components (@expo/ui 58.1, Expo SDK 58, React Native 0.88.1): an Expo Router stack whose home screen is a universal List, with one screen per component on https://docs.expo.dev/versions/latest/sdk/ui/universal/ (BottomSheet, Button, Checkbox, Collapsible, Column, FieldGroup, Host, Icon, List and ListItem, Picker, RNHostView, Row, ScrollView, Slider, Spacer, Switch, Text and TextInput). On iOS each one renders through @expo/ui's SwiftUI views, hosted in React Native by ExpoUI's Swift module. TextInput uses useNativeState with worklets, so react-native-worklets and expo-modules-core's ExpoModulesWorklets are linked. Built like hello-expo: the iOS project isn't committed; check-app.sh runs npm ci, expo prebuild and pod install.",
+  "kind": "expo",
+  "expo": "HelloExpoUI",
+  "workspace": "HelloExpoUI/ios/HelloExpoUI.xcworkspace",
+  "scheme": "HelloExpoUI",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloExpoUI",
+    "executable": "HelloExpoUI",
+    "files": [
+      "HelloExpoUI",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "Expo.plist",
+      "SplashScreen.storyboardc/Info.plist",
+      "Frameworks/React.framework/React",
+      "Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies",
+      "Frameworks/hermesvm.framework/hermesvm",
+      "Frameworks/ExpoModulesCore.framework/ExpoModulesCore",
+      "Frameworks/ExpoModulesJSI.framework/ExpoModulesJSI",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
