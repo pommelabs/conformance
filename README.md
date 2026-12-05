@@ -45,7 +45,11 @@ apps/<name>/
                         `expo prebuild --platform ios` and `pod install` first
   project.godot         Godot apps ("godot" in app.json): check-app.sh runs Godot's
                         iOS export, which writes ios/, first
+  screens.json          screens to compare with the iOS Simulator (see below)
+  reference/simulator/  the Simulator's screenshot of each screen
 scripts/check-app.sh    archive, export and check one app
+scripts/capture-simulator.sh
+                        take an app's Simulator reference screenshots (Mac only)
 scripts/expo-scan-modules-off-macos.cjs
                         lets Expo autolinking scan for modules off macOS
 ```
@@ -74,3 +78,36 @@ expectations are checked against the real thing.
 produces from our own inputs (compiled asset catalogs, storyboards, Info.plist
 keys), made on a Mac for black-box comparison. They contain nothing from the
 SDK or Xcode itself.
+
+## Simulator screenshots
+
+An app with a `screens.json` lists screens to compare, pixel for pixel, with
+the real iOS Simulator:
+
+```json
+{
+  "screens": [
+    {"name": "launch", "seconds": 2},
+    {"name": "tapped", "seconds": 3, "taps": [{"x": 201, "y": 571, "at": 1.5}],
+     "mask": [[16, 120, 370, 40]], "tolerance": 0.01}
+  ]
+}
+```
+
+Each screen launches the app, taps at `taps` (points, `at` seconds after
+launch) and takes a screenshot after `seconds`. `mask` leaves out extra
+X,Y,W,H rectangles in points, such as a clock or a remote image; the status
+bar and home indicator always are.
+
+On a Mac with Xcode, `scripts/capture-simulator.sh apps/<name>` takes the
+references on a fresh iPhone 17 Pro in light mode, with the status bar fixed
+at 9:41, into `apps/<name>/reference/simulator/<screen>.png`, and records the
+Xcode and runtime versions in `simulator.json`. Screens with taps need
+[AXe](https://github.com/cameroncooke/AXe) (`brew install cameroncooke/axe/axe`).
+Retake them when Xcode or the app changes.
+
+pomme's CI runs each screen in pomme and scores the share of the screen that
+differs from the reference (pomme's `scripts/visual-check.py`). pomme doesn't
+match the Simulator exactly yet, so each score is held to the one recorded in
+pomme's `visual-scores.json`: a screen that drifts further from the
+Simulator, like a card that stops drawing, fails CI.

@@ -1,0 +1,5 @@
+{
+  "screens": [
+    {"name": "launch", "seconds": 4}
+  ]
+}

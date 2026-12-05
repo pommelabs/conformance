@@ -1,0 +1,6 @@
+{
+  "screens": [
+    {"name": "launch", "seconds": 2},
+    {"name": "tapped", "seconds": 3, "taps": [{"x": 201, "y": 571, "at": 1.5}]}
+  ]
+}
