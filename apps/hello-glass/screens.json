@@ -2,7 +2,7 @@
   "screens": [
     {"name": "swiftui", "seconds": 2},
     {"name": "uikit", "seconds": 3, "taps": [{"x": 201, "y": 822, "at": 1.5}]},
-    {"name": "bars", "seconds": 3, "taps": [{"x": 318, "y": 822, "at": 1.5}]},
-    {"name": "sheet", "seconds": 4, "taps": [{"x": 318, "y": 822, "at": 1.5}, {"x": 362, "y": 84, "at": 2.5}]}
+    {"name": "bars", "seconds": 3.5, "taps": [{"x": 287, "y": 822, "at": 2}]},
+    {"name": "sheet", "seconds": 4, "taps": [{"x": 287, "y": 822, "at": 1.5}, {"x": 364, "y": 84, "at": 2.5}]}
   ]
 }
