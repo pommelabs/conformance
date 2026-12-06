@@ -1,0 +1,19 @@
+{
+  "name": "hello-glass",
+  "description": "iOS 26's Liquid Glass in a SwiftUI app with three tabs in the floating glass tab bar: SwiftUI's glassEffect (regular, clear, tinted, interactive, in capsule, circle and rounded-rectangle shapes), a GlassEffectContainer and the glass button styles; UIKit's UIGlassEffect and UIGlassContainerEffect in UIVisualEffectViews and the four glass UIButton configurations, hosted with UIViewControllerRepresentable; and glass navigation and bottom toolbars over a scrolling list, with a sheet at a medium detent. Everything sits over a busy, colourful backdrop so blur, refraction and tint show.",
+  "kind": "swiftui",
+  "project": "HelloGlass.xcodeproj",
+  "scheme": "HelloGlass",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloGlass",
+    "executable": "HelloGlass",
+    "files": [
+      "HelloGlass",
+      "Info.plist",
+      "PkgInfo",
+      "Assets.car",
+      "AppIcon60x60@2x.png",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
