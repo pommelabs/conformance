@@ -40,10 +40,7 @@ struct Backdrop: View {
                 ForEach(0..<14, id: \.self) { row in
                     HStack(spacing: 6) {
                         ForEach(0..<9, id: \.self) { column in
-                            Text(Self.word(row, column))
-                                .font(.system(size: 20, weight: .heavy))
-                                .foregroundStyle(Self.colors[(row + column) % Self.colors.count])
-                                .fixedSize()
+                            BackdropWord(row: row, column: column)
                         }
                     }
                 }
@@ -56,6 +53,22 @@ struct Backdrop: View {
 
     static func word(_ row: Int, _ column: Int) -> String {
         ["Glass", "Aa", "42", "Liquid", "★", "iOS"][(row * 3 + column) % 6]
+    }
+}
+
+/// One word of the backdrop. It is a view of its own, not modifiers in the
+/// `ForEach`, because an opaque `some View` from `foregroundStyle(_:)`
+/// inside a `ForEach` crashes Swift 6.4.3's Windows compiler (an
+/// assertions build) while it mangles debug info.
+struct BackdropWord: View {
+    let row: Int
+    let column: Int
+
+    var body: some View {
+        Text(Backdrop.word(row, column))
+            .font(.system(size: 20, weight: .heavy))
+            .foregroundStyle(Backdrop.colors[(row + column) % Backdrop.colors.count])
+            .fixedSize()
     }
 }
 
