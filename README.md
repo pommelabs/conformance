@@ -27,6 +27,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-expo-ui](apps/hello-expo-ui) | A kitchen sink for [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/universal/)'s universal components (`@expo/ui` 58): an Expo Router list with a screen for each of `Host`, `Column`, `Row`, `Text`, `Button`, `ScrollView`, `Switch`, `Slider`, `Checkbox`, `BottomSheet`, `Collapsible`, `FieldGroup`, `Icon`, `List` and `ListItem`, `Picker`, `RNHostView`, `Spacer` and `TextInput` (a worklet `onChangeText` and `useNativeState`). On iOS they render through SwiftUI, so this builds @expo/ui's 160 Swift files against cerise's SwiftUI, Charts, CoreTransferable and Symbols. Built like hello-expo. |
 | [hello-flutter](apps/hello-flutter) | Flutter 3.50.1's counter app template, with Flutter's Swift Package Manager integration off and no plugins. Exercises Flutter's `xcode_backend.sh` build phases (`flutter assemble`, gen_snapshot, `xcrun clang`, `plutil`, `rsync`), Base.lproj storyboards, the prebuilt Flutter.framework and its headers (UserNotifications, CoreMedia). `ios/Flutter/Generated.xcconfig` isn't committed; `check-app.sh` runs `flutter pub get` first. On Linux, release builds need banane's `scripts/flutter-gen-snapshot.sh`. |
 | [hello-godot](apps/hello-godot) | A one-screen Godot 4.7.2 game (GDScript, Mobile renderer). `ios/` isn't committed: `check-app.sh` runs Godot's iOS export (`godot --headless --export-release iOS`), which writes an Xcode project with a Swift and C++ stub target, the game's `.pck`, and the engine as XCFrameworks of static libraries (libgodot, MoltenVK). Exercises XCFrameworks, a localized `InfoPlist.strings`, and a large static link against Metal, GameController, CoreHaptics, AVFAudio, OpenGLES, IOSurface and SwiftUI. Needs Godot and its iOS export template; set `GODOT` if the editor isn't `godot` on `PATH`. |
+| [firefox-ios](apps/firefox-ios) | Mozilla's [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios) (MPL 2.0) at its `firefox-v162.0` tag, unmodified. It isn't copied here: `check-app.sh` fetches the pinned commit into `upstream/` and runs the app's `prepare.sh` (the user-script webpack build and application-services' `nimbus-fml.sh`, as Firefox's `bootstrap.sh` does), then builds the Fennec scheme, Mozilla's developer build. A large Swift 6 app built around `WKWebView`: about 45 framework and app-extension targets, BrowserKit's local packages, remote Swift packages (Sentry, Glean, Kingfisher, swift-crypto, a Swift macro), application-services' Rust components as a binary XCFramework, and build phases that generate Swift with glean_parser and nimbus-fml. |
 
 Planned next: Flutter with plugins and Swift Package Manager.
 
@@ -48,6 +49,9 @@ apps/<name>/
                         iOS export, which writes ios/, first
   screens.json          screens to compare with the iOS Simulator (see below)
   reference/simulator/  the Simulator's screenshot of each screen
+  prepare.sh            Apps built from another repository ("upstream" in app.json:
+                        its git URL and a pinned commit): check-app.sh fetches the
+                        commit into upstream/ and runs prepare.sh there first
 scripts/check-app.sh    archive, export and check one app
 scripts/capture-simulator.sh
                         take an app's Simulator reference screenshots (Mac only)
@@ -70,7 +74,8 @@ expectations are checked against the real thing.
 ## Rules for apps
 
 - Apps must be original work or permissively licensed, and build with stock
-  Xcode.
+  Xcode. Apps under a copyleft licence, such as Firefox's MPL, are fetched
+  from upstream at a pinned commit instead of copied in.
 - Never add Apple SDK files, or anything generated from them, to this repo.
 
 ## Reference outputs

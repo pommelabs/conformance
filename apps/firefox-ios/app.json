@@ -1,0 +1,29 @@
+{
+  "name": "firefox-ios",
+  "description": "Mozilla's Firefox for iOS (github.com/mozilla-mobile/firefox-ios, MPL 2.0) at its firefox-v162.0 tag, unmodified and not copied here: check-app.sh fetches the tag's commit into upstream/ and runs prepare.sh, which does bootstrap.sh's Firefox steps (the webpack build of the user scripts and application-services' nimbus-fml.sh). Builds the Fennec scheme (Mozilla's developer build) of firefox-ios/Client.xcodeproj: a large Swift 6 app with WKWebView at its core, about 45 targets of frameworks and app extensions (share, widgets, notification service, credential provider), the BrowserKit local packages, remote Swift packages (Sentry, Glean, Kingfisher, swift-crypto and swift-certificates, GCDWebServer, Fuzi, a Swift macro), application-services' MozillaRustComponents binary XCFramework, and build phases that generate code with Glean's glean_parser and nimbus-fml.",
+  "kind": "upstream",
+  "upstream": {
+    "git": "https://github.com/mozilla-mobile/firefox-ios",
+    "tag": "firefox-v162.0",
+    "rev": "3aa6b9aad14fe82925173f9b300326eaa6edc07b"
+  },
+  "prepare": "prepare.sh",
+  "project": "upstream/firefox-ios/Client.xcodeproj",
+  "scheme": "Fennec",
+  "configuration": "Debug",
+  "requires": [
+    "swift-build",
+    "node",
+    "python3"
+  ],
+  "expect": {
+    "bundle_identifier": "org.mozilla.ios.Fennec",
+    "executable": "Client",
+    "files": [
+      "Client",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

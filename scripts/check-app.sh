@@ -28,7 +28,13 @@ flutter_app=$(json 'd.get("flutter", "")')
 expo_app=$(json 'd.get("expo", "")')
 # Godot apps: the directory holding project.godot, relative to the app.
 godot_app=$(json 'd.get("godot", "")')
+# Apps built from an upstream repository: {"git": URL, "rev": COMMIT}, checked
+# out into upstream/ (not committed), and a script run there first.
+upstream_git=$(json 'd.get("upstream", {}).get("git", "")')
+upstream_rev=$(json 'd.get("upstream", {}).get("rev", "")')
+prepare=$(json 'd.get("prepare", "")')
 scheme=$(json 'd["scheme"]')
+configuration=$(json 'd.get("configuration", "Release")')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
 
@@ -53,6 +59,18 @@ use_host_hermesc() {
 }
 
 cd "$app_dir"
+if [ -n "$upstream_git" ]; then
+  if [ "$(git -C upstream rev-parse HEAD 2>/dev/null || true)" != "$upstream_rev" ]; then
+    rm -rf upstream && git init -q upstream &&
+      git -C upstream fetch -q --depth 1 "$upstream_git" "$upstream_rev" &&
+      git -C upstream checkout -q FETCH_HEAD
+  fi
+fi
+if [ -n "$prepare" ]; then
+  prepare_dir=.
+  [ -z "$upstream_git" ] || prepare_dir=upstream
+  (cd "$prepare_dir" && sh "$app_dir/$prepare")
+fi
 if [ "$pods" = True ]; then
   pod install
 fi
@@ -129,7 +147,7 @@ fi
 # capture-simulator.sh builds for the Simulator itself, after these steps.
 [ "${CHECK_APP_PREPARE_ONLY:-}" = 1 ] && exit 0
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
-xcodebuild $container -scheme "$scheme" -configuration Release \
+xcodebuild $container -scheme "$scheme" -configuration "$configuration" \
   -sdk iphoneos -destination generic/platform=iOS \
   -archivePath "$out/$scheme.xcarchive" \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
