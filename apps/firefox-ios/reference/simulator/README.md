@@ -68,6 +68,7 @@ of these page loads, so none had to be closed.
 | `google-consent.png` | google.com's cookie consent dialog | **L(google.com)** |
 | `google.png` | google.com after rejecting cookies | `google-consent`'s steps; tap 201,604 (**Meer lezen**, "read more") three times, 2 s apart, until the buttons show; tap 201,524 (**Alles afwijzen**, "reject all"); wait 6 s |
 | `wikipedia.png` | wikipedia.org | **L(wikipedia.org)** |
+| `back-hint.png` | The back-history hint popover after tapping Back on example.com | **L(example.com)**; tap 41,816 (Back); wait 1 s; tap 121,816 (Forward); wait 3 s; tap 371,634 (close the "Help us make Firefox better" survey prompt); wait 2 s; tap 41,816 (Back); wait 1 s; tap 121,816 (Forward); wait 3 s. Firefox shows the hint on the second of two back/forward taps within 5 s, and not while the survey prompt is up, so a single Back tap is not enough |
 
 The Mac that took these is in the Netherlands, so web content follows that
 location even though the device is set to en_US. Google's consent dialog and
