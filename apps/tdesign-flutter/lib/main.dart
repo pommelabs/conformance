@@ -99,6 +99,7 @@ class _MyAppState extends State<MyApp> {
       child: Consumer2<ThemeModeProvider, LocaleProvider>(
         builder: (context, themeModeProvider, localeProvider, child) {
           return MaterialApp(
+            debugShowCheckedModeBanner: false,
             title: 'TDesign Flutter Example',
             theme: TThemeBuilder.light(_themeData),
             darkTheme: TThemeBuilder.dark(_themeData),

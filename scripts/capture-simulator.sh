@@ -44,7 +44,8 @@ CHECK_APP_PREPARE_ONLY=1 "$scripts_dir/check-app.sh" "$app_dir" "$out"
 cd "$app_dir"
 container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
 # Flutter builds release and profile modes for devices only, so Flutter apps
-# are captured from a debug build (which shows Flutter's debug banner).
+# are captured from a debug build (which shows Flutter's DEBUG banner unless
+# the app turns it off with debugShowCheckedModeBanner: false).
 configuration=Release
 [ "$(json 'd.get("kind", "")')" != flutter ] || configuration=Debug
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
