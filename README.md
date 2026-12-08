@@ -31,6 +31,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [tdesign-flutter](apps/tdesign-flutter) | [TDesign Flutter](https://github.com/Tencent/tdesign-flutter)'s example app (MIT) at its 1.1.1 release, the first Flutter app with plugins: a kitchen sink with a page for each TDesign component, themes and English and Chinese text. tdesign_flutter comes from pub.dev and the iOS runner is Flutter 3.50.1's (Swift, scene delegate, Swift Package Manager integration off). `check-app.sh` runs `flutter pub get`, then `pod install` in `ios/`. Exercises CocoaPods plugins built as frameworks (image_picker_ios in Objective-C, shared_preferences_foundation and url_launcher_ios in Swift), and Flutter's native-asset build hooks, which compile and link Dart's `objective_c` package with `xcrun --find clang`. Needs Swift Build. |
 | [hello-godot](apps/hello-godot) | A one-screen Godot 4.7.2 game (GDScript, Mobile renderer). `ios/` isn't committed: `check-app.sh` runs Godot's iOS export (`godot --headless --export-release iOS`), which writes an Xcode project with a Swift and C++ stub target, the game's `.pck`, and the engine as XCFrameworks of static libraries (libgodot, MoltenVK). Exercises XCFrameworks, a localized `InfoPlist.strings`, and a large static link against Metal, GameController, CoreHaptics, AVFAudio, OpenGLES, IOSurface and SwiftUI. Needs Godot and its iOS export template; set `GODOT` if the editor isn't `godot` on `PATH`. |
 | [firefox-ios](apps/firefox-ios) | Mozilla's [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios) (MPL 2.0) at its `firefox-v162.0` tag, unmodified. It isn't copied here: `check-app.sh` fetches the pinned commit into `upstream/` and runs the app's `prepare.sh` (the user-script webpack build and application-services' `nimbus-fml.sh`, as Firefox's `bootstrap.sh` does), then builds the Fennec scheme, Mozilla's developer build. A large Swift 6 app built around `WKWebView`: about 45 framework and app-extension targets, BrowserKit's local packages, remote Swift packages (Sentry, Glean, Kingfisher, swift-crypto, a Swift macro), application-services' Rust components as a binary XCFramework, and build phases that generate Swift with glean_parser and nimbus-fml. |
+| [vlc-ios](apps/vlc-ios) | VideoLAN's [VLC for iOS](https://github.com/videolan/vlc-ios) (MPL 2.0 and GPLv2) at a pinned master commit, unmodified and fetched into `upstream/` like Firefox. `prepare.sh` runs `pod install`; it builds the VLC-iOS-no-watch scheme of `VLC.xcworkspace`. A mixed Objective-C and Swift UIKit media player: VLCKit and VLCMediaLibraryKit as remote Swift packages with binary XCFrameworks, CocoaPods for cloud services (some from git), storyboards, xibs, asset catalogs, a WidgetKit extension and about 40 localizations. `make-media.sh` generates the test media (two test-pattern videos, four tagged sine-tone songs) with ffmpeg, so its 22 Simulator screens show a library. |
 
 Planned next: Flutter's Swift Package Manager integration.
 
@@ -105,9 +106,17 @@ the real iOS Simulator:
 ```
 
 Each screen launches the app, taps at `taps` (points, `at` seconds after
-launch) and takes a screenshot after `seconds`. `mask` leaves out extra
-X,Y,W,H rectangles in points, such as a clock or a remote image; the status
-bar and home indicator always are.
+launch) and takes a screenshot after `seconds`. `swipes`
+(`{"x": 200, "y": 700, "to": [200, 200], "at": 3}`) drag between two
+points, and `type` (`{"text": "Co", "at": 4}`) types into the focused
+field. `mask` leaves out extra X,Y,W,H rectangles in points, such as a
+clock or a remote image; the status bar and home indicator always are.
+
+Two keys at the top of `screens.json` set up the app's data: `"fresh": true`
+starts each screen from a new install (pomme: a new, empty data container),
+and `"documents": "make-media.sh"` runs that script, from the app's folder,
+with the app's `Documents` folder before each launch (a screen with
+`"documents": false` skips it).
 
 On a Mac with Xcode, `scripts/capture-simulator.sh apps/<name>` takes the
 references on a fresh iPhone 17 Pro in light mode, with the status bar fixed
