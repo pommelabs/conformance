@@ -26,6 +26,8 @@ import json, sys
 r = [r for r in json.load(sys.stdin)['runtimes'] if r['platform'] == 'iOS' and r['isAvailable']]
 print(r[-1]['identifier'])")}
 out=$(mktemp -d)
+# CocoaPods fails with a Ruby encoding error without a UTF-8 locale.
+export LANG=${LANG:-en_US.UTF-8} LC_ALL=${LC_ALL:-en_US.UTF-8}
 refs="$app_dir/reference/simulator"
 mkdir -p "$refs"
 
@@ -33,15 +35,19 @@ mkdir -p "$refs"
 CHECK_APP_PREPARE_ONLY=1 "$scripts_dir/check-app.sh" "$app_dir" "$out"
 cd "$app_dir"
 container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
+# Flutter builds release and profile modes for devices only, so Flutter apps
+# are captured from a debug build (which shows Flutter's debug banner).
+configuration=Release
+[ "$(json 'd.get("kind", "")')" != flutter ] || configuration=Debug
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
-xcodebuild $container -scheme "$scheme" -configuration Release \
+xcodebuild $container -scheme "$scheme" -configuration "$configuration" \
   -sdk iphonesimulator -destination "generic/platform=iOS Simulator" \
   -derivedDataPath "$out/dd" CODE_SIGNING_ALLOWED=NO build
 app=$(find "$out/dd/Build/Products" -maxdepth 2 -name '*.app' -path '*iphonesimulator*' | head -n 1)
 [ -n "$app" ] || { echo "FAIL: the Simulator build wrote no .app" >&2; exit 1; }
 
 udid=$(xcrun simctl create "pomme-reference" "$device_type" "$runtime")
-trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid"' EXIT
+trap 'xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true; xcrun simctl delete "$udid"; rm -rf "$out"' EXIT
 xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b >/dev/null
 xcrun simctl ui "$udid" appearance light
