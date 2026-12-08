@@ -1,0 +1,28 @@
+{
+  "name": "vlc-ios",
+  "description": "VideoLAN's VLC for iOS (github.com/videolan/vlc-ios, MPL 2.0 and GPLv2) at a pinned commit of its master branch, unmodified and not copied here: check-app.sh fetches the commit into upstream/ and runs prepare.sh, which runs pod install. Builds the VLC-iOS-no-watch scheme from VLC.xcworkspace: a mixed Objective-C and Swift UIKit media player with a media library (VLCMediaLibraryKit), playback through VLCKit (a remote Swift package with binary XCFrameworks), CocoaPods for the cloud services (Google Drive, Dropbox, OneDrive, Box, some from git), storyboards and xibs, asset catalogs, a WidgetKit extension and about 40 localizations. make-media.sh writes the test media the screens show into the app's Documents.",
+  "kind": "upstream",
+  "upstream": {
+    "git": "https://github.com/videolan/vlc-ios",
+    "rev": "254b7bf4cb4c7ecbfbcc34a981abba84572a944b"
+  },
+  "prepare": "prepare.sh",
+  "workspace": "upstream/VLC.xcworkspace",
+  "scheme": "VLC-iOS-no-watch",
+  "configuration": "Debug",
+  "requires": [
+    "swift-build",
+    "pod",
+    "ffmpeg"
+  ],
+  "expect": {
+    "bundle_identifier": "com.example.vlc-ios",
+    "executable": "VLC-iOS-no-watch",
+    "files": [
+      "VLC-iOS-no-watch",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
