@@ -1,0 +1,32 @@
+{
+  "name": "tdesign-flutter",
+  "description": "TDesign Flutter's example app (github.com/Tencent/tdesign-flutter, tdesign-component/example, MIT) at its 1.1.1 release: a kitchen sink with a page for each TDesign component (buttons, cells, dialogs, pickers, calendars, tabs, swipers, uploads and so on), light and dark themes and English and Chinese text. Unchanged apart from tdesign_flutter 1.1.1 from pub.dev in place of the repository's path dependency, its css2token helper package copied into packages/, the integration_test dev dependency dropped with the tests, and the iOS runner replaced with Flutter 3.50.1's (a Swift app and scene delegate, which iOS 27 needs; Swift Package Manager integration off). The first Flutter app with plugins: image_picker_ios (Objective-C), shared_preferences_foundation and url_launcher_ios (Swift), installed with CocoaPods as dynamic frameworks.",
+  "kind": "flutter",
+  "flutter": ".",
+  "flutter_version": "3.50.1",
+  "workspace": "ios/Runner.xcworkspace",
+  "scheme": "Runner",
+  "requires": [
+    "flutter",
+    "swift-build",
+    "cocoapods"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.tdesignFlutter",
+    "executable": "Runner",
+    "files": [
+      "Runner",
+      "Info.plist",
+      "PkgInfo",
+      "Base.lproj/Main.storyboardc/Info.plist",
+      "Base.lproj/LaunchScreen.storyboardc/Info.plist",
+      "Frameworks/Flutter.framework/Flutter",
+      "Frameworks/App.framework/App",
+      "Frameworks/App.framework/flutter_assets/AssetManifest.bin",
+      "Frameworks/image_picker_ios.framework/image_picker_ios",
+      "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation",
+      "Frameworks/url_launcher_ios.framework/url_launcher_ios",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
