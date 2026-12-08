@@ -1,0 +1,17 @@
+{
+  "name": "hello-bench",
+  "description": "A benchmark for drawing speed in Objective-C UIKit: a 200-row UITableView of rounded, shadowed cards with CAGradientLayer avatars and wrapping labels, under a UIBlurEffect header whose progress bar a CADisplayLink moves every frame.",
+  "kind": "objc",
+  "project": "HelloBench.xcodeproj",
+  "scheme": "HelloBench",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloBench",
+    "executable": "HelloBench",
+    "files": [
+      "HelloBench",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
