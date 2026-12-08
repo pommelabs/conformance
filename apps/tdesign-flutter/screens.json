@@ -1,0 +1,5 @@
+{
+  "screens": [
+    {"name": "home", "seconds": 4}
+  ]
+}
