@@ -122,6 +122,11 @@ if [ -n "$flutter_app" ]; then
   # Writes ios/Flutter/Generated.xcconfig (FLUTTER_ROOT and so on) and
   # GeneratedPluginRegistrant, which aren't committed.
   (cd "$flutter_app" && flutter pub get)
+  # Apps with plugins: CocoaPods installs them from the .symlinks that
+  # `flutter pub get` writes, so it runs after it.
+  if [ -f "$flutter_app/ios/Podfile" ]; then
+    (cd "$flutter_app/ios" && pod install)
+  fi
   if [ "$(uname -s)" != Darwin ]; then
     # Release builds compile Dart with gen_snapshot, which Flutter ships
     # for macOS only. banane's scripts/flutter-gen-snapshot.sh builds one.
