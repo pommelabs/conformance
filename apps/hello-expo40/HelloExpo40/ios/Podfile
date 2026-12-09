@@ -1,0 +1,39 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/react-native-unimodules/cocoapods.rb'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+platform :ios, '10.0'
+
+target 'HelloExpo40' do
+  # expo-location needs CoreLocation's location manager, which cerise
+  # doesn't have yet; it is the one unimodule left out.
+  use_unimodules!(exclude: ['expo-location'])
+  config = use_native_modules!
+
+  use_react_native!(:path => config["reactNativePath"])
+
+  # Today's compilers are stricter than Xcode 12's, which React Native 0.63
+  # was released with. Yoga builds with -Werror, and newer clang warns about
+  # its literal operators (`operator"" _pt`, a space before the suffix) and
+  # a bitwise `|` between booleans in Yoga.cpp.
+  post_install do |installer|
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'Yoga'
+      target.build_configurations.each do |config|
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = '$(inherited) -Wno-deprecated-literal-operator -Wno-error=bitwise-instead-of-logical'
+      end
+    end
+  end
+
+  # Uncomment the code below to enable Flipper.
+  #
+  # You should not install Flipper in CI environments when creating release
+  # builds, this will lead to significantly slower build times.
+  #
+  # Note that if you have use_frameworks! enabled, Flipper will not work.
+  #
+  #  use_flipper!
+  #  post_install do |installer|
+  #    flipper_post_install(installer)
+  #  end
+end

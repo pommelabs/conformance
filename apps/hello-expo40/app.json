@@ -1,0 +1,41 @@
+{
+  "name": "hello-expo40",
+  "description": "Expo SDK 40's bare-minimum template app (React Native 0.63.5, react-native-unimodules), the last Expo SDK that supports iOS 10: its modules' podspecs need iOS 10.0, and SDK 41's need 11.0. The ios/ project is committed, as bare apps did before `expo prebuild`; check-app.sh runs `npm ci` and `pod install`. Changes from the template: iOS 10 throughout, a scene delegate for iOS 13 and later (iOS 27 requires one; before iOS 13 the app delegate makes the window), expo-updates turned off, Metro run with OpenSSL's legacy provider (Node 17+), two Yoga warnings that today's clang raises kept from failing its -Werror build, and expo-location left out of autolinking (cerise has no CoreLocation location manager yet). Exercises an Objective-C and C++ CocoaPods build from source (React Native's pods, Folly, glog, DoubleConversion, Yoga and about 30 unimodules), glog's configure step at `pod install`, which links a test program for armv7 with `xcrun cc` (so needs Apple's ld64 even for arm64), JavaScriptCore's C API instead of Hermes, and React Native's and expo-updates' bundle phases. The `ios10-armv7` variant builds a universal armv7 and arm64 app for iOS 10.",
+  "kind": "expo",
+  "npm": "HelloExpo40",
+  "pods": "HelloExpo40/ios",
+  "workspace": "HelloExpo40/ios/HelloExpo40.xcworkspace",
+  "scheme": "HelloExpo40",
+  "requires": [
+    "swift-build",
+    "node",
+    "cocoapods",
+    "ld64"
+  ],
+  "variants": [
+    {
+      "name": "ios10-armv7",
+      "archs": [
+        "armv7",
+        "arm64"
+      ],
+      "deployment_target": "10.0"
+    }
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloExpo40",
+    "executable": "HelloExpo40",
+    "deployment_target": "10.0",
+    "files": [
+      "HelloExpo40",
+      "Info.plist",
+      "PkgInfo",
+      "main.jsbundle",
+      "app.manifest",
+      "app.config",
+      "Expo.plist",
+      "SplashScreen.storyboardc/Info.plist",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
