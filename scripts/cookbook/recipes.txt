@@ -90,6 +90,7 @@ cookbook-c13-13-xml-browser|C13-Networking/13-XML Browser
 cookbook-c13-14-web-browser|C13-Networking/14-Web Browser
 cookbook-c13-15-ftp-helper|C13-Networking/15-FTP Helper
 cookbook-c13-zz-unique-ids|C13-Networking/ZZ-Unique IDs
+cookbook-c15-01-play-audio|C15-Media/01-Play Audio
 cookbook-c15-02-audio-loop|C15-Media/02-Audio Loop
 cookbook-c15-03-audio-interruptions|C15-Media/03-Audio Interruptions
 cookbook-c15-04-playing-audio-during-locks|C15-Media/04-Playing Audio During Locks
@@ -101,6 +102,7 @@ cookbook-c15-08-recordingvideo|C15-Media/08-RecordingVideo
 cookbook-c15-09-editing-video|C15-Media/09-Editing Video
 cookbook-c15-10-media-picker|C15-Media/10-Media Picker
 cookbook-c15-11-media-query|C15-Media/11-Media Query
+cookbook-c15-12-pick-and-play|C15-Media/12-Pick and Play
 cookbook-c15-13-clear-bgcolor|C15-Media/13-Clear BGColor
 cookbook-c21-00-basic-accessibility|C21-Grab Bag/00-Basic Accessibility
 cookbook-c21-01-settings|C21-Grab Bag/01-Settings

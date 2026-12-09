@@ -20,7 +20,10 @@ today's SDK for iOS 27 needs:
 - the project builds against the current SDK (SDKROOT iphoneos, not
   iphoneos2.0) for the standard architectures, without Erica's signing
   identity, and gets a shared scheme;
-- the bundle identifier is dev.pommelabs.conformance.<app name>.
+- the bundle identifier is dev.pommelabs.conformance.<app name>;
+- recipes in SILENCED have their music (commercial recordings from the 1920s
+  and 30s, not all of them in the public domain) replaced by a second of
+  silence under the same names, so the app still bundles and finds them.
 
 The recipe's code is left alone: it is written for iPhone OS 3, with
 manual retain and release.
@@ -55,6 +58,17 @@ for root, dirs, files in os.walk(src):
         out = os.path.normpath(os.path.join(dest, rel, f))
         os.makedirs(os.path.dirname(out), exist_ok=True)
         shutil.copyfile(os.path.join(root, f), out)
+
+SILENCED = {"C15-Media/01-Play Audio"}
+if recipe in SILENCED:
+    # 38 MPEG-1 Layer III frames (128 kbit/s, 44.1 kHz, mono) with all-zero
+    # side information and main data: about a second of silence.
+    frame = bytes([0xFF, 0xFB, 0x90, 0xC4]) + bytes(417 - 4)
+    for root, _, files in os.walk(dest):
+        for f in files:
+            if f.endswith(".mp3"):
+                with open(os.path.join(root, f), "wb") as out:
+                    out.write(frame * 38)
 
 projects = [d for d in os.listdir(dest) if d.endswith(".xcodeproj")]
 assert len(projects) == 1, projects
