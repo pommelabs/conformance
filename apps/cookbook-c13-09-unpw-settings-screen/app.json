@@ -5,6 +5,7 @@
   "xcode": "3.1",
   "project": "HelloWorld.xcodeproj",
   "scheme": "HelloWorld",
+  "simulator": false,
   "variants": [
     {
       "name": "ios3-armv6-armv7",
