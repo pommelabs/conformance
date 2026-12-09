@@ -1,5 +1,6 @@
 # Recipes scripts/import-cookbook.py imports, from github.com/erica/iphone-3.0-cookbook-
 # at b8ca8905d17015839a0917e1dcd407d055890236: app name|recipe folder
+cookbook-c02-01-helloworld|C02-Xcode/01 - HelloWorld
 cookbook-c02-03-leak|C02-Xcode/03 - Leak
 cookbook-c02-04-cache|C02-Xcode/04 - Cache
 cookbook-c03-02-class-methods|C03-Objective-C/02 - Class Methods
@@ -10,6 +11,11 @@ cookbook-c03-06-protocols|C03-Objective-C/06 - Protocols
 cookbook-c03-07-foundation|C03-Objective-C/07 - Foundation
 cookbook-c03-08-invocation-forwarding|C03-Objective-C/08 - Invocation Forwarding
 cookbook-c04-01-autosize|C04-Building Interfaces/01-Autosize
+cookbook-c04-01b-autosize-converter-skeleton|C04-Building Interfaces/01b-Autosize Converter Skeleton
+cookbook-c04-02-placement|C04-Building Interfaces/02-Placement
+cookbook-c04-02b-autoplacement|C04-Building Interfaces/02b-Autoplacement
+cookbook-c04-03-switching-views|C04-Building Interfaces/03-Switching Views
+cookbook-c04-walkthrough1-ib-converter|C04-Building Interfaces/Walkthrough1-IB Converter
 cookbook-c04-walkthrough3-hybrid1|C04-Building Interfaces/Walkthrough3-Hybrid1
 cookbook-c04-walkthrough4-hybrid2|C04-Building Interfaces/Walkthrough4-Hybrid2
 cookbook-c05-01-two-item-menu|C05-ViewControllers/01-Two Item Menu
@@ -18,8 +24,10 @@ cookbook-c05-01c-prompt|C05-ViewControllers/01c-Prompt
 cookbook-c05-02-segmentmenu|C05-ViewControllers/02-SegmentMenu
 cookbook-c05-03-pushing-vcs|C05-ViewControllers/03-Pushing VCs
 cookbook-c05-04-skipping-pushes|C05-ViewControllers/04-Skipping Pushes
+cookbook-c05-05-custom-modal-info|C05-ViewControllers/05-Custom Modal Info
 cookbook-c05-06-tab-bars|C05-ViewControllers/06-Tab Bars
 cookbook-c05-07-persistent-tab-bars|C05-ViewControllers/07-Persistent Tab Bars
+cookbook-c05-08-ib-tab-bar|C05-ViewControllers/08-IB Tab Bar
 cookbook-c06-01-navhierarchy|C06-Views/01-NavHierarchy
 cookbook-c06-02-exhaustive-subviews|C06-Views/02-Exhaustive Subviews
 cookbook-c06-03-typed-tag-retrieval|C06-Views/03-Typed Tag Retrieval
@@ -81,6 +89,8 @@ cookbook-c09-07-text-field-keyboard|C09-Controls/07-Text Field Keyboard
 cookbook-c09-08-dismissing-textview-keyboard|C09-Controls/08-Dismissing TextView Keyboard
 cookbook-c09-09-undo-support|C09-Controls/09-Undo Support
 cookbook-c09-10-filtered-text-field-entry|C09-Controls/10-Filtered Text Field Entry
+cookbook-c09-11-page-control|C09-Controls/11-Page Control
+cookbook-c09-11x-infinite-scrolling|C09-Controls/11X-Infinite Scrolling
 cookbook-c09-13-toolbars|C09-Controls/13-Toolbars
 cookbook-c09-14-smart-labels|C09-Controls/14-Smart Labels
 cookbook-c10-00-basic-alert|C10-Alerts/00-Basic Alert
