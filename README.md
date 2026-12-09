@@ -68,6 +68,11 @@ apps/<name>/
   "variants" in app.json
                         other ways to build the app: a name, an iOS deployment
                         target and architectures (see below)
+  "simulator": false in app.json
+                        the app doesn't build for the Simulator (five cookbook
+                        recipes use Apple's KeychainItemWrapper, which stops a
+                        Simulator build with #error), so banane's CI doesn't
+                        build it for the Simulator and it has no screens.json
   screens.json          screens to compare with the iOS Simulator (see below)
   reference/simulator/  the Simulator's screenshot of each screen
   prepare.sh            Apps built from another repository ("upstream" in app.json:
