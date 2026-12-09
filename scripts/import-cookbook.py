@@ -15,8 +15,9 @@ today's SDK for iOS 27 needs:
 
 - CookbookSceneDelegate.m is added: apps built with the iOS 27 SDK must
   adopt scenes, so on iOS 13 and later it moves the window the recipe's app
-  delegate made into the window scene. Info.plist names it in a scene
-  manifest. Before iOS 13 UIKit never loads it;
+  delegate made into the window scene (its +load records each window shown
+  before the scene exists, which iOS 27 leaves out of UIApplication.windows).
+  Info.plist names it in a scene manifest. Before iOS 13 UIKit never loads it;
 - the project builds against the current SDK (SDKROOT iphoneos, not
   iphoneos2.0) for the standard architectures, without Erica's signing
   identity, and gets a shared scheme;
