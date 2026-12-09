@@ -23,6 +23,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-rn](apps/hello-rn) | The React Native 0.88.1 template app on Swift Package Manager (no CocoaPods): npm, codegen and autolinking packages, the Hermes bundle phase and React Native's prebuilt React, ReactNativeDependencies and hermesvm frameworks. `node_modules` and `ios/build` aren't committed; `check-app.sh` recreates them. |
 | [hello-rn-query](apps/hello-rn-query) | hello-rn plus networking: [TanStack Query](https://tanstack.com/query) fetches quotes from [dummyjson.com](https://dummyjson.com) (free, no key) with `fetch`, which goes through NSURLSession. The server waits 1.5 s while a timer counts, to show network I/O doesn't block the JavaScript thread. Needs network access at run time. |
 | [hello-expo](apps/hello-expo) | A minimal Expo SDK 58 app with Expo Router: two screens in a native stack. `ios/` isn't committed; `check-app.sh` runs `npm ci`, `expo prebuild` and `pod install`. Exercises Expo's prebuild and autolinking, CocoaPods with React Native's and Expo's prebuilt xcframeworks, expo-modules-core's build phases (a nested `xcodebuild` of the ExpoModulesJSI Swift package), Expo's Swift macros, and react-native-screens, reanimated and gesture-handler. Off macOS, `check-app.sh` points `HERMES_CLI_PATH` at the host's hermesc and preloads `scripts/expo-scan-modules-off-macos.cjs`, so expo-modules-autolinking runs its @ExpoModule scan with expo-modules-macros' Linux or Windows scanner. |
+| [hello-expo40](apps/hello-expo40) | Expo SDK 40's bare template (React Native 0.63), the last Expo SDK that supports iOS 10, built for iOS 10 with Node 14. The ios/ project is committed; `check-app.sh` runs `npm ci` and `pod install`. Exercises a CocoaPods build of React Native's and Expo's Objective-C and C++ from source (Folly, glog, Yoga, about 30 unimodules), glog's configure step (which links an armv7 test program, so it needs Apple's ld64) and JavaScriptCore instead of Hermes. Its `ios10-armv7` variant builds a universal armv7 and arm64 app. |
 | [hello-expo-list](apps/hello-expo-list) | A blank Expo SDK 58 app (no router) with a `FlatList` of 31 rows, each an image beside two lines of text. 30 rows cycle through six bundled PNGs, which Metro copies into the app's `assets/` folder and React Native's image loader decodes with UIImage; the first row loads a PNG from [dummyjson.com](https://dummyjson.com) through NSURLSession. Exercises React Native's `Image`, scrolling and row recycling on top of the hello-expo build path. The remote row needs network access at run time. |
 | [hello-uniwind](apps/hello-uniwind) | hello-expo-list's build styled entirely with [Uniwind](https://uniwind.dev) 1.14 (Tailwind CSS 4 for React Native), across three tabbed pages: layout, spacing, typography, colours, borders, radii, shadows, opacity, transforms and linear gradients; light, dark and a custom `ocean` theme switched with `Uniwind.setTheme`, CSS variables, `ScopedTheme`, `ScopedVariables` and `light-dark()`; a custom breakpoint and platform, `active:`, `focus:`, `disabled:`, `data-[...]:` and `rtl:` variants; `@utility` with `hairlineWidth()`, `fontScale()` and `pixelRatio()`; `withUniwind` and `useResolveClassNames`. Uniwind's Metro plugin compiles `global.css` when the JS is bundled, so the native build is hello-expo-list's. |
 | [rn-primitives-nativewind](apps/rn-primitives-nativewind) | [rn-primitives](https://github.com/roninoss/rn-primitives)' `expo-nativewind` example app (MIT), as upstream apart from published npm versions in place of its monorepo's workspace packages and a move from its Expo SDK 55 to SDK 58 (React Native 0.88.1), which iOS 27's scene life cycle needs: Expo Router and a screen for each rn-primitives component (accordion, alert dialog, context and dropdown menus, menubar, popover, select, slider, switch, tabs, toggles, tooltip and more), styled with [NativeWind](https://www.nativewind.dev) 4 (Tailwind CSS 3) and CSS variables, with a light and dark theme kept in AsyncStorage. Exercises react-native-reanimated 4 with react-native-worklets, react-native-svg (lucide icons) and portals over the native stack. Built like hello-expo. |
@@ -52,6 +53,20 @@ apps/<name>/
                         `expo prebuild --platform ios` and `pod install` first
   project.godot         Godot apps ("godot" in app.json): check-app.sh runs Godot's
                         iOS export, which writes ios/, first
+  "npm" in app.json     apps with a package.json and no React Native or Expo step
+                        of their own (React Native 0.63, Expo SDK 40 bare apps):
+                        check-app.sh runs `npm ci` there first; "pods" may name
+                        the folder holding the Podfile
+  "node_version" in app.json
+                        the Node major version an app's own tools need, when
+                        today's Node breaks them (Expo SDK 40's Metro needs
+                        Node 16 or earlier): check-app.sh fetches npm's `node`
+                        package of that version and puts it first on PATH after
+                        `npm ci`. Pin an app's tools rather than patch the app
+                        around a newer one
+  "variants" in app.json
+                        other ways to build the app: a name, an iOS deployment
+                        target and architectures (see below)
   screens.json          screens to compare with the iOS Simulator (see below)
   reference/simulator/  the Simulator's screenshot of each screen
   prepare.sh            Apps built from another repository ("upstream" in app.json:
@@ -82,6 +97,25 @@ expectations are checked against the real thing.
   Xcode. Apps under a copyleft licence, such as Firefox's MPL, are fetched
   from upstream at a pinned commit instead of copied in.
 - Never add Apple SDK files, or anything generated from them, to this repo.
+
+## Variants
+
+By default an app is built with its project's own settings and must come out
+as a single arm64 executable. An app that should also build for older iPhones
+lists variants in `app.json`:
+
+```json
+"variants": [
+  {"name": "ios10-armv7", "archs": ["armv7", "arm64"], "deployment_target": "10.0"}
+]
+```
+
+`CHECK_APP_VARIANT=ios10-armv7 scripts/check-app.sh apps/hello-expo40` builds
+with `ARCHS`, `ONLY_ACTIVE_ARCH=NO` and `IPHONEOS_DEPLOYMENT_TARGET` set from
+the variant, then checks the executable has exactly those slices, each with
+that minimum iOS. `expect.deployment_target` checks the default build's
+minimum iOS the same way. armv6 and armv7 need Apple's ld64 (banane's
+`scripts/build-ld64.sh`).
 
 ## Reference outputs
 

@@ -7,6 +7,11 @@
 #
 # With CHECK_APP_PREPARE_ONLY=1 it stops after the steps that generate the
 # project (npm ci, pod install, expo prebuild and so on), before building.
+#
+# With CHECK_APP_VARIANT=<name> it builds one of the app's "variants" from
+# app.json instead of the project's own settings: an iOS deployment target
+# and set of architectures, such as iOS 10 for armv7 and arm64. The built
+# executable must have exactly those slices, each with that minimum iOS.
 set -eu
 app_dir=$(cd "$1" && pwd)
 scripts_dir=$(cd "$(dirname "$0")" && pwd)
@@ -19,7 +24,17 @@ out=$(cd "$out" && pwd)
 json() { python3 -c "import json,sys; d=json.load(open(sys.argv[2])); print(eval(sys.argv[1]))" "$1" "$app_dir/app.json"; }
 # Either a project or (for CocoaPods apps) a workspace.
 container=$(json '"-workspace " + d["workspace"] if "workspace" in d else "-project " + d["project"]')
+# CocoaPods apps: true (the Podfile is in the app's folder) or the folder
+# holding it, relative to the app.
 pods=$(json 'd.get("pods", False)')
+# Apps with a package.json that isn't React Native's or Expo's own step
+# (React Native 0.63 and Expo SDK 40 bare apps): the folder holding it.
+npm_app=$(json 'd.get("npm", "")')
+# The Node major version the app's own tools need, when today's Node breaks
+# them (Metro 0.59 hashes with MD4, which Node 17 and later lack): npm's
+# `node` package of that version runs the app's tools (pod install's
+# autolinking, the bundle phase). npm itself stays the one on PATH.
+node_version=$(json 'd.get("node_version", "")')
 # React Native apps: the directory holding package.json, relative to the app.
 react_native=$(json 'd.get("react_native", "")')
 # Flutter apps: the directory holding pubspec.yaml, relative to the app.
@@ -37,6 +52,16 @@ scheme=$(json 'd["scheme"]')
 configuration=$(json 'd.get("configuration", "Release")')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 executable=$(json 'd["expect"]["executable"]')
+variant=${CHECK_APP_VARIANT:-}
+if [ -n "$variant" ]; then
+  pick='[x for x in d.get("variants", []) if x["name"] == "'"$variant"'"]'
+  [ "$(json "len($pick)")" = 1 ] || { echo "FAIL: $(basename "$app_dir") has no variant $variant" >&2; exit 1; }
+  archs=$(json "' '.join($pick[0]['archs'])")
+  deployment_target=$(json "$pick[0]['deployment_target']")
+else
+  archs=arm64
+  deployment_target=$(json 'd["expect"].get("deployment_target", "")')
+fi
 
 cat > "$out/ExportOptions.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -71,9 +96,23 @@ if [ -n "$prepare" ]; then
   [ -z "$upstream_git" ] || prepare_dir=upstream
   (cd "$prepare_dir" && sh "$app_dir/$prepare")
 fi
-if [ "$pods" = True ]; then
-  pod install
+if [ -n "$npm_app" ]; then
+  # Old React Native's peer ranges don't all agree; npm 7+ rejects them.
+  (cd "$npm_app" && npm ci --legacy-peer-deps)
 fi
+if [ -n "$node_version" ]; then
+  node_dir="${XDG_CACHE_HOME:-$HOME/.cache}/conformance/node-$node_version"
+  if [ ! -x "$node_dir/node_modules/.bin/node" ] && [ ! -f "$node_dir/node_modules/.bin/node.cmd" ]; then
+    npm install --silent --no-save --prefix "$node_dir" "node@$node_version"
+  fi
+  PATH="$node_dir/node_modules/.bin:$PATH"
+  echo "Node $(node --version) for $(basename "$app_dir")"
+fi
+case "$pods" in
+  False) ;;
+  True) pod install ;;
+  *) (cd "$pods" && pod install) ;;
+esac
 if [ -n "$react_native" ]; then
   # node_modules and ios/build (React Native's prebuilt xcframeworks, codegen
   # and autolinking packages) are not committed; recreate them.
@@ -151,11 +190,15 @@ if [ -n "$godot_app" ]; then
 fi
 # capture-simulator.sh builds for the Simulator itself, after these steps.
 [ "${CHECK_APP_PREPARE_ONLY:-}" = 1 ] && exit 0
+set --
+if [ -n "$variant" ]; then
+  set -- ARCHS="$archs" ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET="$deployment_target"
+fi
 # shellcheck disable=SC2086 # $container is "-project X" or "-workspace X"
 xcodebuild $container -scheme "$scheme" -configuration "$configuration" \
   -sdk iphoneos -destination generic/platform=iOS \
   -archivePath "$out/$scheme.xcarchive" \
-  CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO "$@" \
   archive
 xcodebuild -exportArchive -archivePath "$out/$scheme.xcarchive" \
   -exportPath "$out/export" -exportOptionsPlist "$out/ExportOptions.plist"
@@ -173,32 +216,53 @@ got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb'
 python3 -c "import plistlib,sys; sys.exit('UIApplicationSceneManifest' not in plistlib.load(open(sys.argv[1],'rb')))" "$appdir/Info.plist" ||
   { echo "FAIL: Info.plist has no UIApplicationSceneManifest" >&2; exit 1; }
 min_sdk=$(json 'd["expect"].get("min_sdk", "27.0")')
-python3 - "$appdir/$executable" "$min_sdk" <<'PY'
+python3 - "$appdir/$executable" "$min_sdk" "$archs" "$deployment_target" <<'PY'
 import struct, sys
 data = open(sys.argv[1], 'rb').read()
 min_sdk = tuple(int(x) for x in sys.argv[2].split('.'))
+want_archs = sys.argv[3].split()
+want_min = tuple(int(x) for x in sys.argv[4].split('.')) if sys.argv[4] else None
 def ver(v): return (v >> 16, (v >> 8) & 0xff)
-magic, cputype = struct.unpack_from('<II', data, 0)
-assert magic == 0xfeedfacf, 'not a 64-bit Mach-O'
-assert cputype == 0x0100000c, 'not arm64'
-ncmds = struct.unpack_from('<I', data, 16)[0]
-off, cmds, rpaths = 32, set(), []
-for _ in range(ncmds):
-    cmd, size = struct.unpack_from('<II', data, off)
-    cmds.add(cmd)
-    if cmd == 0x32:  # LC_BUILD_VERSION
-        platform, minos, sdk = struct.unpack_from('<III', data, off + 8)
-        assert platform == 2, f'platform {platform}, expected iOS (2)'
-        # Frameworks change behaviour based on the SDK an app was built against.
-        assert ver(sdk) >= min_sdk, f'built against SDK {ver(sdk)}, expected {min_sdk} or later'
-        assert ver(sdk) >= ver(minos), 'SDK older than the deployment target'
-    if cmd == 0x8000001c:  # LC_RPATH
-        name_off = struct.unpack_from('<I', data, off + 8)[0]
-        rpaths.append(data[off + name_off:off + size].split(b'\0')[0])
-    off += size
-assert 0x1d in cmds, 'no code signature'
-assert 0x32 in cmds, 'no LC_BUILD_VERSION'
-# Newer dyld refuses to launch binaries with a duplicate LC_RPATH.
-assert len(rpaths) == len(set(rpaths)), f'duplicate LC_RPATH: {rpaths}'
+CPU = {(12, 9): 'armv7', (12, 6): 'armv6', (0x0100000c, 0): 'arm64'}
+# A universal binary (several architectures) or a single slice.
+if struct.unpack_from('>I', data, 0)[0] == 0xcafebabe:
+    n = struct.unpack_from('>I', data, 4)[0]
+    slices = []
+    for i in range(n):
+        _, _, off, size, _ = struct.unpack_from('>5I', data, 8 + 20 * i)
+        slices.append(data[off:off + size])
+else:
+    slices = [data]
+have = []
+for macho in slices:
+    magic, cputype, subtype = struct.unpack_from('<III', macho, 0)
+    assert magic in (0xfeedface, 0xfeedfacf), 'not a Mach-O'
+    arch = CPU.get((cputype, subtype if cputype == 12 else 0), f'cpu {cputype:#x}/{subtype}')
+    have.append(arch)
+    ncmds = struct.unpack_from('<I', macho, 16)[0]
+    off = 32 if magic == 0xfeedfacf else 28
+    cmds, rpaths, minos = set(), [], None
+    for _ in range(ncmds):
+        cmd, size = struct.unpack_from('<II', macho, off)
+        cmds.add(cmd)
+        if cmd == 0x32:  # LC_BUILD_VERSION
+            platform, minos, sdk = struct.unpack_from('<III', macho, off + 8)
+            assert platform == 2, f'{arch}: platform {platform}, expected iOS (2)'
+        if cmd == 0x25:  # LC_VERSION_MIN_IPHONEOS, before iOS 12
+            minos, sdk = struct.unpack_from('<II', macho, off + 8)
+        if cmd == 0x8000001c:  # LC_RPATH
+            name_off = struct.unpack_from('<I', macho, off + 8)[0]
+            rpaths.append(macho[off + name_off:off + size].split(b'\0')[0])
+        off += size
+    assert minos is not None, f'{arch}: no LC_BUILD_VERSION or LC_VERSION_MIN_IPHONEOS'
+    # Frameworks change behaviour based on the SDK an app was built against.
+    assert ver(sdk) >= min_sdk, f'{arch}: built against SDK {ver(sdk)}, expected {min_sdk} or later'
+    assert ver(sdk) >= ver(minos), f'{arch}: SDK older than the deployment target'
+    if want_min:
+        assert ver(minos) == want_min, f'{arch}: minimum iOS {ver(minos)}, expected {want_min}'
+    assert 0x1d in cmds, f'{arch}: no code signature'
+    # Newer dyld refuses to launch binaries with a duplicate LC_RPATH.
+    assert len(rpaths) == len(set(rpaths)), f'{arch}: duplicate LC_RPATH: {rpaths}'
+assert have == want_archs, f'architectures {have}, expected {want_archs}'
 PY
-echo "PASS: $(basename "$app_dir") -> $ipa"
+echo "PASS: $(basename "$app_dir")${variant:+ ($variant)} -> $ipa"

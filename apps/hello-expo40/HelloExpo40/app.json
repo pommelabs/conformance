@@ -1,0 +1,13 @@
+{
+  "name": "HelloExpo40",
+  "displayName": "HelloExpo40",
+  "expo": {
+    "name": "HelloExpo40",
+    "slug": "hello-expo40",
+    "version": "1.0.0",
+    "sdkVersion": "40.0.0",
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}
