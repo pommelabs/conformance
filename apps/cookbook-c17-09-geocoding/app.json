@@ -1,0 +1,29 @@
+{
+  "name": "cookbook-c17-09-geocoding",
+  "description": "Recipe 17-09-Geocoding from Erica Sadun's iPhone 3.0 Developer's Cookbook (BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual retain and release, and Xcode 3 xibs. The ios3-armv6-armv7 variant builds it for the first iPhones.",
+  "kind": "objc",
+  "xcode": "3.1",
+  "project": "HelloWorld.xcodeproj",
+  "scheme": "HelloWorld",
+  "variants": [
+    {
+      "name": "ios3-armv6-armv7",
+      "archs": [
+        "armv6",
+        "armv7"
+      ],
+      "deployment_target": "3.1"
+    }
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.cookbook-c17-09-geocoding",
+    "executable": "HelloWorld",
+    "files": [
+      "HelloWorld",
+      "Info.plist",
+      "PkgInfo",
+      "TestBedViewController.nib",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

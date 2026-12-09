@@ -94,6 +94,7 @@ cookbook-c09-09-undo-support|C09-Controls/09-Undo Support
 cookbook-c09-10-filtered-text-field-entry|C09-Controls/10-Filtered Text Field Entry
 cookbook-c09-11-page-control|C09-Controls/11-Page Control
 cookbook-c09-11x-infinite-scrolling|C09-Controls/11X-Infinite Scrolling
+cookbook-c09-12-multipage-support|C09-Controls/12-MultiPage Support
 cookbook-c09-13-toolbars|C09-Controls/13-Toolbars
 cookbook-c09-14-smart-labels|C09-Controls/14-Smart Labels
 cookbook-c10-00-basic-alert|C10-Alerts/00-Basic Alert
@@ -198,6 +199,10 @@ cookbook-c16-01-pushclient|C16-Push/01-PushClient
 cookbook-c17-01-basic-core-location|C17-CoreLocation/01-Basic Core Location
 cookbook-c17-04-headings|C17-CoreLocation/04-Headings
 cookbook-c17-05-reverse-geocoding|C17-CoreLocation/05-Reverse Geocoding
+cookbook-c17-06-basic-map-view|C17-CoreLocation/06-Basic Map View
+cookbook-c17-07-user-location|C17-CoreLocation/07-User Location
+cookbook-c17-08-annotations|C17-CoreLocation/08-Annotations
+cookbook-c17-09-geocoding|C17-CoreLocation/09-Geocoding
 cookbook-c18-02-display-contact|C18-Address Book/02-Display Contact
 cookbook-c18-03-images|C18-Address Book/03-Images
 cookbook-c18-04-people-picker|C18-Address Book/04-People Picker
