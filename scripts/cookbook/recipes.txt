@@ -104,7 +104,15 @@ cookbook-c11-02-changing-bg|C11-Tables/02-Changing BG
 cookbook-c11-02b-changing-bg-via-offset|C11-Tables/02b-Changing BG via Offset
 cookbook-c11-03-adding-an-image-backsplash|C11-Tables/03-Adding an Image Backsplash
 cookbook-c11-04-cell-kinds|C11-Tables/04-Cell Kinds
+cookbook-c11-05-basic-ib-cell|C11-Tables/05-Basic IB Cell
+cookbook-c11-05b-basic-ib-cell-no-go|C11-Tables/05b-Basic IB Cell No Go
+cookbook-c11-05c-basic-ib-cell-no-go-2|C11-Tables/05c-Basic IB Cell No Go 2
+cookbook-c11-05d-basic-ib-cell-switches|C11-Tables/05d-Basic IB Cell Switches
 cookbook-c11-05e-custom-selection-bg|C11-Tables/05e-Custom Selection BG
+cookbook-c11-06-alternating-colors|C11-Tables/06-Alternating Colors
+cookbook-c11-07-subclassing-and-ib|C11-Tables/07-Subclassing and IB
+cookbook-c11-08a-wrong-switches|C11-Tables/08a-Wrong Switches
+cookbook-c11-08b-right-switches|C11-Tables/08b-Right Switches
 cookbook-c11-08c-reuse-visualizer|C11-Tables/08c-Reuse Visualizer
 cookbook-c11-09-checking-cells|C11-Tables/09-Checking Cells
 cookbook-c11-10-unselecting-cells|C11-Tables/10-Unselecting Cells
@@ -117,6 +125,7 @@ cookbook-c11-16-searching-tables|C11-Tables/16-Searching Tables
 cookbook-c11-17-adding-headers-and-an-index|C11-Tables/17-Adding Headers and an Index
 cookbook-c11-18-grouped-tables|C11-Tables/18-Grouped Tables
 cookbook-c11-19-headers-and-footers|C11-Tables/19-Headers and Footers
+cookbook-c11-20-complex-table|C11-Tables/20-Complex Table
 cookbook-c11-21-picker|C11-Tables/21-Picker
 cookbook-c11-22-view-picker|C11-Tables/22-View Picker
 cookbook-c11-23-date-picker|C11-Tables/23-Date Picker
