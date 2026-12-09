@@ -1,68 +1,114 @@
 # Recipes scripts/import-cookbook.py imports, from github.com/erica/iphone-3.0-cookbook-
 # at b8ca8905d17015839a0917e1dcd407d055890236: app name|recipe folder
+cookbook-c02-03-leak|C02-Xcode/03 - Leak
+cookbook-c02-04-cache|C02-Xcode/04 - Cache
+cookbook-c03-02-class-methods|C03-Objective-C/02 - Class Methods
+cookbook-c03-03-properties|C03-Objective-C/03 - Properties
+cookbook-c03-04-memory-mgt|C03-Objective-C/04 - Memory Mgt
 cookbook-c03-05-categories|C03-Objective-C/05 - Categories
 cookbook-c03-06-protocols|C03-Objective-C/06 - Protocols
 cookbook-c03-07-foundation|C03-Objective-C/07 - Foundation
 cookbook-c03-08-invocation-forwarding|C03-Objective-C/08 - Invocation Forwarding
+cookbook-c04-01-autosize|C04-Building Interfaces/01-Autosize
+cookbook-c04-walkthrough3-hybrid1|C04-Building Interfaces/Walkthrough3-Hybrid1
+cookbook-c04-walkthrough4-hybrid2|C04-Building Interfaces/Walkthrough4-Hybrid2
 cookbook-c05-01-two-item-menu|C05-ViewControllers/01-Two Item Menu
+cookbook-c05-01b-picture-menu|C05-ViewControllers/01b-Picture Menu
+cookbook-c05-01c-prompt|C05-ViewControllers/01c-Prompt
 cookbook-c05-02-segmentmenu|C05-ViewControllers/02-SegmentMenu
 cookbook-c05-03-pushing-vcs|C05-ViewControllers/03-Pushing VCs
 cookbook-c05-04-skipping-pushes|C05-ViewControllers/04-Skipping Pushes
 cookbook-c05-06-tab-bars|C05-ViewControllers/06-Tab Bars
 cookbook-c05-07-persistent-tab-bars|C05-ViewControllers/07-Persistent Tab Bars
 cookbook-c06-01-navhierarchy|C06-Views/01-NavHierarchy
+cookbook-c06-02-exhaustive-subviews|C06-Views/02-Exhaustive Subviews
 cookbook-c06-03-typed-tag-retrieval|C06-Views/03-Typed Tag Retrieval
+cookbook-c06-04-named-view-retrieval|C06-Views/04-Named View Retrieval
 cookbook-c06-05-frames|C06-Views/05-Frames
+cookbook-c06-06-random-location|C06-Views/06-Random Location
 cookbook-c06-07-transforms|C06-Views/07-Transforms
 cookbook-c06-08-fade-animation|C06-Views/08-Fade Animation
 cookbook-c06-09-swap-animation|C06-Views/09-Swap Animation
 cookbook-c06-10-flipping-views|C06-Views/10-Flipping Views
 cookbook-c06-11-ca-animations|C06-Views/11-CA Animations
 cookbook-c06-12-standard-ca|C06-Views/12-Standard CA
+cookbook-c06-13a-curling-views|C06-Views/13a-Curling Views
 cookbook-c06-13b-better-curls|C06-Views/13b-Better Curls
+cookbook-c06-14-illicit-animations|C06-Views/14-Illicit Animations
 cookbook-c06-15-modal-animations|C06-Views/15-Modal Animations
 cookbook-c06-16-image-view-animations|C06-Views/16-Image View Animations
 cookbook-c06-17-reflections|C06-Views/17-Reflections
 cookbook-c07-01-loadingimages|C07-Images/01-LoadingImages
+cookbook-c07-02-picking-images|C07-Images/02-Picking Images
+cookbook-c07-03-editing-images|C07-Images/03-Editing Images
+cookbook-c07-04-snapping-images|C07-Images/04-Snapping Images
+cookbook-c07-06-saving-to-documents|C07-Images/06-Saving to Documents
+cookbook-c07-07-sending-pictures-by-email|C07-Images/07-Sending Pictures By Email
 cookbook-c07-08-imagescroller|C07-Images/08-ImageScroller
 cookbook-c07-09-multiscroller|C07-Images/09-Multiscroller
+cookbook-c07-0xa-directcamera|C07-Images/0Xa-DirectCamera
+cookbook-c07-0xb-custom-overlay|C07-Images/0Xb-Custom Overlay
 cookbook-c07-10-creating-images|C07-Images/10-Creating Images
 cookbook-c07-11-image-thumbnails|C07-Images/11-Image Thumbnails
 cookbook-c07-12-bitmaps|C07-Images/12-Bitmaps
 cookbook-c07-13-masking-images|C07-Images/13-Masking Images
 cookbook-c08-01-direct-manipulation|C08-Gestures/01-Direct Manipulation
+cookbook-c08-02-bounded-movement|C08-Gestures/02-Bounded Movement
+cookbook-c08-03-testing-touches|C08-Gestures/03-Testing Touches
 cookbook-c08-04-testing-touches-with-alpha|C08-Gestures/04-Testing Touches With Alpha
+cookbook-c08-05-persistence|C08-Gestures/05-Persistence
 cookbook-c08-06-archiver|C08-Gestures/06-Archiver
+cookbook-c08-07-undo|C08-Gestures/07-Undo
 cookbook-c08-07b-undo-redo|C08-Gestures/07b-Undo-Redo
 cookbook-c08-08-shake-to-edit|C08-Gestures/08-Shake To Edit
 cookbook-c08-09-paint|C08-Gestures/09-Paint
+cookbook-c08-10-lines|C08-Gestures/10-Lines
 cookbook-c08-11-circles|C08-Gestures/11-Circles
+cookbook-c08-12-basic-multitouch|C08-Gestures/12-Basic Multitouch
+cookbook-c08-13-touch-checks|C08-Gestures/13-Touch Checks
 cookbook-c08-14-resize-and-rotate|C08-Gestures/14-Resize And Rotate
 cookbook-c09-00-ib-button-types|C09-Controls/00-IB Button Types
+cookbook-c09-01a-toggle-button|C09-Controls/01a-Toggle Button
 cookbook-c09-01b-multiline-button|C09-Controls/01b-Multiline Button
 cookbook-c09-01c-animated-button|C09-Controls/01c-Animated Button
+cookbook-c09-02-flipping-button|C09-Controls/02-Flipping Button
+cookbook-c09-03-switch-button-animation|C09-Controls/03-Switch Button Animation
 cookbook-c09-03a-simple-switch|C09-Controls/03a-Simple Switch
 cookbook-c09-04-customthumb|C09-Controls/04-CustomThumb
 cookbook-c09-05-twotap-segments|C09-Controls/05-Twotap Segments
 cookbook-c09-06-touchwheel|C09-Controls/06-Touchwheel
 cookbook-c09-07-text-field-keyboard|C09-Controls/07-Text Field Keyboard
+cookbook-c09-08-dismissing-textview-keyboard|C09-Controls/08-Dismissing TextView Keyboard
 cookbook-c09-09-undo-support|C09-Controls/09-Undo Support
+cookbook-c09-10-filtered-text-field-entry|C09-Controls/10-Filtered Text Field Entry
 cookbook-c09-13-toolbars|C09-Controls/13-Toolbars
 cookbook-c09-14-smart-labels|C09-Controls/14-Smart Labels
 cookbook-c10-00-basic-alert|C10-Alerts/00-Basic Alert
+cookbook-c10-01-no-button-alert|C10-Alerts/01-No Button Alert
 cookbook-c10-02-modal-alert|C10-Alerts/02-Modal Alert
 cookbook-c10-03-soliciting-text|C10-Alerts/03-Soliciting Text
+cookbook-c10-04-variadic-arguments|C10-Alerts/04-Variadic Arguments
 cookbook-c10-05-basic-menu|C10-Alerts/05-Basic Menu
+cookbook-c10-05b-scrolling-menu|C10-Alerts/05b-Scrolling Menu
+cookbook-c10-06-presenting-text|C10-Alerts/06-Presenting text
 cookbook-c10-07-progress-view|C10-Alerts/07-Progress View
 cookbook-c10-08-base-overlay|C10-Alerts/08-Base Overlay
+cookbook-c10-09-tappable-overlay|C10-Alerts/09-Tappable Overlay
+cookbook-c10-10-scrolldown-overlay|C10-Alerts/10-ScrollDown Overlay
 cookbook-c10-11-activityindicator|C10-Alerts/11-ActivityIndicator
 cookbook-c10-12-badging|C10-Alerts/12-Badging
 cookbook-c10-13-sound-alerts-and-vibrations|C10-Alerts/13-Sound Alerts And Vibrations
 cookbook-c10-14-volume-alert|C10-Alerts/14-Volume Alert
 cookbook-c11-01-basic-table|C11-Tables/01-Basic Table
+cookbook-c11-02-changing-bg|C11-Tables/02-Changing BG
+cookbook-c11-02b-changing-bg-via-offset|C11-Tables/02b-Changing BG via Offset
+cookbook-c11-03-adding-an-image-backsplash|C11-Tables/03-Adding an Image Backsplash
 cookbook-c11-04-cell-kinds|C11-Tables/04-Cell Kinds
 cookbook-c11-05e-custom-selection-bg|C11-Tables/05e-Custom Selection BG
+cookbook-c11-08c-reuse-visualizer|C11-Tables/08c-Reuse Visualizer
 cookbook-c11-09-checking-cells|C11-Tables/09-Checking Cells
+cookbook-c11-10-unselecting-cells|C11-Tables/10-Unselecting Cells
+cookbook-c11-11-disclosure-chevrons|C11-Tables/11-Disclosure Chevrons
 cookbook-c11-12-enabling-deletion|C11-Tables/12-Enabling Deletion
 cookbook-c11-13-enabling-reordering|C11-Tables/13-Enabling Reordering
 cookbook-c11-14-adding-table-undo-support|C11-Tables/14-Adding Table Undo Support
@@ -91,6 +137,12 @@ cookbook-c13-13-xml-browser|C13-Networking/13-XML Browser
 cookbook-c13-14-web-browser|C13-Networking/14-Web Browser
 cookbook-c13-15-ftp-helper|C13-Networking/15-FTP Helper
 cookbook-c13-zz-unique-ids|C13-Networking/ZZ-Unique IDs
+cookbook-c14-01-basic-uidevice-info|C14-Device/01-Basic UIDevice Info
+cookbook-c14-03-battery-state|C14-Device/03-Battery State
+cookbook-c14-04-proximity|C14-Device/04-Proximity
+cookbook-c14-07-orientation|C14-Device/07-Orientation
+cookbook-c14-08-shakedetection|C14-Device/08-ShakeDetection
+cookbook-c14-10-free-disk-space|C14-Device/10-Free Disk Space
 cookbook-c15-01-play-audio|C15-Media/01-Play Audio
 cookbook-c15-02-audio-loop|C15-Media/02-Audio Loop
 cookbook-c15-03-audio-interruptions|C15-Media/03-Audio Interruptions
@@ -105,5 +157,9 @@ cookbook-c15-10-media-picker|C15-Media/10-Media Picker
 cookbook-c15-11-media-query|C15-Media/11-Media Query
 cookbook-c15-12-pick-and-play|C15-Media/12-Pick and Play
 cookbook-c15-13-clear-bgcolor|C15-Media/13-Clear BGColor
+cookbook-c20-01-products-request|C20-StoreKit/01-Products Request
+cookbook-c20-02-purchase|C20-StoreKit/02-Purchase
+cookbook-c20-03-validating-receipt|C20-StoreKit/03-Validating Receipt
+cookbook-c20-03b-looking-at-sig-data|C20-StoreKit/03b- Looking at sig data
 cookbook-c21-00-basic-accessibility|C21-Grab Bag/00-Basic Accessibility
 cookbook-c21-01-settings|C21-Grab Bag/01-Settings
