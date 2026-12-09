@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TestBedViewController">
+            <connections>
+                <outlet property="view" destination="cb-32" id="cb-c1"/>
+                <outlet property="textView" destination="cb-35" id="cb-c2"/>
+                <outlet property="textfield" destination="cb-40" id="cb-c3"/>
+                <outlet property="callbutton" destination="cb-41" id="cb-c4"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="cb-32">
+            <rect key="frame" x="0" y="0" width="320" height="416"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" image="cover320x416.png" id="cb-34">
+                    <rect key="frame" x="0" y="0" width="320" height="416"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                </imageView>
+                <textView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="APPLE'S ACCESSIBILITY TIPS&#10;■&#9;Drag over the screen. Select and speak each item as you touch it. &#10;■&#9;Tap. Speak the selected item. &#10;■&#9;Two-finger tap. Stop speaking the current item. &#10;■&#9;Flick right or left. Select the next or previous item.&#13;■&#9;Double tap. Activate the selected item. &#10;■&#9;Two-finger flick up. Read all accessible items from the top of the screen. &#10;■&#9;Two-finger flick down. Read all accessible items from the current position.&#13;&#10;&#10;TASKS&#13;■&#9;Enter text on the keyboard. Flick left or right to select the desired key, then double-tap to enter the character. Alternatively, you can drag your finger over the keyboard until the desired key is selected. Then, while holding the selected key with one finger, tap the screen with another finger to enter the character. Flick up or down to move the insertion point forward or backward in the text. &#10;■&#9;Scroll a list or area of the screen. Flick up or down with three fingers. &#10;■&#9;Adjust a slider. Flick up or down (with a single finger) to increase or decrease the setting. &#10;■&#9;Unlock iPhone. Select the Unlock switch, then double-tap the screen." editable="NO" textAlignment="left" id="cb-35">
+                    <rect key="frame" x="5" y="74" width="320" height="204"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="14"/>
+                    <nil key="textColor"/>
+                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                </textView>
+                <button opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" id="cb-37">
+                    <rect key="frame" x="72" y="315" width="73" height="37"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica-Bold" family="Helvetica" pointSize="14"/>
+                    <state key="normal" title="Delete">
+                        <color key="titleColor" red="0.19607843" green="0.30980393" blue="0.52156866" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                </button>
+                <button opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" id="cb-38">
+                    <rect key="frame" x="185" y="315" width="73" height="37"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica-Bold" family="Helvetica" pointSize="14"/>
+                    <state key="normal" title="Delete.">
+                        <color key="titleColor" red="0.19607843" green="0.30980393" blue="0.52156866" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                </button>
+                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" text="Inflection" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignCenters" adjustsFontSizeToFit="YES" minimumFontSize="10" id="cb-39">
+                    <rect key="frame" x="131" y="280" width="69" height="21"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="17"/>
+                    <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <textField opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" text="" placeholder="User Name" borderStyle="roundedRect" textAlignment="left" minimumFontSize="17" clearButtonMode="never" id="cb-40">
+                    <rect key="frame" x="31" y="23" width="141" height="31"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="12"/>
+                    <color key="textColor" white="0" alpha="1" colorSpace="calibratedWhite"/>
+                    <textInputTraits key="textInputTraits"/>
+                    <connections>
+                        <outlet property="delegate" destination="-1" id="cb-c5"/>
+                    </connections>
+                </textField>
+                <button opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" id="cb-41">
+                    <rect key="frame" x="191" y="20" width="72" height="37"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <fontDescription key="fontDescription" name="Helvetica-Bold" family="Helvetica" pointSize="15"/>
+                    <state key="normal" title="Call">
+                        <color key="titleColor" red="0.19607843" green="0.30980393" blue="0.52156866" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                    <connections>
+                        <action selector="done:" destination="-1" eventType="touchUpInside" id="cb-c6"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="cover320x416.png" width="320" height="416"/>
+    </resources>
+</document>

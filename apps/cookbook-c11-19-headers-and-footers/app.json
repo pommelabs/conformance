@@ -1,0 +1,28 @@
+{
+  "name": "cookbook-c11-19-headers-and-footers",
+  "description": "Recipe 11-19-Headers and Footers from Erica Sadun's iPhone 3.0 Developer's Cookbook (BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual retain and release. The ios3-armv6-armv7 variant builds it for the first iPhones.",
+  "kind": "objc",
+  "project": "HelloWorld.xcodeproj",
+  "scheme": "HelloWorld",
+  "variants": [
+    {
+      "name": "ios3-armv6-armv7",
+      "archs": [
+        "armv6",
+        "armv7"
+      ],
+      "deployment_target": "3.1"
+    }
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.cookbook-c11-19-headers-and-footers",
+    "executable": "HelloWorld",
+    "files": [
+      "HelloWorld",
+      "Info.plist",
+      "PkgInfo",
+      "HeaderView.nib",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+# Recipes scripts/import-cookbook.py imports, from github.com/erica/iphone-3.0-cookbook-
+# at b8ca8905d17015839a0917e1dcd407d055890236: app name|recipe folder
+cookbook-c03-05-categories|C03-Objective-C/05 - Categories
+cookbook-c03-06-protocols|C03-Objective-C/06 - Protocols
+cookbook-c03-07-foundation|C03-Objective-C/07 - Foundation
+cookbook-c03-08-invocation-forwarding|C03-Objective-C/08 - Invocation Forwarding
+cookbook-c05-01-two-item-menu|C05-ViewControllers/01-Two Item Menu
+cookbook-c05-02-segmentmenu|C05-ViewControllers/02-SegmentMenu
+cookbook-c05-03-pushing-vcs|C05-ViewControllers/03-Pushing VCs
+cookbook-c05-04-skipping-pushes|C05-ViewControllers/04-Skipping Pushes
+cookbook-c05-06-tab-bars|C05-ViewControllers/06-Tab Bars
+cookbook-c05-07-persistent-tab-bars|C05-ViewControllers/07-Persistent Tab Bars
+cookbook-c06-01-navhierarchy|C06-Views/01-NavHierarchy
+cookbook-c06-03-typed-tag-retrieval|C06-Views/03-Typed Tag Retrieval
+cookbook-c06-05-frames|C06-Views/05-Frames
+cookbook-c06-07-transforms|C06-Views/07-Transforms
+cookbook-c06-08-fade-animation|C06-Views/08-Fade Animation
+cookbook-c06-09-swap-animation|C06-Views/09-Swap Animation
+cookbook-c06-10-flipping-views|C06-Views/10-Flipping Views
+cookbook-c06-11-ca-animations|C06-Views/11-CA Animations
+cookbook-c06-12-standard-ca|C06-Views/12-Standard CA
+cookbook-c06-13b-better-curls|C06-Views/13b-Better Curls
+cookbook-c06-15-modal-animations|C06-Views/15-Modal Animations
+cookbook-c06-16-image-view-animations|C06-Views/16-Image View Animations
+cookbook-c06-17-reflections|C06-Views/17-Reflections
+cookbook-c07-01-loadingimages|C07-Images/01-LoadingImages
+cookbook-c07-08-imagescroller|C07-Images/08-ImageScroller
+cookbook-c07-09-multiscroller|C07-Images/09-Multiscroller
+cookbook-c07-10-creating-images|C07-Images/10-Creating Images
+cookbook-c07-11-image-thumbnails|C07-Images/11-Image Thumbnails
+cookbook-c07-12-bitmaps|C07-Images/12-Bitmaps
+cookbook-c07-13-masking-images|C07-Images/13-Masking Images
+cookbook-c08-01-direct-manipulation|C08-Gestures/01-Direct Manipulation
+cookbook-c08-04-testing-touches-with-alpha|C08-Gestures/04-Testing Touches With Alpha
+cookbook-c08-06-archiver|C08-Gestures/06-Archiver
+cookbook-c08-07b-undo-redo|C08-Gestures/07b-Undo-Redo
+cookbook-c08-08-shake-to-edit|C08-Gestures/08-Shake To Edit
+cookbook-c08-09-paint|C08-Gestures/09-Paint
+cookbook-c08-11-circles|C08-Gestures/11-Circles
+cookbook-c08-14-resize-and-rotate|C08-Gestures/14-Resize And Rotate
+cookbook-c09-00-ib-button-types|C09-Controls/00-IB Button Types
+cookbook-c09-01b-multiline-button|C09-Controls/01b-Multiline Button
+cookbook-c09-01c-animated-button|C09-Controls/01c-Animated Button
+cookbook-c09-03a-simple-switch|C09-Controls/03a-Simple Switch
+cookbook-c09-04-customthumb|C09-Controls/04-CustomThumb
+cookbook-c09-05-twotap-segments|C09-Controls/05-Twotap Segments
+cookbook-c09-06-touchwheel|C09-Controls/06-Touchwheel
+cookbook-c09-07-text-field-keyboard|C09-Controls/07-Text Field Keyboard
+cookbook-c09-09-undo-support|C09-Controls/09-Undo Support
+cookbook-c09-14-smart-labels|C09-Controls/14-Smart Labels
+cookbook-c10-00-basic-alert|C10-Alerts/00-Basic Alert
+cookbook-c10-02-modal-alert|C10-Alerts/02-Modal Alert
+cookbook-c10-03-soliciting-text|C10-Alerts/03-Soliciting Text
+cookbook-c10-05-basic-menu|C10-Alerts/05-Basic Menu
+cookbook-c10-07-progress-view|C10-Alerts/07-Progress View
+cookbook-c10-08-base-overlay|C10-Alerts/08-Base Overlay
+cookbook-c10-11-activityindicator|C10-Alerts/11-ActivityIndicator
+cookbook-c10-12-badging|C10-Alerts/12-Badging
+cookbook-c11-01-basic-table|C11-Tables/01-Basic Table
+cookbook-c11-04-cell-kinds|C11-Tables/04-Cell Kinds
+cookbook-c11-05e-custom-selection-bg|C11-Tables/05e-Custom Selection BG
+cookbook-c11-09-checking-cells|C11-Tables/09-Checking Cells
+cookbook-c11-12-enabling-deletion|C11-Tables/12-Enabling Deletion
+cookbook-c11-13-enabling-reordering|C11-Tables/13-Enabling Reordering
+cookbook-c11-14-adding-table-undo-support|C11-Tables/14-Adding Table Undo Support
+cookbook-c11-15-sorting-tables|C11-Tables/15-Sorting Tables
+cookbook-c11-16-searching-tables|C11-Tables/16-Searching Tables
+cookbook-c11-17-adding-headers-and-an-index|C11-Tables/17-Adding Headers and an Index
+cookbook-c11-18-grouped-tables|C11-Tables/18-Grouped Tables
+cookbook-c11-19-headers-and-footers|C11-Tables/19-Headers and Footers
+cookbook-c11-21-picker|C11-Tables/21-Picker
+cookbook-c11-22-view-picker|C11-Tables/22-View Picker
+cookbook-c11-23-date-picker|C11-Tables/23-Date Picker
+cookbook-c21-00-basic-accessibility|C21-Grab Bag/00-Basic Accessibility
+cookbook-c21-01-settings|C21-Grab Bag/01-Settings
