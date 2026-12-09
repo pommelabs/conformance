@@ -83,6 +83,16 @@ use_host_hermesc() {
   esac
 }
 
+# Apps made with an older Xcode ("xcode" in app.json) build with banane as
+# they are, but Apple's xcodebuild only checks those its own major version
+# supports (README: Xcode versions).
+app_xcode=$(json 'd.get("xcode", "")')
+if [ -n "$app_xcode" ] && ! xcodebuild -version 2>/dev/null | grep -q banane &&
+  ! "$scripts_dir/xcode-supports.sh" "$app_xcode" build; then
+  echo "SKIP: $(basename "$app_dir") is an Xcode $app_xcode project, which $(xcodebuild -version | head -n 1) doesn't build"
+  exit 0
+fi
+
 cd "$app_dir"
 if [ -n "$upstream_git" ]; then
   if [ "$(git -C upstream rev-parse HEAD 2>/dev/null || true)" != "$upstream_rev" ]; then

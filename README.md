@@ -33,6 +33,7 @@ fails becomes a fingerprinted gap (see banane's `docs/gaps.md`).
 | [hello-godot](apps/hello-godot) | A one-screen Godot 4.7.2 game (GDScript, Mobile renderer). `ios/` isn't committed: `check-app.sh` runs Godot's iOS export (`godot --headless --export-release iOS`), which writes an Xcode project with a Swift and C++ stub target, the game's `.pck`, and the engine as XCFrameworks of static libraries (libgodot, MoltenVK). Exercises XCFrameworks, a localized `InfoPlist.strings`, and a large static link against Metal, GameController, CoreHaptics, AVFAudio, OpenGLES, IOSurface and SwiftUI. Needs Godot and its iOS export template; set `GODOT` if the editor isn't `godot` on `PATH`. |
 | [firefox-ios](apps/firefox-ios) | Mozilla's [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios) (MPL 2.0) at its `firefox-v162.0` tag, unmodified. It isn't copied here: `check-app.sh` fetches the pinned commit into `upstream/` and runs the app's `prepare.sh` (the user-script webpack build and application-services' `nimbus-fml.sh`, as Firefox's `bootstrap.sh` does), then builds the Fennec scheme, Mozilla's developer build. A large Swift 6 app built around `WKWebView`: about 45 framework and app-extension targets, BrowserKit's local packages, remote Swift packages (Sentry, Glean, Kingfisher, swift-crypto, a Swift macro), application-services' Rust components as a binary XCFramework, and build phases that generate Swift with glean_parser and nimbus-fml. |
 | [vlc-ios](apps/vlc-ios) | VideoLAN's [VLC for iOS](https://github.com/videolan/vlc-ios) (MPL 2.0 and GPLv2) at a pinned master commit, unmodified and fetched into `upstream/` like Firefox. `prepare.sh` runs `pod install`; it builds the VLC-iOS-no-watch scheme of `VLC.xcworkspace`. A mixed Objective-C and Swift UIKit media player: VLCKit and VLCMediaLibraryKit as remote Swift packages with binary XCFrameworks, CocoaPods for cloud services (some from git), storyboards, xibs, asset catalogs, a WidgetKit extension and about 40 localizations. `make-media.sh` generates the test media (two test-pattern videos, four tagged sine-tone songs) with ffmpeg, so its 22 Simulator screens show a library. |
+| [cookbook-*](scripts/cookbook/recipes.txt) | 104 recipes from Erica Sadun's [iPhone 3.0 Developer's Cookbook](https://github.com/erica/iphone-3.0-cookbook-) (BSD licence), one app each: small Objective-C apps for iPhone OS 3 with manual retain and release, from chapters 3 (Objective-C and Foundation), 5 (view controllers, navigation and tab bars), 6 (views, transforms, UIView and Core Animation transitions), 7 (images and bitmaps with Core Graphics), 8 (touches, archiving and undo), 9 (buttons, switches, sliders, text fields and text views), 10 (alerts, action sheets, progress and activity indicators, badges, system sounds and the volume alert), 11 (tables, sections, index, editing, search display controllers, pickers), 13 (reachability, downloads, authentication, XML and web browsing, FTP with CFNetwork streams), 15 (audio playback and recording with AVAudioPlayer, AVAudioRecorder and Audio Queues, the audio session, movie playback, video editing, the media picker and media queries) and 21 (accessibility, settings). Each builds for arm64 and, as its `ios3-armv6-armv7` variant, for the first iPhones (armv6 and armv7, iPhone OS 3.1). Recipes that use private API are left out; ones that use the network, the camera or the iPod library are in, since building them needs none of those. Two media recipes (15-01 and 15-12) wait for banane to compile sliders and toolbars from xibs. `scripts/import-cookbook.py` copies them as they are, Xcode 3 (archive format) xibs included, which today's Xcode no longer opens but banane compiles; it only adds a scene delegate that moves the app delegate's window into its scene (iOS 27 requires scenes), the current SDK, a shared scheme and a bundle identifier. |
 
 Planned next: Flutter's Swift Package Manager integration.
 
@@ -77,6 +78,9 @@ scripts/capture-simulator.sh
                         take an app's Simulator reference screenshots (Mac only)
 scripts/expo-scan-modules-off-macos.cjs
                         lets Expo autolinking scan for modules off macOS
+scripts/import-cookbook.py
+                        imports iPhone 3.0 Cookbook recipes as cookbook-* apps
+                        (scripts/cookbook/recipes.txt lists them)
 ```
 
 ## Running
@@ -93,10 +97,32 @@ expectations are checked against the real thing.
 
 ## Rules for apps
 
-- Apps must be original work or permissively licensed, and build with stock
-  Xcode. Apps under a copyleft licence, such as Firefox's MPL, are fetched
+- Apps must be original work or permissively licensed. They are real
+  projects that banane must build as they are, whichever Xcode made them.
+  An app made with an older Xcode than today's says which in `app.json`
+  (`"xcode": "3.1"`); see [Xcode versions](#xcode-versions) for what a Mac
+  can still check. Apps under a copyleft licence, such as Firefox's MPL, are fetched
   from upstream at a pinned commit instead of copied in.
 - Never add Apple SDK files, or anything generated from them, to this repo.
+
+## Xcode versions
+
+Most apps are made with today's Xcode, and a Mac with it checks them: Apple's
+`xcodebuild` builds them with `check-app.sh` (the expectations come from
+that), and `capture-simulator.sh` takes their Simulator screenshots. An app
+made with an older Xcode records it as `"xcode"` in `app.json`; banane must
+build it as it is, but today's Xcode can't always open it. The Simulator
+still runs what banane builds, so such an app's screenshots are taken from
+banane's Simulator build (banane's CI uploads one per app): pass it to
+`capture-simulator.sh` as `APP`.
+
+| Made with | Today's Xcode builds it | Simulator screenshots | Apps |
+| --- | --- | --- | --- |
+| Xcode 4 and later (the default) | yes | yes | all but the cookbook |
+| Xcode 3 (`"xcode": "3.1"`) | no: Xcode 3's archive-format xibs no longer open | yes, from banane's build (`APP=`) | `cookbook-*` |
+
+`scripts/xcode-supports.sh` encodes the build column: `check-app.sh` skips an
+app Apple's Xcode can't build, and `capture-simulator.sh` asks for `APP`.
 
 ## Variants
 
