@@ -1,8 +1,10 @@
 # Recipes scripts/import-cookbook.py imports, from github.com/erica/iphone-3.0-cookbook-
 # at b8ca8905d17015839a0917e1dcd407d055890236: app name|recipe folder
 cookbook-c02-01-helloworld|C02-Xcode/01 - HelloWorld
+cookbook-c02-02-helloworld2|C02-Xcode/02 - HelloWorld2
 cookbook-c02-03-leak|C02-Xcode/03 - Leak
 cookbook-c02-04-cache|C02-Xcode/04 - Cache
+cookbook-c02-05-zombie|C02-Xcode/05 - Zombie
 cookbook-c03-02-class-methods|C03-Objective-C/02 - Class Methods
 cookbook-c03-03-properties|C03-Objective-C/03 - Properties
 cookbook-c03-04-memory-mgt|C03-Objective-C/04 - Memory Mgt
@@ -16,6 +18,7 @@ cookbook-c04-02-placement|C04-Building Interfaces/02-Placement
 cookbook-c04-02b-autoplacement|C04-Building Interfaces/02b-Autoplacement
 cookbook-c04-03-switching-views|C04-Building Interfaces/03-Switching Views
 cookbook-c04-walkthrough1-ib-converter|C04-Building Interfaces/Walkthrough1-IB Converter
+cookbook-c04-walkthrough2-xcode-converter|C04-Building Interfaces/Walkthrough2-Xcode Converter
 cookbook-c04-walkthrough3-hybrid1|C04-Building Interfaces/Walkthrough3-Hybrid1
 cookbook-c04-walkthrough4-hybrid2|C04-Building Interfaces/Walkthrough4-Hybrid2
 cookbook-c05-01-two-item-menu|C05-ViewControllers/01-Two Item Menu
@@ -139,6 +142,10 @@ cookbook-c11-20-complex-table|C11-Tables/20-Complex Table
 cookbook-c11-21-picker|C11-Tables/21-Picker
 cookbook-c11-22-view-picker|C11-Tables/22-View Picker
 cookbook-c11-23-date-picker|C11-Tables/23-Date Picker
+cookbook-c12-01-simple-gamekit|C12-GameKit/01-Simple GameKit
+cookbook-c12-01b-customgui|C12-GameKit/01b-CustomGUI
+cookbook-c12-02-monitoring-gamekit|C12-GameKit/02-Monitoring GameKit
+cookbook-c12-04-gamekit-voice|C12-GameKit/04-GameKit Voice
 cookbook-c13-01-connectivity|C13-Networking/01-Connectivity
 cookbook-c13-02-general-reachability|C13-Networking/02-General Reachability
 cookbook-c13-03-state-change-callbacks|C13-Networking/03-State Change Callbacks
@@ -157,11 +164,15 @@ cookbook-c13-14-web-browser|C13-Networking/14-Web Browser
 cookbook-c13-15-ftp-helper|C13-Networking/15-FTP Helper
 cookbook-c13-zz-unique-ids|C13-Networking/ZZ-Unique IDs
 cookbook-c14-01-basic-uidevice-info|C14-Device/01-Basic UIDevice Info
+cookbook-c14-02-sysctl|C14-Device/02-SysCtl
 cookbook-c14-03-battery-state|C14-Device/03-Battery State
 cookbook-c14-04-proximity|C14-Device/04-Proximity
+cookbook-c14-05-pointing-up|C14-Device/05-Pointing Up
 cookbook-c14-07-orientation|C14-Device/07-Orientation
 cookbook-c14-08-shakedetection|C14-Device/08-ShakeDetection
+cookbook-c14-09-accel-shakes|C14-Device/09-Accel Shakes
 cookbook-c14-10-free-disk-space|C14-Device/10-Free Disk Space
+cookbook-c14-zz-turntable-experiment|C14-Device/ZZ-Turntable Experiment
 cookbook-c15-01-play-audio|C15-Media/01-Play Audio
 cookbook-c15-02-audio-loop|C15-Media/02-Audio Loop
 cookbook-c15-03-audio-interruptions|C15-Media/03-Audio Interruptions
@@ -176,6 +187,20 @@ cookbook-c15-10-media-picker|C15-Media/10-Media Picker
 cookbook-c15-11-media-query|C15-Media/11-Media Query
 cookbook-c15-12-pick-and-play|C15-Media/12-Pick and Play
 cookbook-c15-13-clear-bgcolor|C15-Media/13-Clear BGColor
+cookbook-c16-01-pushclientuniversal|C16-Push/01-PushClientUniversal
+cookbook-c16-01-pushclient|C16-Push/01-PushClient
+cookbook-c17-01-basic-core-location|C17-CoreLocation/01-Basic Core Location
+cookbook-c17-04-headings|C17-CoreLocation/04-Headings
+cookbook-c17-05-reverse-geocoding|C17-CoreLocation/05-Reverse Geocoding
+cookbook-c18-02-display-contact|C18-Address Book/02-Display Contact
+cookbook-c18-03-images|C18-Address Book/03-Images
+cookbook-c18-04-people-picker|C18-Address Book/04-People Picker
+cookbook-c18-04b-property-picker|C18-Address Book/04b-Property Picker
+cookbook-c18-05-type-picker|C18-Address Book/05-Type Picker
+cookbook-c18-06-new-contact|C18-Address Book/06-New Contact
+cookbook-c18-07-modifying-contact|C18-Address Book/07-Modifying Contact
+cookbook-c18-08-unknown-controller|C18-Address Book/08-Unknown Controller
+cookbook-c18-09-monsters|C18-Address Book/09-Monsters
 cookbook-c20-01-products-request|C20-StoreKit/01-Products Request
 cookbook-c20-02-purchase|C20-StoreKit/02-Purchase
 cookbook-c20-03-validating-receipt|C20-StoreKit/03-Validating Receipt
