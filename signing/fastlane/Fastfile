@@ -1,0 +1,96 @@
+# Signing conformance with fastlane: builds a conformance app with gym, the
+# way a CI system would, signs it with the identity and profiles given, and
+# checks the result with verify_build. Run by scripts/check-signing-fastlane.sh
+# with banane on Linux or Windows and with Xcode on a Mac, so the two .ipa
+# files can be compared (scripts/compare-signing.py).
+#
+# Options (fastlane sign key:value ...):
+#   app:          the app's folder (apps/hello-objc)
+#   output:       where the .ipa goes
+#   method:       gym's export method: app-store, ad-hoc, development or
+#                 enterprise (default app-store)
+#   team:         the team ID
+#   bundle_id:    the bundle identifier to build with
+#   build_identity:  CODE_SIGN_IDENTITY for the archive (default "Apple Development")
+#   build_profile:   the profile name to archive with (manual signing)
+#   export_profile:  the profile name to export with
+#   certificates: comma-separated .p12 files to import (password in
+#                 SIGNING_P12_PASSWORD), or none when the keychain has them
+#   profiles:     comma-separated .mobileprovision files to install
+#   keychain:     the keychain to import into (default: a new one,
+#                 conformance-signing, as CI systems make)
+
+require "json"
+require_relative "../../scripts/fastlane-off-macos" unless RUBY_PLATFORM.include?("darwin")
+
+default_platform(:ios)
+
+platform :ios do
+  lane :sign do |o|
+    app = File.expand_path(o[:app], "../..")
+    meta = JSON.parse(File.read(File.join(app, "app.json")))
+    method = o[:method] || "app-store"
+    team = o[:team] || UI.user_error!("team: is required")
+    bundle_id = o[:bundle_id] || meta.dig("expect", "bundle_identifier")
+    keychain = o[:keychain]
+    unless keychain
+      keychain = "conformance-signing"
+      create_keychain(
+        name: keychain,
+        password: ENV.fetch("KEYCHAIN_PASSWORD", "fastlane-ci"),
+        unlock: true,
+        timeout: 0,
+        add_to_search_list: true
+      )
+    end
+
+    (o[:certificates] || "").split(",").each do |p12|
+      import_certificate(
+        certificate_path: File.expand_path(p12, "../.."),
+        certificate_password: ENV.fetch("SIGNING_P12_PASSWORD", ""),
+        keychain_name: keychain,
+        keychain_password: ENV.fetch("KEYCHAIN_PASSWORD", "fastlane-ci")
+      )
+    end
+    (o[:profiles] || "").split(",").each do |profile|
+      install_provisioning_profile(path: File.expand_path(profile, "../.."))
+    end
+
+    xcargs = [
+      "DEVELOPMENT_TEAM=#{team}",
+      "PRODUCT_BUNDLE_IDENTIFIER=#{bundle_id}",
+      "CODE_SIGN_IDENTITY=#{(o[:build_identity] || 'Apple Development').shellescape}"
+    ]
+    if o[:build_profile]
+      xcargs << "CODE_SIGN_STYLE=Manual"
+      xcargs << "PROVISIONING_PROFILE_SPECIFIER=#{o[:build_profile].shellescape}"
+    end
+    export_options = { method: method, teamID: team, signingStyle: "manual" }
+    if o[:export_profile]
+      export_options[:provisioningProfiles] = { bundle_id => o[:export_profile] }
+    end
+
+    gym(
+      project: File.join(app, meta.fetch("project")),
+      scheme: meta.fetch("scheme"),
+      configuration: "Release",
+      sdk: "iphoneos",
+      clean: true,
+      output_directory: File.expand_path(o[:output], "../.."),
+      output_name: meta.fetch("scheme"),
+      archive_path: File.join(File.expand_path(o[:output], "../.."), "#{meta.fetch('scheme')}.xcarchive"),
+      xcargs: xcargs.join(" "),
+      export_method: method,
+      export_team_id: team,
+      export_options: export_options,
+      skip_profile_detection: true
+    )
+
+    verify_build(
+      ipa_path: lane_context[SharedValues::IPA_OUTPUT_PATH],
+      provisioning_type: method == "development" ? "development" : "distribution",
+      bundle_identifier: bundle_id,
+      team_identifier: team
+    )
+  end
+end

@@ -60,12 +60,28 @@
                         <barButtonItem enabled="NO" title="Off" id="Bar-01-BI5"/>
                     </items>
                 </toolbar>
+                <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="Bar-01-TB3">
+                    <rect key="frame" x="0.0" y="270" width="393" height="44"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                    <items>
+                        <barButtonItem image="TBHand.png" id="Bar-01-BI6">
+                            <connections>
+                                <action selector="hand:" destination="-1" id="Bar-01-A05"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem style="plain" image="TBLeaf.png" id="Bar-01-BI7"/>
+                        <barButtonItem style="plain" systemItem="bookmarks" id="Bar-01-BI8"/>
+                        <barButtonItem tag="7" title="Tagged" id="Bar-01-BI9"/>
+                    </items>
+                </toolbar>
             </subviews>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <point key="canvasLocation" x="0.0" y="0.0"/>
         </view>
     </objects>
     <resources>
+        <image name="TBHand.png" width="30" height="30"/>
+        <image name="TBLeaf.png" width="30" height="30"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
