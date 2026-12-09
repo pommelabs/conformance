@@ -62,6 +62,19 @@ everything):
   disabled bar button items, with actions and outlets; one with bordered and
   plain image items, a plain system item and a tagged item).
 
+- `Pages.xib`: standalone navigation bars (a navigation item with a titled
+  bar button item and an action; black with a tint, a prompt and system left
+  and right items; opaque with two stacked items) and page controls (default
+  with an action; hiding for a single page, deferring display, on a current
+  page, with a background colour; tagged, with indicator tint colours), as in
+  iPhone OS 3 apps' views.
+- `Window.xib` and `Tabs.xib`: an iPhone OS 3 style `MainWindow`: an
+  application File's Owner whose delegate is a top-level custom object,
+  with outlets to a window, a view controller loaded from another nib, a
+  navigation controller with a black bar and a root view controller with a
+  navigation item, or a tab bar controller with three view controllers (one
+  with a view, one from another nib, one empty) and their tab bar items.
+
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
 system bar button item and an action, and a Display P3 background.
