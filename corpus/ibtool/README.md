@@ -75,6 +75,12 @@ everything):
   navigation item, or a tab bar controller with three view controllers (one
   with a view, one from another nib, one empty) and their tab bar items.
 
+- `Maps.xib`: MapKit map views (standard with a delegate outlet; hybrid
+  showing the user's location with zooming and scrolling off; satellite and
+  not opaque) and the system button types iPhone OS 3 apps used: info light
+  and dark, detail disclosure and contact add (with a font, title colour and
+  an action).
+
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
 system bar button item and an action, and a Display P3 background.
