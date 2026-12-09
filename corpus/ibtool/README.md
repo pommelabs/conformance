@@ -59,7 +59,8 @@ everything):
 - `Bars.xib`: sliders (default, and disabled, not continuous, with a range
   and track and thumb colours, with actions for two events) and toolbars
   (empty; black with system, flexible and fixed space, titled, done and
-  disabled bar button items, with actions and outlets).
+  disabled bar button items, with actions and outlets; one with bordered and
+  plain image items, a plain system item and a tagged item).
 
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
