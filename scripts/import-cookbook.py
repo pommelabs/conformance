@@ -162,8 +162,13 @@ open(os.path.join(scheme_dir, f"{product_name}.xcscheme"), "w").write(f'''<?xml 
    </ArchiveAction>
 </Scheme>
 ''')
+import glob
 import json
-nibs = sorted(os.path.splitext(f)[0] + ".nib" for f in os.listdir(dest) if f.endswith(".xib"))
+# Expect a nib for each xib the project builds; some recipes ship a xib the
+# project never lists (12-10's TestBedViewController.xib).
+pbxproj = "".join(open(p).read() for p in glob.glob(os.path.join(dest, "*.xcodeproj", "project.pbxproj")))
+nibs = sorted(os.path.splitext(f)[0] + ".nib" for f in os.listdir(dest)
+              if f.endswith(".xib") and f"{f} in Resources" in pbxproj)
 chapter, title = recipe.split("/")
 app = {
     "name": name,

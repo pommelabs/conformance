@@ -145,7 +145,13 @@ cookbook-c11-23-date-picker|C11-Tables/23-Date Picker
 cookbook-c12-01-simple-gamekit|C12-GameKit/01-Simple GameKit
 cookbook-c12-01b-customgui|C12-GameKit/01b-CustomGUI
 cookbook-c12-02-monitoring-gamekit|C12-GameKit/02-Monitoring GameKit
+cookbook-c12-03-sending-complex-objects|C12-GameKit/03-Sending Complex Objects
 cookbook-c12-04-gamekit-voice|C12-GameKit/04-GameKit Voice
+cookbook-c12-05-bonjour-appletcp|C12-GameKit/05-Bonjour AppleTCP
+cookbook-c12-07-pasteboard-share|C12-GameKit/07-Pasteboard Share
+cookbook-c12-08-bonjour-helper|C12-GameKit/08-Bonjour Helper
+cookbook-c12-09-gamekit-online-mode|C12-GameKit/09-GameKit Online Mode
+cookbook-c12-10-service-scanner|C12-GameKit/10-Service Scanner
 cookbook-c13-01-connectivity|C13-Networking/01-Connectivity
 cookbook-c13-02-general-reachability|C13-Networking/02-General Reachability
 cookbook-c13-03-state-change-callbacks|C13-Networking/03-State Change Callbacks
