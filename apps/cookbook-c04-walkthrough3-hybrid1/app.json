@@ -1,0 +1,29 @@
+{
+  "name": "cookbook-c04-walkthrough3-hybrid1",
+  "description": "Recipe 04-Walkthrough3-Hybrid1 from Erica Sadun's iPhone 3.0 Developer's Cookbook (BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual retain and release, and Xcode 3 xibs. The ios3-armv6-armv7 variant builds it for the first iPhones.",
+  "kind": "objc",
+  "xcode": "3.1",
+  "project": "HelloWorld3.xcodeproj",
+  "scheme": "HelloWorld3",
+  "variants": [
+    {
+      "name": "ios3-armv6-armv7",
+      "archs": [
+        "armv6",
+        "armv7"
+      ],
+      "deployment_target": "3.1"
+    }
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.cookbook-c04-walkthrough3-hybrid1",
+    "executable": "HelloWorld3",
+    "files": [
+      "HelloWorld3",
+      "Info.plist",
+      "PkgInfo",
+      "RootViewController.nib",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
