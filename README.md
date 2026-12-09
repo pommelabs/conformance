@@ -148,6 +148,32 @@ that minimum iOS. `expect.deployment_target` checks the default build's
 minimum iOS the same way. armv6 and armv7 need Apple's ld64 (banane's
 `scripts/build-ld64.sh`).
 
+## Signing
+
+`signing/fastlane/Fastfile` has one lane, `sign`, that signs an app the way a
+fastlane user would: it creates a keychain, imports the certificates and
+profiles (`import_certificate`, `install_provisioning_profile`), archives and
+exports with `gym`, then checks the IPA with `verify_build`. It runs the same
+on a Mac with Xcode and on Linux with banane, so the two outputs can be
+compared:
+
+```sh
+scripts/check-signing-fastlane.sh apps/hello-objc out/ \
+  method:app-store team:TEAMID bundle_id:com.example.hello \
+  certificates:dist.p12 profiles:appstore.mobileprovision \
+  export_profile:"My App Store Profile"
+scripts/compare-signing.py xcode/signing.json out/signing.json
+```
+
+`check-signing-fastlane.sh` writes `signing.json`, a summary of each signed
+bundle in the IPA (identifier, signing authority, team, entitlements and
+embedded profile), made by `scripts/signing-summary.py`. `compare-signing.py`
+prints any difference and exits 1. The p12 password comes from
+`SIGNING_P12_PASSWORD`. Off macOS, the Fastfile loads
+`scripts/fastlane-off-macos.rb`, which tells fastlane where Xcode is from
+`xcode-select -p` and `xcodebuild -version`, since fastlane only looks for it
+on macOS.
+
 ## Reference outputs
 
 `apps/<name>/reference/xcode-<version>/` and `corpus/` hold what Xcode
