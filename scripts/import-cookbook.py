@@ -21,6 +21,8 @@ today's SDK for iOS 27 needs:
   iphoneos2.0) for the standard architectures, without Erica's signing
   identity, and gets a shared scheme;
 - the bundle identifier is dev.pommelabs.conformance.<app name>;
+- app.json says "simulator": false for recipes whose code refuses to compile
+  for the simulator (Apple's KeychainItemWrapper);
 - recipes in SILENCED have their music (commercial recordings from the 1920s
   and 30s, not all of them in the public domain) replaced by a second of
   silence under the same names, so the app still bundles and finds them.
@@ -178,6 +180,13 @@ app = {
         "files": [product_name, "Info.plist", "PkgInfo", *nibs, "_CodeSignature/CodeResources"],
     },
 }
+# Apple's KeychainItemWrapper refuses to compile for the simulator
+# (#error "This sample is designed to run on a device").
+for root, _, files in os.walk(dest):
+    for f in files:
+        if f.endswith((".m", ".h")) and "designed to run on a device, not in the simulator" in open(
+                os.path.join(root, f), encoding="utf-8", errors="replace").read():
+            app["simulator"] = False
 if os.path.exists(os.path.join(dest, "app.json")):
     sys.exit("the recipe has its own app.json")
 with open(os.path.join(dest, "app.json"), "w") as f:
