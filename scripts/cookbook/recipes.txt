@@ -56,6 +56,8 @@ cookbook-c10-07-progress-view|C10-Alerts/07-Progress View
 cookbook-c10-08-base-overlay|C10-Alerts/08-Base Overlay
 cookbook-c10-11-activityindicator|C10-Alerts/11-ActivityIndicator
 cookbook-c10-12-badging|C10-Alerts/12-Badging
+cookbook-c10-13-sound-alerts-and-vibrations|C10-Alerts/13-Sound Alerts And Vibrations
+cookbook-c10-14-volume-alert|C10-Alerts/14-Volume Alert
 cookbook-c11-01-basic-table|C11-Tables/01-Basic Table
 cookbook-c11-04-cell-kinds|C11-Tables/04-Cell Kinds
 cookbook-c11-05e-custom-selection-bg|C11-Tables/05e-Custom Selection BG
@@ -71,5 +73,34 @@ cookbook-c11-19-headers-and-footers|C11-Tables/19-Headers and Footers
 cookbook-c11-21-picker|C11-Tables/21-Picker
 cookbook-c11-22-view-picker|C11-Tables/22-View Picker
 cookbook-c11-23-date-picker|C11-Tables/23-Date Picker
+cookbook-c13-01-connectivity|C13-Networking/01-Connectivity
+cookbook-c13-02-general-reachability|C13-Networking/02-General Reachability
+cookbook-c13-03-state-change-callbacks|C13-Networking/03-State Change Callbacks
+cookbook-c13-04-recovering-ip-information|C13-Networking/04-Recovering IP Information
+cookbook-c13-05-site-reachability|C13-Networking/05-Site Reachability
+cookbook-c13-06-synchronous-downloads|C13-Networking/06-Synchronous Downloads
+cookbook-c13-07-asynchronous-downloads|C13-Networking/07-Asynchronous Downloads
+cookbook-c13-08-authentication-challenge|C13-Networking/08-Authentication Challenge
+cookbook-c13-09-unpw-settings-screen|C13-Networking/09-UNPW Settings Screen
+cookbook-c13-10-itweet|C13-Networking/10-iTweet
+cookbook-c13-11-itweetpic|C13-Networking/11-iTweetPic
+cookbook-c13-12a-multiapp-1|C13-Networking/12a-MultiApp 1
+cookbook-c13-12b-multiapp-2|C13-Networking/12b-MultiApp 2
+cookbook-c13-13-xml-browser|C13-Networking/13-XML Browser
+cookbook-c13-14-web-browser|C13-Networking/14-Web Browser
+cookbook-c13-15-ftp-helper|C13-Networking/15-FTP Helper
+cookbook-c13-zz-unique-ids|C13-Networking/ZZ-Unique IDs
+cookbook-c15-02-audio-loop|C15-Media/02-Audio Loop
+cookbook-c15-03-audio-interruptions|C15-Media/03-Audio Interruptions
+cookbook-c15-04-playing-audio-during-locks|C15-Media/04-Playing Audio During Locks
+cookbook-c15-05-record-audio|C15-Media/05-Record Audio
+cookbook-c15-06-audioqueue-recording|C15-Media/06-AudioQueue Recording
+cookbook-c15-07-offsitevideo|C15-Media/07-OffsiteVideo
+cookbook-c15-07b-video-loop|C15-Media/07b-Video Loop
+cookbook-c15-08-recordingvideo|C15-Media/08-RecordingVideo
+cookbook-c15-09-editing-video|C15-Media/09-Editing Video
+cookbook-c15-10-media-picker|C15-Media/10-Media Picker
+cookbook-c15-11-media-query|C15-Media/11-Media Query
+cookbook-c15-13-clear-bgcolor|C15-Media/13-Clear BGColor
 cookbook-c21-00-basic-accessibility|C21-Grab Bag/00-Basic Accessibility
 cookbook-c21-01-settings|C21-Grab Bag/01-Settings
