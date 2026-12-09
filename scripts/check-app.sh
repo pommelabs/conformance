@@ -30,6 +30,11 @@ pods=$(json 'd.get("pods", False)')
 # Apps with a package.json that isn't React Native's or Expo's own step
 # (React Native 0.63 and Expo SDK 40 bare apps): the folder holding it.
 npm_app=$(json 'd.get("npm", "")')
+# The Node major version the app's own tools need, when today's Node breaks
+# them (Metro 0.59 hashes with MD4, which Node 17 and later lack): npm's
+# `node` package of that version runs the app's tools (pod install's
+# autolinking, the bundle phase). npm itself stays the one on PATH.
+node_version=$(json 'd.get("node_version", "")')
 # React Native apps: the directory holding package.json, relative to the app.
 react_native=$(json 'd.get("react_native", "")')
 # Flutter apps: the directory holding pubspec.yaml, relative to the app.
@@ -94,6 +99,14 @@ fi
 if [ -n "$npm_app" ]; then
   # Old React Native's peer ranges don't all agree; npm 7+ rejects them.
   (cd "$npm_app" && npm ci --legacy-peer-deps)
+fi
+if [ -n "$node_version" ]; then
+  node_dir="${XDG_CACHE_HOME:-$HOME/.cache}/conformance/node-$node_version"
+  if [ ! -x "$node_dir/node_modules/.bin/node" ] && [ ! -f "$node_dir/node_modules/.bin/node.cmd" ]; then
+    npm install --silent --no-save --prefix "$node_dir" "node@$node_version"
+  fi
+  PATH="$node_dir/node_modules/.bin:$PATH"
+  echo "Node $(node --version) for $(basename "$app_dir")"
 fi
 case "$pods" in
   False) ;;
