@@ -169,6 +169,9 @@ import json
 pbxproj = "".join(open(p).read() for p in glob.glob(os.path.join(dest, "*.xcodeproj", "project.pbxproj")))
 nibs = sorted(os.path.splitext(f)[0] + ".nib" for f in os.listdir(dest)
               if f.endswith(".xib") and f"{f} in Resources" in pbxproj)
+# Core Data models compile to <name>.mom beside them.
+nibs += sorted(os.path.splitext(f)[0] + ".mom" for f in os.listdir(dest)
+               if f.endswith(".xcdatamodel") and f"{f} in Sources" in pbxproj)
 chapter, title = recipe.split("/")
 app = {
     "name": name,

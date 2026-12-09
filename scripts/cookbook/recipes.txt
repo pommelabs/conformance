@@ -212,6 +212,11 @@ cookbook-c18-06-new-contact|C18-Address Book/06-New Contact
 cookbook-c18-07-modifying-contact|C18-Address Book/07-Modifying Contact
 cookbook-c18-08-unknown-controller|C18-Address Book/08-Unknown Controller
 cookbook-c18-09-monsters|C18-Address Book/09-Monsters
+cookbook-c19-00-intro|C19-CoreData/00-Intro
+cookbook-c19-01-section-color-list|C19-CoreData/01-Section Color List
+cookbook-c19-02-queried-color-list|C19-CoreData/02-Queried Color List
+cookbook-c19-03-editable-list|C19-CoreData/03-Editable List
+cookbook-c19-04-undo-support|C19-CoreData/04-Undo Support
 cookbook-c20-01-products-request|C20-StoreKit/01-Products Request
 cookbook-c20-02-purchase|C20-StoreKit/02-Purchase
 cookbook-c20-03-validating-receipt|C20-StoreKit/03-Validating Receipt
