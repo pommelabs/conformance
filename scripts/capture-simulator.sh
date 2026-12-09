@@ -25,6 +25,11 @@ scripts_dir=$(cd "$(dirname "$0")" && pwd)
 [ -f "$app_dir/screens.json" ] || { echo "no $app_dir/screens.json" >&2; exit 1; }
 
 json() { python3 -c "import json,sys; d=json.load(open(sys.argv[2])); print(eval(sys.argv[1]))" "$1" "$app_dir/app.json"; }
+app_xcode=$(json 'd.get("xcode", "")')
+if [ -n "$app_xcode" ] && ! "$scripts_dir/xcode-supports.sh" "$app_xcode" screenshots; then
+  echo "$(basename "$app_dir") is an Xcode $app_xcode project, which today's Xcode can't run in the Simulator" >&2
+  exit 1
+fi
 scheme=$(json 'd["scheme"]')
 bundle_id=$(json 'd["expect"]["bundle_identifier"]')
 device_type=${DEVICE_TYPE:-com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro}

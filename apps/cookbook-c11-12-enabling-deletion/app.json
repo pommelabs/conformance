@@ -1,7 +1,8 @@
 {
   "name": "cookbook-c11-12-enabling-deletion",
-  "description": "Recipe 11-12-Enabling Deletion from Erica Sadun's iPhone 3.0 Developer's Cookbook (BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual retain and release. The ios3-armv6-armv7 variant builds it for the first iPhones.",
+  "description": "Recipe 11-12-Enabling Deletion from Erica Sadun's iPhone 3.0 Developer's Cookbook (BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual retain and release, and Xcode 3 xibs. The ios3-armv6-armv7 variant builds it for the first iPhones.",
   "kind": "objc",
+  "xcode": "3.1",
   "project": "HelloWorld.xcodeproj",
   "scheme": "HelloWorld",
   "variants": [

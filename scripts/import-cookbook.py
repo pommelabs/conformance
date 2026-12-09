@@ -8,11 +8,11 @@ Usage: scripts/import-cookbook.py COOKBOOK_CHECKOUT "C11-Tables/01-Basic Table" 
 --all imports every recipe in scripts/cookbook/recipes.txt, which pins the
 cookbook's commit.
 
-The recipe is copied as it is, apart from what today's Xcode and iOS need:
+The recipe is copied as it is, Xcode 3 (archive format) xibs included,
+which today's Xcode no longer opens but banane compiles; app.json records
+the Xcode the recipes were made with ("xcode": "3.1"). The changes are what building against
+today's SDK for iOS 27 needs:
 
-- its Xcode 3 (archive format) xibs are rewritten in the document format
-  current Xcode reads, with the same objects, frames and connections
-  (scripts/legacy-xib.py);
 - CookbookSceneDelegate.m is added: apps built with the iOS 27 SDK must
   adopt scenes, so on iOS 13 and later it moves the window the recipe's app
   delegate made into the window scene. Info.plist names it in a scene
@@ -55,13 +55,6 @@ for root, dirs, files in os.walk(src):
         out = os.path.normpath(os.path.join(dest, rel, f))
         os.makedirs(os.path.dirname(out), exist_ok=True)
         shutil.copyfile(os.path.join(root, f), out)
-
-for root, _, files in os.walk(dest):
-    for f in files:
-        if f.endswith(".xib"):
-            p = os.path.join(root, f)
-            if b"<archive" in open(p, "rb").read(200):
-                subprocess.run([sys.executable, "-I", os.path.join(scripts, "legacy-xib.py"), p, p], check=True)
 
 projects = [d for d in os.listdir(dest) if d.endswith(".xcodeproj")]
 assert len(projects) == 1, projects
@@ -159,8 +152,9 @@ app = {
     "name": name,
     "description": f"Recipe {chapter.split('-')[0][1:]}-{title} from Erica Sadun's iPhone 3.0 Developer's Cookbook "
                    "(BSD licence), imported by scripts/import-cookbook.py: Objective-C for iPhone OS 3 with manual "
-                   "retain and release. The ios3-armv6-armv7 variant builds it for the first iPhones.",
+                   "retain and release, and Xcode 3 xibs. The ios3-armv6-armv7 variant builds it for the first iPhones.",
     "kind": "objc",
+    "xcode": "3.1",
     "project": project,
     "scheme": product_name,
     "variants": [{"name": "ios3-armv6-armv7", "archs": ["armv6", "armv7"], "deployment_target": "3.1"}],
