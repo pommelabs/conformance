@@ -6,3 +6,10 @@ set -eu
 # CocoaPods fails on paths in a non-UTF-8 locale.
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 pod install
+
+# The "Generate Localized Strings" phase runs Buildsystem/tools/..., but the
+# folder is Buildsystem/Tools. A Mac's file system ignores case; Linux's
+# doesn't.
+if [ ! -e Buildsystem/tools ]; then
+  ln -s Tools Buildsystem/tools
+fi
