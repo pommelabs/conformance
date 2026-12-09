@@ -27,5 +27,6 @@
       "TestBedViewController.nib",
       "_CodeSignature/CodeResources"
     ]
-  }
+  },
+  "simulator": false
 }
