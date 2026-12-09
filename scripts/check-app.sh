@@ -200,11 +200,14 @@ xcodebuild $container -scheme "$scheme" -configuration "$configuration" \
   -archivePath "$out/$scheme.xcarchive" \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO "$@" \
   archive
+rm -rf "$out/export"
 xcodebuild -exportArchive -archivePath "$out/$scheme.xcarchive" \
   -exportPath "$out/export" -exportOptionsPlist "$out/ExportOptions.plist"
 
-ipa="$out/export/$scheme.ipa"
-[ -f "$ipa" ] || { echo "FAIL: no $ipa" >&2; exit 1; }
+# Export names the .ipa after the app's product, which isn't always the
+# scheme (Firefox's Fennec scheme builds Client.app).
+ipa=$(ls "$out/export/"*.ipa 2>/dev/null | head -n 1)
+[ -n "$ipa" ] && [ -f "$ipa" ] || { echo "FAIL: no .ipa in $out/export" >&2; exit 1; }
 rm -rf "$out/unzipped" && mkdir "$out/unzipped" && python3 -m zipfile -e "$ipa" "$out/unzipped"
 appdir="$out/unzipped/Payload/$executable.app"
 for f in $(json '" ".join(d["expect"]["files"])'); do
