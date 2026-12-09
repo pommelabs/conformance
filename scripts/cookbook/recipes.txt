@@ -47,6 +47,7 @@ cookbook-c09-05-twotap-segments|C09-Controls/05-Twotap Segments
 cookbook-c09-06-touchwheel|C09-Controls/06-Touchwheel
 cookbook-c09-07-text-field-keyboard|C09-Controls/07-Text Field Keyboard
 cookbook-c09-09-undo-support|C09-Controls/09-Undo Support
+cookbook-c09-13-toolbars|C09-Controls/13-Toolbars
 cookbook-c09-14-smart-labels|C09-Controls/14-Smart Labels
 cookbook-c10-00-basic-alert|C10-Alerts/00-Basic Alert
 cookbook-c10-02-modal-alert|C10-Alerts/02-Modal Alert
