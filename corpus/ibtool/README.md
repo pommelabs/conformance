@@ -56,6 +56,11 @@ everything):
   activity indicator with a colour, and a collection view cell whose
   id-less content view has no safe area guide, with constraints to the cell.
 
+- `Bars.xib`: sliders (default, and disabled, not continuous, with a range
+  and track and thumb colours, with actions for two events) and toolbars
+  (empty; black with system, flexible and fixed space, titled, done and
+  disabled bar button items, with actions and outlets).
+
 `Navigation.storyboard`: a navigation controller presented as a form sheet,
 with a root view controller relationship segue, a navigation item with a
 system bar button item and an action, and a Display P3 background.
