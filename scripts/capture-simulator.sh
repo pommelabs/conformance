@@ -26,8 +26,11 @@ scripts_dir=$(cd "$(dirname "$0")" && pwd)
 
 json() { python3 -c "import json,sys; d=json.load(open(sys.argv[2])); print(eval(sys.argv[1]))" "$1" "$app_dir/app.json"; }
 app_xcode=$(json 'd.get("xcode", "")')
-if [ -n "$app_xcode" ] && ! "$scripts_dir/xcode-supports.sh" "$app_xcode" screenshots; then
-  echo "$(basename "$app_dir") is an Xcode $app_xcode project, which today's Xcode can't run in the Simulator" >&2
+# A project today's Xcode can't build still runs in the Simulator once
+# banane builds it: pass that build as APP.
+if [ -n "$app_xcode" ] && [ -z "${APP:-}" ] && ! "$scripts_dir/xcode-supports.sh" "$app_xcode" build; then
+  echo "$(basename "$app_dir") is an Xcode $app_xcode project, which today's Xcode can't build;" >&2
+  echo "build it for the Simulator with banane and pass the .app as APP" >&2
   exit 1
 fi
 scheme=$(json 'd["scheme"]')

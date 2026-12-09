@@ -111,15 +111,18 @@ Most apps are made with today's Xcode, and a Mac with it checks them: Apple's
 `xcodebuild` builds them with `check-app.sh` (the expectations come from
 that), and `capture-simulator.sh` takes their Simulator screenshots. An app
 made with an older Xcode records it as `"xcode"` in `app.json`; banane must
-build it as it is, but today's Xcode can't always open it.
+build it as it is, but today's Xcode can't always open it. The Simulator
+still runs what banane builds, so such an app's screenshots are taken from
+banane's Simulator build (banane's CI uploads one per app): pass it to
+`capture-simulator.sh` as `APP`.
 
 | Made with | Today's Xcode builds it | Simulator screenshots | Apps |
 | --- | --- | --- | --- |
 | Xcode 4 and later (the default) | yes | yes | all but the cookbook |
-| Xcode 3 (`"xcode": "3.1"`) | no: Xcode 3's archive-format xibs no longer open | no | `cookbook-*` |
+| Xcode 3 (`"xcode": "3.1"`) | no: Xcode 3's archive-format xibs no longer open | yes, from banane's build (`APP=`) | `cookbook-*` |
 
-`scripts/xcode-supports.sh` encodes this table; `check-app.sh` and
-`capture-simulator.sh` skip an app Apple's Xcode can't handle.
+`scripts/xcode-supports.sh` encodes the build column: `check-app.sh` skips an
+app Apple's Xcode can't build, and `capture-simulator.sh` asks for `APP`.
 
 ## Variants
 
