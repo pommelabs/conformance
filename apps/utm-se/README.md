@@ -8,44 +8,37 @@ into `upstream/`, and `prepare.sh` downloads UTM's prebuilt
 artifact expires). The FreeDOS goal: boot the FreeDOS 1.4 LiveCD in UTM SE
 under pomme (`make-freedos-vm.sh` writes the VM).
 
-## Status (11 December 2026, banane 65803b3, cerise 9bf7a25, pomme 776582f)
+## Status (11 December 2026, banane b0edcd1, cerise d8381b2)
 
-It doesn't build with banane yet, and UTM's own CI build doesn't get to its
-first frame in pomme, so FreeDOS hasn't started. Nothing in UTM is changed or
-left out to get further; the gaps are below.
+UTM SE builds with banane: it archives and exports `UTM SE.ipa` (224 MB, an
+arm64 executable with a minimum OS of 15.0, signed ad hoc) on a Mac with no
+change to UTM. banane reports no missing symbols. Nobody has run this build
+in pomme yet, so FreeDOS hasn't started.
 
-### banane
+Getting there took these changes:
 
-- `platformFilters = (xros, )`, the list form in project.pbxproj, isn't
-  honoured, so visionOS's `UTMApp.swift` is built for iOS too (`filename
-  "UTMApp.swift" used twice`). The single `platformFilter = ios` form works.
-- No Metal shader compiler: CocoaSpice's `CSShaders.metal` stops with
-  `cannot execute tool 'metal'`.
+- banane: `#Predicate`, `#Expression` and TipKit's `#Rule` macros
+  (banane #74), plus the earlier `platformFilters` and Metal fixes.
+- cerise: SwiftUI, AppIntents, StoreKit 2 (`_StoreKit_SwiftUI`
+  cross-import), TipKit, Foundation, UIKit, Network, os and libc gaps
+  (cerise #256 to #258), GameController's `GCMouse` and system gesture
+  states (#259), and AudioToolbox's audio unit listener and parameter
+  functions, which GStreamer's Core Audio sink needs (#260).
 
-### cerise SDK
+Open questions for this build:
 
-- Foundation: `NSPipe` and `NSFileHandle.readabilityHandler`;
-  `NSXPCConnection`, `NSXPCInterface` and `NSXPCConnectionInvalid`;
-  `-[NSURL bookmarkDataWithOptions:includingResourceValuesForKeys:relativeToURL:error:]`;
-  `-[NSDictionary writeToFile:atomically:]`;
-  `NSFoundationVersionNumber_iOS_6_0` to `_iOS_8_0`.
-- Metal: `MTLSamplerMinMagFilter`. No `MetalKit` or `simd` module.
-- Network's Swift overlay: `NWConnection`, `NWListener`, `NWBrowser`,
-  `NWParameters`, `NWTXTRecord`, `NWProtocolFramer`, `NWProtocolTLS.Metadata`
-  and `definition`, `sec_protocol_metadata_t`, `kDNSServiceErr_PolicyDenied`.
-- No `RealityKit` or `ExtensionFoundation` module.
-- UIKit's Swift 4 names (IQKeyboardManager is a swift-tools 4.0 package):
-  `Notification.Name.UIKeyboardWillShow`, `UIControlState` and the like need
-  UIKit.apinotes' `SwiftVersions: 4` entries. Also
-  `UIVibrancyEffect(blurEffect:)`, `UIBlurEffect(style:)` labels and
-  `setBackButtonBackgroundVerticalPositionAdjustment`.
-- libc: no `<err.h>`; `copyfile.h` needs ptrcheck.h's `__unsafe_indexable`;
-  `S_IFREG`, `S_IFDIR` and `S_IFLNK` are ambiguous in Swift (declared twice).
+- The Swift runtime dylibs come from the swift.org toolchain at version
+  16.0.0, so the linker warns they are newer than the 15.0 target, and
+  `libswiftCore` is linked with current version 0.0.0.
+- `-framework CoreAudioTypes` is auto-linked but cerise has no
+  CoreAudioTypes binary (a warning only).
+- The export step still runs Xcode's `embeddedBinaryValidationUtility`.
 
 ### Running UTM's own build in pomme
 
-UTM's signed CI build (`UTM-SE-signed.ipa`, same run) shows the runtime
-gaps while the banane build is blocked:
+UTM's signed CI build (`UTM-SE-signed.ipa`, same run) showed these runtime
+gaps before the banane build worked (banane 65803b3, cerise 9bf7a25, pomme
+776582f); some are closed since:
 
 - cerise runtime: no `stpcpy`. With that added, the Swift runtime aborts
   (`Failed to look up symbolic reference … missing weak symbol`) on SwiftUI's
