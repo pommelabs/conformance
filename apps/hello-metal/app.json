@@ -1,0 +1,21 @@
+{
+  "name": "hello-metal",
+  "description": "hello-swift drawing with Metal: a vertex and fragment shader draw a colour-interpolated, rotated triangle into a CAMetalLayer, and a compute kernel sums 1...1024 with a device atomic. Shaders.metal shares its vertex layout and buffer indices with Swift through ShaderTypes.h (the bridging header, with simd types). Exercises the Metal compiler and linker steps (CompileMetalFile, MetalLink) and default.metallib.",
+  "kind": "swift",
+  "project": "HelloMetal.xcodeproj",
+  "scheme": "HelloMetal",
+  "requires": [
+    "swift-build"
+  ],
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloMetal",
+    "executable": "HelloMetal",
+    "files": [
+      "HelloMetal",
+      "Info.plist",
+      "PkgInfo",
+      "default.metallib",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
