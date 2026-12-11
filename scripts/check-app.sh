@@ -220,7 +220,8 @@ ipa=$(ls "$out/export/"*.ipa 2>/dev/null | head -n 1)
 [ -n "$ipa" ] && [ -f "$ipa" ] || { echo "FAIL: no .ipa in $out/export" >&2; exit 1; }
 rm -rf "$out/unzipped" && mkdir "$out/unzipped" && python3 -m zipfile -e "$ipa" "$out/unzipped"
 appdir="$out/unzipped/Payload/$executable.app"
-for f in $(json '" ".join(d["expect"]["files"])'); do
+# One name a line: names may have spaces (UTM SE's executable is "UTM SE").
+json 'chr(10).join(d["expect"]["files"])' | while IFS= read -r f; do
   [ -e "$appdir/$f" ] || { echo "FAIL: $f missing from the app bundle" >&2; exit 1; }
 done
 got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleIdentifier'])" "$appdir/Info.plist")
