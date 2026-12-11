@@ -221,9 +221,14 @@ ipa=$(ls "$out/export/"*.ipa 2>/dev/null | head -n 1)
 rm -rf "$out/unzipped" && mkdir "$out/unzipped" && python3 -m zipfile -e "$ipa" "$out/unzipped"
 appdir="$out/unzipped/Payload/$executable.app"
 # One name a line: names may have spaces (UTM SE's executable is "UTM SE").
-json 'chr(10).join(d["expect"]["files"])' | while IFS= read -r f; do
+# Python ends lines with CRLF on Windows, so drop the CR. Read from a file,
+# not a pipe, so that exit leaves the script, not a subshell.
+json 'chr(10).join(d["expect"]["files"])' > "$out/expected-files"
+cr=$(printf '\r')
+while IFS= read -r f; do
+  f=${f%"$cr"}
   [ -e "$appdir/$f" ] || { echo "FAIL: $f missing from the app bundle" >&2; exit 1; }
-done
+done < "$out/expected-files"
 got=$(python3 -c "import plistlib,sys; print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleIdentifier'])" "$appdir/Info.plist")
 [ "$got" = "$bundle_id" ] || { echo "FAIL: bundle identifier $got, expected $bundle_id" >&2; exit 1; }
 # iOS 27 terminates apps that don't adopt the scene life cycle.
