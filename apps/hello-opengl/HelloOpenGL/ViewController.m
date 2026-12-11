@@ -124,6 +124,18 @@ static void Checkerboard(GLubyte *pixels, GLubyte r, GLubyte g, GLubyte b) {
     glPointSize(6.0f * (GLfloat)self.contentScaleFactor);
     glVertexPointer(2, GL_FLOAT, 0, points);
     glDrawArrays(GL_POINTS, 0, 5);
+
+    // A point sprite above the square, textured with the checker.
+    static const GLfloat sprite[] = {0.0f, 0.8f};
+    glEnable(GL_TEXTURE_2D);
+    glEnable(GL_POINT_SPRITE_OES);
+    glTexEnvi(GL_POINT_SPRITE_OES, GL_COORD_REPLACE_OES, GL_TRUE);
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    glPointSize(20.0f * (GLfloat)self.contentScaleFactor);
+    glVertexPointer(2, GL_FLOAT, 0, sprite);
+    glDrawArrays(GL_POINTS, 0, 1);
+    glDisable(GL_POINT_SPRITE_OES);
+    glDisable(GL_TEXTURE_2D);
     glPopMatrix();
     glDisableClientState(GL_VERTEX_ARRAY);
 
@@ -171,7 +183,7 @@ static GLuint Program(const char *vs, const char *fs) {
 @implementation ES2View {
     EAGLContext *_context;
     GLuint _framebuffer, _colorbuffer, _depthbuffer;
-    GLuint _rings, _shaded, _buffer;
+    GLuint _rings, _shaded, _sprites, _buffer;
 }
 
 + (Class)layerClass {
@@ -241,6 +253,22 @@ static GLuint Program(const char *vs, const char *fs) {
         "}\n",
         "varying lowp vec4 v_color;\n"
         "void main() { gl_FragColor = v_color; }\n");
+    // Round points, each its own size (the colour's alpha, in points),
+    // coloured by where in the point a pixel is: red across, green down.
+    _sprites = Program(
+        "attribute vec4 a_position;\n"
+        "attribute vec4 a_color;\n"
+        "uniform float u_scale;\n"
+        "void main() {\n"
+        "  gl_PointSize = a_color.a * u_scale;\n"
+        "  gl_Position = vec4(a_position.xy, 0.0, 1.0);\n"
+        "}\n",
+        "precision mediump float;\n"
+        "void main() {\n"
+        "  vec2 p = gl_PointCoord - 0.5;\n"
+        "  if (dot(p, p) > 0.25) discard;\n"
+        "  gl_FragColor = vec4(gl_PointCoord, 1.0, 1.0);\n"
+        "}\n");
     // Two overlapping triangles in one buffer: position (xyz) and colour.
     static const GLfloat data[] = {
         -0.8f, -0.6f, 0.2f, 1, 0.3f, 0.3f,
@@ -284,6 +312,27 @@ static GLuint Program(const char *vs, const char *fs) {
     glDrawArrays(GL_TRIANGLES, 0, 6);
     glDisableVertexAttribArray(1);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // A white outline, as a line loop with a constant colour.
+    glDisable(GL_DEPTH_TEST);
+    static const GLfloat outline[] = {-0.9f, -0.9f, 0, 0.9f, -0.9f, 0, 0.9f, 0.9f, 0, -0.9f, 0.9f, 0};
+    glVertexAttrib4f(1, 1, 1, 1, 1);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, outline);
+    glDrawArrays(GL_LINE_LOOP, 0, 4);
+
+    // Round points of three sizes along the top.
+    glUseProgram(_sprites);
+    glUniform1f(glGetUniformLocation(_sprites, "u_scale"), (GLfloat)self.contentScaleFactor);
+    static const GLfloat sprites[] = {
+        -0.6f, 0.75f, 0, 0, 0, 10,
+        -0.2f, 0.75f, 0, 0, 0, 18,
+         0.4f, 0.70f, 0, 0, 0, 28,
+    };
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), sprites);
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), sprites + 2);
+    glDrawArrays(GL_POINTS, 0, 3);
+    glDisableVertexAttribArray(1);
 
     const GLenum discard[] = {GL_DEPTH_ATTACHMENT};
     glDiscardFramebufferEXT(GL_FRAMEBUFFER, 1, discard);
