@@ -1,0 +1,17 @@
+{
+  "name": "hello-opengl",
+  "description": "OpenGL ES in Objective-C: one screen with three panels. OpenGL ES 1.1 into a CAEAGLLayer (an OES framebuffer, a colour-array triangle, a blended, texture-modulated fan and points); OpenGL ES 2.0 shaders (a uniform-driven fragment shader, a vertex buffer, a matrix uniform and depth testing between crossing triangles, glDiscardFramebufferEXT); and GLKit (a GLKViewController with a GLKView and 24-bit depth, a GLKBaseEffect lighting a cube, and a second effect showing a Core Graphics image loaded with GLKTextureLoader). Each panel draws a still frame.",
+  "kind": "objc",
+  "project": "HelloOpenGL.xcodeproj",
+  "scheme": "HelloOpenGL",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloOpenGL",
+    "executable": "HelloOpenGL",
+    "files": [
+      "HelloOpenGL",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
