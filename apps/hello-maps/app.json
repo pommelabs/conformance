@@ -1,0 +1,17 @@
+{
+  "name": "hello-maps",
+  "description": "A one-screen Objective-C MapKit app: a map view with the device's location, a map type control (standard, satellite, hybrid), a local search that drops a pin and reverse-geocodes the device's location, and driving directions drawn as a polyline overlay with a circle around the destination. Exercises MapKit's and Core Location's classes, blocks as completion handlers and MapKit's struct-returning functions.",
+  "kind": "objc",
+  "project": "HelloMaps.xcodeproj",
+  "scheme": "HelloMaps",
+  "expect": {
+    "bundle_identifier": "dev.pommelabs.conformance.HelloMaps",
+    "executable": "HelloMaps",
+    "files": [
+      "HelloMaps",
+      "Info.plist",
+      "PkgInfo",
+      "_CodeSignature/CodeResources"
+    ]
+  }
+}
